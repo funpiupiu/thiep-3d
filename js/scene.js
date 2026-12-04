@@ -28,6 +28,11 @@ const TALL = {
   wide: { pos: [0, 17, 15.5], target: [0, 2, 2.2] },
   full: { pos: [0, 15, 13.6], target: [0, 2, 2.2] },
 };
+// Khung dọc có ảnh người: hạ máy quay để người không bị bẹt vì nhìn từ trên xuống.
+const TALL_PHOTO = {
+  wide: { pos: [0, 11.4, 19.2], target: [0, 2.3, 2] },
+  full: { pos: [0, 10, 17], target: [0, 2.3, 2] },
+};
 const ease = (t) => t * t * t * (t * (t * 6 - 15) + 10);
 const spring = (t) => 1 + 2.1 * (t - 1) ** 3 + 1.1 * (t - 1) ** 2;
 const clamp = THREE.MathUtils.clamp;
@@ -457,7 +462,8 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
   // Màn hình hẹp thì lùi máy quay ra để thấy trọn thiệp.
   function viewPosition(name) {
     // khung dọc: nhìn từ cao hơn để thiệp chiếm nhiều chiều dọc
-    const v = (camera.aspect < 0.85 && TALL[name]) || VIEWS[name];
+    const tall = current?.layers?.length ? TALL_PHOTO : TALL;
+    const v = (camera.aspect < 0.85 && tall[name]) || VIEWS[name];
     const target = new THREE.Vector3(...v.target);
     // khung dọc (điện thoại) đã mở rộng ống kính nên lùi ít hơn
     const fit = Math.max(1, (((camera.aspect < 0.85 ? 1.12 : 1.3) / camera.aspect) * Math.tan(Math.PI / 10)) / Math.tan(THREE.MathUtils.degToRad(camera.fov / 2)));

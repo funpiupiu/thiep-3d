@@ -63,6 +63,13 @@ const clean = (s) => String(s || '').replace(/\s+/g, ' ').trim();
 const upper = (s) => s.charAt(0).toLocaleUpperCase('vi') + s.slice(1);
 const fill = (text, you, me) => text.replaceAll('{you}', you).replaceAll('{me}', me).replaceAll('{You}', upper(you)).replaceAll('{Me}', upper(me));
 
+// Đoán cách gọi từ tên ghi trên thiệp: "Ba Mẹ" → "ba mẹ", "Cô Lan" → "cô".
+const CALLS = ['ba mẹ', 'bố mẹ', 'cha mẹ', 'ông bà', 'thầy cô', 'anh chị', 'cô chú', 'vợ chồng', 'mẹ', 'má', 'ba', 'bố', 'cha', 'ông', 'bà', 'thầy', 'cô', 'chú', 'bác', 'dì', 'cậu', 'mợ', 'anh', 'chị', 'em', 'con', 'cháu', 'bạn', 'vợ', 'chồng'];
+export function guessCall(name) {
+  const low = clean(name).toLocaleLowerCase('vi').normalize('NFC');
+  return CALLS.find((c) => low === c || low.startsWith(c + ' ')) || '';
+}
+
 // Các bản lời chúc cho một lựa chọn; kỷ niệm riêng được dệt vào nếu có.
 export function compose({ occasion, tone = 'warm', you, me, memory = '' }) {
   const a = clean(you) || 'bạn', b = clean(me) || 'mình';

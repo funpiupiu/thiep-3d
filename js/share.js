@@ -36,16 +36,16 @@ async function inlineFonts() {
 const esc = (s) => String(s || '').replace(/[&<>"']/g, (c) => `&#${c.charCodeAt(0)};`);
 
 // Bản tĩnh: hiện khi ứng dụng xem tệp không chạy JavaScript (ví dụ xem trước trên iPhone).
-function fallback(card, poster, memories) {
+function fallback(card, poster, memories, site) {
   const locked = card.openAt && new Date(`${card.openAt}T00:00:00`) > new Date();
   const style = '<style>#fallback{position:absolute;inset:0;min-height:100%;overflow:auto;padding:28px 20px 60px;text-align:center;background:#f6ecdc;color:#3d2c1e;font:18px/1.7 "Be Vietnam Pro",system-ui,sans-serif}#fallback img{width:100%;max-width:720px;border-radius:14px}#fallback h1{font:italic 700 30px/1.3 "Playfair Display",serif;margin:20px 0 8px}#fallback p{max-width:560px;margin:12px auto;white-space:pre-line}#fallback small{display:block;margin-top:26px;font-size:14px}</style>';
   const body = locked
     ? `<h1>${esc(card.to ? `${card.to} ơi, chờ một chút nhé` : 'Chờ một chút nhé')}</h1><p>Thiệp sẽ mở vào ngày ${esc(card.openAt.split('-').reverse().join('/'))}.</p>`
     : `${poster ? `<img src="${poster}" alt="">` : ''}<h1>${esc(card.title)}</h1><p>${esc(card.message)}</p>${validInk(card.ink) ? `<svg viewBox="${inkBox(card.ink)}" width="200" style="fill:none;stroke:#5a1f2c;stroke-width:2.4;stroke-linecap:round">${inkPaths(card.ink).map((d) => `<path d="${d}"/>`).join('')}</svg>` : ''}<p><i>${esc(card.signature)}</i></p>${(card.guests || []).map((g) => `<p>${esc(g.text)}<br><i>${esc(g.name)}</i></p>`).join('')}${memories.map((m) => `<p><img src="${m.src}" alt=""><i>${esc(m.caption)}</i></p>`).join('')}`;
-  return `${style}<div id="fallback">${body}<small>Đây là bản xem tĩnh. Để thấy thiệp 3D chuyển động, hãy mở tệp này bằng trình duyệt trên máy tính, hoặc nhờ người gửi gửi liên kết hay video.</small></div>`;
+  return `${style}<div id="fallback">${body}<small>Đây là bản xem tĩnh. Để thấy thiệp 3D chuyển động, ${site ? `hãy lưu tệp này vào máy, mở trang <a href="${esc(site)}/mo.html">${esc(site.replace(/^https:\/\//, ''))}/mo.html</a> rồi chọn tệp. Hoặc ` : 'hãy '}mở tệp này bằng trình duyệt trên máy tính.</small></div>`;
 }
 
-export async function exportHtml(card, poster = '') {
+export async function exportHtml(card, poster = '', site = '') {
   const [js, css, fonts, art] = await Promise.all([
     grab('./vendor/viewer.js').catch(() => { throw new Error('Thiếu gói trang xem, hãy chạy "npm run build"'); }),
     grab('./css/viewer.css'),
@@ -63,11 +63,12 @@ export async function exportHtml(card, poster = '') {
     voice: card.voice ? await inline(card.voice) : '',
     layers: await Promise.all(card.layers.map(async (l) => ({ ...l, src: await inline(l.src) }))),
   };
-  const data = JSON.stringify({ card: full, art: artData, brand: await loadBrand() }).replaceAll('<', '\\u003c');
+  const brand = await loadBrand();
+  const data = JSON.stringify({ card: full, art: artData, brand }).replaceAll('<', '\\u003c');
   const safeJs = js.replace(/<\/script/gi, '<\\/script');
   return new Blob([
     '<!doctype html><html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Thiệp 3D</title><style>',
-    fonts, css, '</style></head><body>', fallback(card, poster, full.memories), '<div id="viewer"></div><script>document.getElementById("fallback").remove();window.THIEP=', data, '</script><script>', safeJs, '</script></body></html>',
+    fonts, css, '</style></head><body>', fallback(card, poster, full.memories, /^https?:\/\//.test(site) ? site : ''), '<div id="viewer"></div><script>document.getElementById("fallback").remove();window.THIEP=', data, '</script><script>', safeJs, '</script></body></html>',
   ], { type: 'text/html' });
 }
 

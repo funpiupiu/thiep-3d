@@ -25,8 +25,12 @@ const num = (v, min, max, fallback) => (Number.isFinite(v) ? Math.min(max, Math.
 // Dữ liệu từ liên kết là của người lạ: chỉ nhận trường biết trước, kẹp mọi giá trị.
 export async function decodeCard(code) {
   let input;
-  try { input = await unpack(code); } catch { throw new Error('Liên kết thiệp không đầy đủ. Hãy nhờ người gửi sao chép lại'); }
-  const theme = Object.hasOwn(THEMES, input?.theme) ? input.theme : 'teacher';
+  try { input = await unpack(code); if (!input || typeof input !== 'object') throw new Error(); } catch { throw new Error('Liên kết thiệp không đầy đủ. Hãy nhờ người gửi sao chép lại'); }
+  return cleanCard(input);
+}
+
+export function cleanCard(input) {
+  const theme = Object.hasOwn(THEMES, input.theme) ? input.theme : 'teacher';
   const card = { theme, light: Object.hasOwn(LIGHTS, input.light) ? input.light : 'sunset', angle: num(input.angle, 60, 125, 104), hideFigure: input.hideFigure === true, tweaks: {}, layers: [], backdrop: '', voice: '', giftImage: '', memories: [] };
   for (const [k, max] of Object.entries(TEXT)) card[k] = typeof input[k] === 'string' ? input[k].slice(0, max) : '';
   card.ink = validInk(input.ink) ? input.ink : '';

@@ -198,3 +198,7 @@ a.plain { width: max-content; }
 .friends .hand { height: 54px; max-width: 70%; margin: 6px 0 0 auto; }
 
 .letter p { text-wrap: pretty; }
+
+.open-file .primary { min-height: 48px; padding: 12px 30px; border: 0; border-radius: 99px; background: var(--c-deep, #8a2a3c); color: #fff; font: inherit; font-weight: 600; cursor: pointer; }
+.open-file .open-state { min-height: 1.6em; color: #a4223c; font-weight: 600; }
+.open-file .fine { font-size: 15px; }

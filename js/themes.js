@@ -20,7 +20,7 @@ export const THEMES = {
     paper: '#fff4f0', floor: '#fce8e6', coverBg: '#7a1a34', structure: 'bouquet',
     props: [['loveLetter', 2.4, 4.6, 1.2], ['giftRose', 3.6, 3.4, 1.3], ['tulips', 3.9, 5.4, 1.5], ['giftRose', -4.1, 5.8, 0.9], ['loveLetter', -4, 4.4, 0.8], ['bunnyGift', 1.4, 6, 1.2]],
     petals: ['#c8213c', '#f48fa8', '#fff0e4'],
-    defaults: { cover: 'Dành Tặng Em', title: 'Gửi Người Thương', message: 'Cảm ơn em vì đã luôn dịu dàng và mạnh mẽ. Chúc em rạng rỡ như những đoá hồng hôm nay.', signature: 'Người luôn bên em' },
+    defaults: { cover: 'Đoá Hồng Trao Gửi', title: 'Gửi Người Thương', message: 'Cảm ơn vì luôn dịu dàng và mạnh mẽ. Chúc người thương rạng rỡ như những đoá hồng hôm nay.', signature: 'Thương thật nhiều' },
   },
   castle: {
     id: 'castle', name: 'Lâu Đài Cưới', emblem: '♥', accent: '#6a3a8a',
@@ -113,7 +113,7 @@ export const THEMES = {
     arch: true,
     props: [['roses', -3.4, 1.8, 3], ['roses', 3.4, 3.6, 2.2], ['gift', -2, 4.4, 1.7], ['gift', -0.8, 5.2, 1.1], ['balloons', 0.6, 1.4, 3.3, 0, 'sway'], ['roses', -4, 5.6, 1.7]],
     petals: ['#d93a56', '#ee6a7e', '#f7a8b4'],
-    defaults: { cover: 'Gửi Trọn Yêu Thương', title: 'Dành Cho Em', message: 'Cảm ơn em đã đến và làm cho mỗi ngày bình thường trở nên đáng nhớ. Mong em luôn cười thật tươi!', signature: 'Người luôn bên em' },
+    defaults: { cover: 'Gửi Trọn Yêu Thương', title: 'Gửi Người Thương', message: 'Cảm ơn vì đã đến và làm cho mỗi ngày bình thường trở nên đáng nhớ. Mong nụ cười ấy luôn thật tươi!', signature: 'Thương thật nhiều' },
   },
   schoolyard: {
     id: 'schoolyard', name: 'Sân Trường Phượng', emblem: '✿', accent: '#b3261e',

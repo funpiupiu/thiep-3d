@@ -21,6 +21,41 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.4.0 – 2026-12-04 10:46 – Thiệp có ảnh xem đủ 3D trên iPhone, người trong ảnh không còn bẹt
+**Tóm tắt:** thiệp có ảnh và giọng nói giờ xem được đủ hiệu ứng trên iPhone qua trang Mở tệp thiệp; ảnh người trông đúng dáng trên điện thoại.
+
+**Yêu cầu:** tiếp tục phát triển.
+
+**Thêm mới:**
+- **Trang Mở tệp thiệp `mo.html`**: chọn (hoặc kéo thả) tệp .html đã nhận, xem đủ ảnh, giọng nói, quà, ký ức. Tệp đọc ngay trên máy, không tải lên đâu, không chạy mã trong tệp, chỉ nhận trường dữ liệu đã biết; tối đa 80 MB.
+- **Sao chép lời nhắn kèm tệp** (bước Gửi, sau khi tải tệp): hướng dẫn người nhận dùng iPhone. Bản tĩnh trong tệp cũng có liên kết tới trang này.
+- **Làm nhanh đoán cách gọi** từ tên ghi trên thiệp: "Ba Mẹ" → "ba mẹ", "Cô Lan" → "cô". Tự sửa rồi thì không đoán nữa.
+
+**Sửa lỗi:**
+- Người trong ảnh bị bẹt trên điện thoại → góc máy dọc nhìn xuống gần 49° → thiệp có ảnh hạ máy còn khoảng 27°.
+- Làm nhanh cho "Ba Mẹ" ra bìa và lời chỉ gọi "mẹ" → cách gọi không theo tên → đoán từ tên.
+- Mẫu Bó Hồng và Hoa Hồng có lời mẫu "Dành Tặng Em", "Cảm ơn em" → lạc khi tặng mẹ, bạn → đổi sang lời trung tính. (Khép lại giới hạn ghi ở 1.3.1.)
+
+**Cải tiến:**
+- Web công khai mặc định tách ảnh bằng AI trong trình duyệt (trước: theo màu, với ảnh đông người hay giữ cả căn phòng). Lần đầu tải 26 MB. AI không chạy được thì tự chuyển sang tách theo màu và báo cho khách.
+- Ảnh thu nhỏ của 19 mẫu chụp lại. Mục Hỏi đáp ở trang chủ cập nhật cách gửi cho iPhone.
+
+**Tệp thay đổi:**
+- Mới: `public/mo.html`, `public/js/openfile.js`.
+- `public/js/viewer.js`, `link.js` (tách `cleanCard`), `share.js`, `main.js`, `scene.js`, `compose.js`, `quick.js`, `themes.js`.
+- `public/studio.html`, `public/index.html`, `public/css/viewer.css`, `public/thumbs/*`, `scripts/site.mjs`.
+- `scripts/test.mjs`, `scripts/e2e.mjs` – thêm 2 bài, sửa bài theo lời mẫu mới.
+
+**Kiểm thử:** 30 bài đơn vị + 40 bài giao diện = 70 bài. Lượt chạy đủ đạt 69/70, bài còn lại so với câu mẫu cũ; đã sửa bài và chạy riêng, đạt. Tốc độ: trang chủ 3,2 s, thiệp mẫu 2,9 s, làm thiệp 6,0 s. Thử vai người dùng cỡ 390×844 với ảnh gia đình 6 người: tách ảnh, cuộn ký ức, ảnh quà, tải tệp (3,1 MB), mở lại ở trang Mở tệp thiệp.
+
+**Giới hạn đã biết:**
+- Chưa thử trên iPhone thật (lưu tệp từ Zalo vào Tệp rồi chọn).
+- Giọng nói thu dạng WebM có thể không phát được trên iPhone; máy có hỗ trợ thì app đã ưu tiên MP4.
+- AI trong trình duyệt vẫn có thể sót chân hoặc dính đồ vật, cần sửa trong xưởng ảnh.
+- Người nhận phải làm thêm bước chọn tệp; muốn một chạm là xem thì cần máy chủ lưu thiệp.
+
+**Công khai:** đẩy lúc 2026-12-04 11:22, commit "Ban 1.4.0" – https://funpiupiu.github.io/thiep-3d/
+
 ## 1.3.1 – 2026-12-04 10:09 – Sửa theo thử nghiệm người dùng
 **Tóm tắt:** thử vai người con làm thiệp sinh nhật tặng mẹ từ trang chủ tới lúc người nhận hồi đáp; sửa những chỗ làm thiệp kém riêng.
 
@@ -41,7 +76,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 **Giới hạn đã biết:** thử bằng trình duyệt giả lập, chưa có người thật và điện thoại thật; thiệp thử không có ảnh và giọng nói; chọn mẫu Bó Hồng theo cách thường vẫn có bìa mẫu "Dành Tặng Em", cần tự đổi.
 
-**Công khai:** đẩy lúc 2026-12-04 10:25, commit "Ban 1.3.1" – https://funpiupiu.github.io/thiep-3d/
+**Công khai:** đẩy lúc 2026-12-04 10:25, commit `242d2ee` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.3.0 – 2026-12-04 09:23 – Thiệp chung cả nhóm, đèn trời mang tên
 **Tóm tắt:** cả lớp, cả công ty cùng ký một tấm thiệp từ điện thoại của mỗi người, không cần tài khoản hay máy chủ. Khi người nhận ước, đèn trời mang tên từng người bay lên.

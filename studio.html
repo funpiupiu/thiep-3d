@@ -13,13 +13,13 @@
   <link rel="stylesheet" href="./vendor/fonts/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="modulepreload" href="./js/chunk-RNTQ5B2D.js">
-  <link rel="modulepreload" href="./js/chunk-G6AO3EYS.js">
+  <link rel="modulepreload" href="./js/chunk-HSJ4XLGM.js">
   <link rel="modulepreload" href="./js/chunk-I53SN4I5.js">
   <link rel="modulepreload" href="./js/chunk-UH2ZOIPT.js">
   <link rel="modulepreload" href="./js/chunk-YGWOICML.js">
-  <link rel="modulepreload" href="./js/chunk-UMDAYLVX.js">
+  <link rel="modulepreload" href="./js/chunk-GRSANWLA.js">
   <link rel="modulepreload" href="./js/chunk-JKBVLRYS.js">
-  <link rel="modulepreload" href="./js/chunk-6TW7UEM7.js">
+  <link rel="modulepreload" href="./js/chunk-6QLW6TXS.js">
   <link rel="modulepreload" href="./js/chunk-WO3NO56Z.js">
   <link rel="modulepreload" href="./js/chunk-OYE4EVJ6.js">
   <script type="module" src="./js/main.js"></script>
@@ -115,7 +115,7 @@
         <select id="f-engine">
           <option value="server">AI trên máy: kỹ nhất, 10–20 giây</option>
           <option value="colour">Không AI: tách theo màu, rất nhanh</option>
-          <option value="fast">Nhanh: AI trong trình duyệt, chỉ người, kém hơn</option>
+          <option value="fast">AI trong trình duyệt: tách người, lần đầu tải 26 MB</option>
           <option value="manual">Tự khoanh bằng tay</option>
         </select>
       </label>
@@ -153,7 +153,12 @@
       <button type="button" class="primary wide" id="preview">Xem thử như người nhận</button>
       <button type="button" class="send" id="export-link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span><b>Sao chép liên kết thiệp</b><small id="link-note"></small></span></button>
       <label id="link-manual" hidden>Liên kết thiệp<input id="link-url" readonly></label>
-      <button type="button" class="send" id="export-html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg><span><b>Tải tệp thiệp</b><small>Một tệp .html chạy không cần mạng trên máy tính và nhiều máy Android; iPhone chỉ hiện bản tĩnh</small></span></button>
+      <button type="button" class="send" id="export-html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg><span><b>Tải tệp thiệp</b><small>Một tệp .html có đủ ảnh, giọng nói. Máy tính và nhiều máy Android mở thẳng; iPhone mở qua trang xem</small></span></button>
+      <div id="file-help" hidden>
+        <p class="note" id="file-help-text">Gửi kèm lời nhắn này để người nhận dùng iPhone xem được đủ hiệu ứng.</p>
+        <button type="button" class="wide" id="copy-open">Sao chép lời nhắn kèm tệp</button>
+        <label id="open-manual" hidden>Lời nhắn<textarea id="open-text" rows="3" readonly></textarea></label>
+      </div>
       <button type="button" class="send" id="export-film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7ZM11 9l4 3-4 3Z"/></svg><span><b>Dựng video dọc</b><small>Tự dựng cả câu chuyện thành video 9:16, hợp TikTok, Reels, Zalo. iPhone xem được đầy đủ</small></span></button>
       <button type="button" class="send" id="export-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3ZM15 10l6-3v10l-6-3"/></svg><span><b>Quay video</b><small>10 giây mở thiệp kèm nhạc, hợp để gửi Zalo, Messenger</small></span></button>
       <button type="button" class="send" id="snapshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM4 16l5-5 4 4 3-3 4 4"/></svg><span><b>Lưu ảnh</b><small>Ảnh PNG theo góc đang xem</small></span></button>

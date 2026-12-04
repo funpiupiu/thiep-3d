@@ -1,7 +1,7 @@
 // Làm nhanh: vài câu hỏi, ra ngay một tấm thiệp trọn vẹn đúng xưng hô.
 import { OCCASIONS } from './occasions.js';
 import { THEMES } from './themes.js';
-import { RELATIONS, TONES, compose, secretFor, coverFor, lightFor } from './compose.js';
+import { RELATIONS, TONES, compose, secretFor, coverFor, lightFor, guessCall } from './compose.js';
 import { el } from './util.js';
 
 const $ = (id) => document.getElementById(id);
@@ -30,7 +30,7 @@ export function createQuick({ onDone }) {
   function render() {
     chips($('q-relation'), RELATIONS.map((r) => [r.id, r.name]), pick.relation.id, (id) => {
       pick.relation = RELATIONS.find((r) => r.id === id);
-      $('q-you').value = pick.relation.you;
+      $('q-you').value = (!called && guessCall($('q-to').value)) || pick.relation.you;
       $('q-me').value = pick.relation.me;
       setOccasion(pick.relation.occasions[0]);
       pick.at = 0;
@@ -62,6 +62,14 @@ export function createQuick({ onDone }) {
   }
 
   for (const id of ['q-you', 'q-me', 'q-memory']) $(id).addEventListener('input', renderWords);
+  let called = false; // tự sửa cách gọi rồi thì không đoán nữa
+  $('q-you').addEventListener('input', () => { called = true; });
+  $('q-to').addEventListener('input', () => {
+    const guess = guessCall($('q-to').value);
+    if (called || !guess) return;
+    $('q-you').value = guess;
+    renderWords();
+  });
   $('q-message').addEventListener('input', () => { typed = true; });
   $('q-again').addEventListener('click', () => { pick.at++; typed = false; renderWords(); });
   $('q-close').addEventListener('click', () => dialog.close());
@@ -82,7 +90,7 @@ export function createQuick({ onDone }) {
   return {
     open(to = '') {
       typed = false;
-      if (to) $('q-to').value = to.slice(0, 40);
+      if (to) { $('q-to').value = to.slice(0, 40); $('q-you').value = guessCall(to); }
       setOccasion(pick.relation.occasions.includes(pick.occasion) ? pick.occasion : pick.relation.occasions[0]);
       $('q-you').value ||= pick.relation.you;
       $('q-me').value ||= pick.relation.me;
