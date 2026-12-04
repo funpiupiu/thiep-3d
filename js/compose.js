@@ -74,5 +74,12 @@ export function compose({ occasion, tone = 'warm', you, me, memory = '' }) {
   });
 }
 
+// Tiêu đề bìa theo dịp; lễ Tết để trống vì mỗi mẫu đã có tên lễ riêng.
+const COVERS = { birthday: 'Mừng Sinh Nhật {T}', love: 'Dành Riêng Cho {T}', wedding: 'Trăm Năm Hạnh Phúc', teacher: 'Tri Ân {T}', family: 'Thương Gửi {T}', farewell: 'Hẹn Ngày Gặp Lại' };
+export function coverFor(occasion, you) {
+  const name = (clean(you) || 'bạn').split(' ').map(upper).join(' ');
+  return (COVERS[occasion] || '').replace('{T}', name).slice(0, 60);
+}
+
 export const secretFor = (occasion, you, me) => upper(fill(SECRETS[occasion] || SECRETS.birthday, clean(you) || 'bạn', clean(me) || 'mình'));
 export const lightFor = (occasion) => MOODS[occasion] || 'sun';

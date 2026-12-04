@@ -342,3 +342,9 @@ button { transition: background .25s, color .25s, border-color .25s; }
 #guests li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
 #guests small { display: block; }
 #guests .hand { height: 30px; max-width: 84px; }
+
+/* chữ ký không bị quy tắc svg chung ép về 18px */
+svg.hand { width: auto; flex: 0 1 auto; }
+#ink-preview svg.hand { height: 64px; }
+#guests svg.hand { height: 30px; }
+#q-again { min-height: 40px; font-size: 14px; }

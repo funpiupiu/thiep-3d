@@ -36,7 +36,7 @@ export function createJourney(card, actions, more) {
   function render() {
     const step = current();
     steps.forEach((s, i) => { dots.children[i].className = done.has(s.id) ? 'done' : s === step ? 'now' : ''; });
-    ask.textContent = step ? step.ask : 'Tấm thiệp này là của bạn. Chạm thử từng vật nhé';
+    ask.textContent = step ? step.ask : `Tấm thiệp này là của ${card.to?.trim() || 'bạn'}. Chạm thử từng vật nhé`;
     next.textContent = step ? step.act : 'Xem lại từ đầu';
     if (more) more.hidden = Boolean(step);
     box.hidden = !running || busy || closed;

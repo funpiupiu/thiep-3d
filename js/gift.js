@@ -47,7 +47,7 @@ export function paintFoil(canvas, emblem) {
   g.fillText('Cào để xem quà', w / 2, h / 2);
 }
 
-export function giftDialog({ text, image, emblem, onReveal, onClose }) {
+export function giftDialog({ to = '', text, image, emblem, onReveal, onClose }) {
   const canvas = el('canvas', { width: 800, height: image ? 800 : 400, ariaHidden: 'true' });
   const prize = el('div', { className: 'prize' }, ...(image ? [el('img', { src: image, alt: text ? '' : 'Ảnh quà tặng' })] : []), ...(text ? [el('span', { textContent: text })] : []));
   prize.setAttribute('aria-hidden', 'true');
@@ -57,7 +57,7 @@ export function giftDialog({ text, image, emblem, onReveal, onClose }) {
   const status = el('p', { className: 'sr', role: 'status' });
   const skip = el('button', { type: 'button', className: 'plain', textContent: 'Mở luôn, không cần cào' });
   const close = el('button', { type: 'button', className: 'primary', textContent: 'Cất quà', hidden: true });
-  const dialog = el('dialog', { className: 'letter gift' }, el('h2', { textContent: 'Có quà cho bạn' }), card, status, skip, keep, close);
+  const dialog = el('dialog', { className: 'letter gift' }, el('h2', { textContent: `Có quà cho ${to || 'bạn'}` }), card, status, skip, keep, close);
   const grid = scratchGrid(image ? 1 : 2);
   let revealed = false;
   let last = null;
@@ -70,7 +70,7 @@ export function giftDialog({ text, image, emblem, onReveal, onClose }) {
     revealed = true;
     card.classList.add('open');
     prize.removeAttribute('aria-hidden');
-    dialog.querySelector('h2').textContent = 'Quà của bạn đây';
+    dialog.querySelector('h2').textContent = `Quà của ${to || 'bạn'} đây`;
     status.textContent = text || 'Một tấm ảnh quà tặng';
     skip.hidden = true;
     keep.hidden = !image;

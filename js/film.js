@@ -338,7 +338,7 @@ export async function makeFilm(card, { keepSecret = false, view = () => {}, onPr
         vignette(g, 0.6 * between(t, 0, 2));
         g.globalAlpha = between(t, 1.2, 2.2) * (1 - between(t, 3.9, 4.6));
         caption('Nhắm mắt lại, ước một điều', H * 0.84, 46);
-        const said = keepSecret ? 'Chúc điều ước của bạn thành hiện thực' : card.secret || 'Chúc điều ước của bạn thành hiện thực';
+        const said = keepSecret ? 'Chúc điều ước thành hiện thực' : card.secret || 'Chúc điều ước thành hiện thực';
         g.globalAlpha = between(t, 5.2, 5.6) * (1 - between(t, dur - 0.6, dur));
         if (g.globalAlpha > 0) {
           g.save();
@@ -382,7 +382,7 @@ export async function makeFilm(card, { keepSecret = false, view = () => {}, onPr
       g.globalAlpha = k;
       sheet(g, x - 36, y - 130, foil.width + 72, foil.height + 180, 28, '#fffdf7');
       g.textBaseline = 'alphabetic';
-      centred(g, keepSecret ? 'Và một món quà' : 'Quà của bạn đây', y - 46, serif(48), colours.deep);
+      centred(g, keepSecret ? 'Và một món quà' : `Quà của ${card.to?.trim() || 'bạn'} đây`, y - 46, serif(48), colours.deep);
       g.fillStyle = colours.soft;
       g.fillRect(x, y, foil.width, foil.height);
       if (!keepSecret) {

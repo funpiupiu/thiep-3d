@@ -1,7 +1,7 @@
 // Làm nhanh: vài câu hỏi, ra ngay một tấm thiệp trọn vẹn đúng xưng hô.
 import { OCCASIONS } from './occasions.js';
 import { THEMES } from './themes.js';
-import { RELATIONS, TONES, compose, secretFor, lightFor } from './compose.js';
+import { RELATIONS, TONES, compose, secretFor, coverFor, lightFor } from './compose.js';
 import { el } from './util.js';
 
 const $ = (id) => document.getElementById(id);
@@ -73,7 +73,7 @@ export function createQuick({ onDone }) {
     const name = THEMES[pick.theme].defaults;
     dialog.close();
     onDone({
-      theme: pick.theme, light: lightFor(pick.occasion), to, title: `Gửi ${to}`.slice(0, 60), cover: name.cover,
+      theme: pick.theme, light: lightFor(pick.occasion), to, title: `Gửi ${to}`.slice(0, 60), cover: coverFor(pick.occasion, $('q-you').value) || name.cover,
       message: $('q-message').value.trim() || words(), signature: from || name.signature,
       secret: secretFor(pick.occasion, $('q-you').value, $('q-me').value),
     });

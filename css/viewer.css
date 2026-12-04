@@ -196,3 +196,5 @@ a.plain { width: max-content; }
 .mic:disabled { cursor: default; }
 
 .friends .hand { height: 54px; max-width: 70%; margin: 6px 0 0 auto; }
+
+.letter p { text-wrap: pretty; }

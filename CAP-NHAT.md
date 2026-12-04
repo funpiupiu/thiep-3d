@@ -21,6 +21,28 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.3.1 – 2026-12-04 10:09 – Sửa theo thử nghiệm người dùng
+**Tóm tắt:** thử vai người con làm thiệp sinh nhật tặng mẹ từ trang chủ tới lúc người nhận hồi đáp; sửa những chỗ làm thiệp kém riêng.
+
+**Yêu cầu:** test như người dùng tạo một thiệp chúc mừng sinh nhật gửi người thân.
+
+**Thêm mới:** "Làm nhanh" tự đặt tiêu đề bìa theo dịp và người nhận, ví dụ "Mừng Sinh Nhật Mẹ", "Tri Ân Cô". Lễ Tết giữ tên lễ của mẫu.
+
+**Sửa lỗi:**
+- Thiệp sinh nhật tặng mẹ có bìa "Dành Tặng Em" → "Làm nhanh" giữ bìa mặc định của mẫu Bó Hồng → đặt bìa theo dịp.
+- Chữ ký xem trước chỉ bé bằng hạt đậu → quy tắc `svg` chung ép rộng 18 px → cho chữ ký tự giữ tỉ lệ (cả danh sách thiệp chung).
+- Thiệp gọi người nhận là "bạn" ở phần quà, điều ước, lời kết và video → nay gọi bằng tên ghi trên thiệp hoặc bỏ từ "bạn".
+
+**Cải tiến:** nút "Đổi lời khác" cao 27 → 40 px; lời chúc trong thư hạn chế rớt một chữ xuống dòng cuối.
+
+**Tệp thay đổi:** `public/js/compose.js`, `quick.js`, `gift.js`, `viewer.js`, `film.js`, `journey.js`; `public/css/app.css`, `viewer.css`; `scripts/test.mjs`, `scripts/e2e.mjs`.
+
+**Kiểm thử:** 29 + 39 = 68/68. Thử trọn luồng 27 màn hình cỡ 390×844 bằng chạm và gõ phím mô phỏng: lần đầu trên web công khai 1.3.0, lần sau trên bản máy 1.3.1; làm thiệp khoảng 42 giây, liên kết 817 ký tự, không lỗi. Chưa đo lại tốc độ tải.
+
+**Giới hạn đã biết:** thử bằng trình duyệt giả lập, chưa có người thật và điện thoại thật; thiệp thử không có ảnh và giọng nói; chọn mẫu Bó Hồng theo cách thường vẫn có bìa mẫu "Dành Tặng Em", cần tự đổi.
+
+**Công khai:** đẩy lúc 2026-12-04 10:25, commit "Ban 1.3.1" – https://funpiupiu.github.io/thiep-3d/
+
 ## 1.3.0 – 2026-12-04 09:23 – Thiệp chung cả nhóm, đèn trời mang tên
 **Tóm tắt:** cả lớp, cả công ty cùng ký một tấm thiệp từ điện thoại của mỗi người, không cần tài khoản hay máy chủ. Khi người nhận ước, đèn trời mang tên từng người bay lên.
 
@@ -55,7 +77,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Người tổ chức phải tự dán mã; chưa có thông báo khi có người ký.
 - Chưa thử gửi mã qua Zalo, Messenger thật và chưa thử trên điện thoại thật.
 
-**Công khai:** đẩy lúc 2026-12-04 09:47, commit "Ban 1.3.0" – https://funpiupiu.github.io/thiep-3d/
+**Công khai:** đẩy lúc 2026-12-04 09:47, commit `112c3dc` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.2.0 – 2026-12-04 09:06 – Làm nhanh, chữ ký tay, thổi nến bằng hơi
 **Tóm tắt:** người mới có một tấm thiệp trọn vẹn chỉ sau vài câu hỏi; thiệp mang nét chữ của người gửi; người nhận thổi nến và nghiêng máy như đang cầm thiệp thật.
