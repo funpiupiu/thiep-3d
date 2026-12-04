@@ -6,7 +6,7 @@ export const OCCASIONS = [
     'Cảm ơn bạn đã có mặt trên đời để thế giới của mình vui hơn. Sinh nhật thật rực rỡ nhé!',
     'Chúc con mau ăn chóng lớn, luôn tò mò, can đảm và được yêu thương mỗi ngày.',
   ] },
-  { id: 'love', name: 'Tình yêu', themes: ['bouquet', 'rose', 'sakura', 'dalat', 'hoian', 'lotus'], wishes: [
+  { id: 'love', name: 'Tình yêu', themes: ['bouquet', 'rose', 'sakura', 'dalat', 'hoian', 'lotus', 'xmasHearth'], wishes: [
     'Cảm ơn em đã biến những ngày rất đỗi bình thường thành điều anh muốn nhớ mãi.',
     'Ở cạnh anh, em học được cách thong thả mà hạnh phúc. Mình đi tiếp cùng nhau nhé.',
     'Nếu được chọn lại, em vẫn chọn con đường có anh ở cuối mỗi ngày.',
@@ -22,12 +22,12 @@ export const OCCASIONS = [
     'Con đường em đi hôm nay có ánh đèn thầy thắp từ những năm xưa. Kính chúc thầy an vui.',
     'Kính chúc thầy cô luôn mạnh khỏe, giữ mãi ngọn lửa yêu nghề và nụ cười hiền.',
   ] },
-  { id: 'family', name: 'Cha mẹ', themes: ['bouquet', 'lotus', 'dalat', 'sakura'], wishes: [
+  { id: 'family', name: 'Cha mẹ', themes: ['bouquet', 'lotus', 'dalat', 'sakura', 'tetMarket'], wishes: [
     'Con đi xa đến đâu, nơi con muốn về vẫn là bữa cơm mẹ nấu. Con thương mẹ.',
     'Cảm ơn ba đã là bờ vai con chưa bao giờ phải hỏi trước khi dựa vào.',
     'Chúc ba mẹ thật nhiều sức khỏe, để con còn được làm trẻ nhỏ thật lâu.',
   ] },
-  { id: 'season', name: 'Lễ Tết', themes: ['tet', 'midAutumn', 'trainTree', 'christmas'], wishes: [
+  { id: 'season', name: 'Lễ Tết', themes: ['tet', 'tetMarket', 'tetLion', 'christmas', 'xmasChurch', 'xmasVillage', 'xmasNativity', 'xmasCandy', 'xmasHearth', 'trainTree', 'midAutumn'], wishes: [
     'Năm mới kính chúc cả nhà an khang, vạn sự hanh thông, cửa nhà đầy ắp tiếng cười.',
     'Trăng tròn rồi, về nhà thôi. Chúc gia đình mình một mùa đoàn viên thật ấm.',
     'Giáng Sinh này, chúc bạn có áo ấm, người thương và một điều ước thành thật.',

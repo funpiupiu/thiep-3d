@@ -12,16 +12,16 @@
   <style>@view-transition { navigation: auto; }</style>
   <link rel="stylesheet" href="./vendor/fonts/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
-  <link rel="modulepreload" href="./js/chunk-L2KTH72M.js">
-  <link rel="modulepreload" href="./js/chunk-3YE2YDP6.js">
+  <link rel="modulepreload" href="./js/chunk-6TF2TUQT.js">
+  <link rel="modulepreload" href="./js/chunk-C5SDU5L4.js">
   <link rel="modulepreload" href="./js/chunk-TC4DGXPF.js">
   <link rel="modulepreload" href="./js/chunk-I53SN4I5.js">
   <link rel="modulepreload" href="./js/chunk-EGIXIHLC.js">
-  <link rel="modulepreload" href="./js/chunk-UH2ZOIPT.js">
+  <link rel="modulepreload" href="./js/chunk-THWLSDZQ.js">
   <link rel="modulepreload" href="./js/chunk-YGWOICML.js">
-  <link rel="modulepreload" href="./js/chunk-GRSANWLA.js">
+  <link rel="modulepreload" href="./js/chunk-QVRVZTP7.js">
   <link rel="modulepreload" href="./js/chunk-JKBVLRYS.js">
-  <link rel="modulepreload" href="./js/chunk-6QLW6TXS.js">
+  <link rel="modulepreload" href="./js/chunk-FVK6ABS6.js">
   <link rel="modulepreload" href="./js/chunk-WO3NO56Z.js">
   <link rel="modulepreload" href="./js/chunk-OYE4EVJ6.js">
   <script type="module" src="./js/main.js"></script>
@@ -155,6 +155,11 @@
         <button type="button" id="gift-image-remove" class="danger" hidden>Xoá</button>
         <small>Vé, voucher, mã đổi quà hay ảnh chuyến đi. Thiệp có ảnh thì gửi bằng tệp.</small>
       </div>
+      <label class="check"><input type="checkbox" id="f-lixi"> Thêm trò bốc lì xì đầu năm</label>
+      <div id="lucky-box" hidden>
+        <label>Lộc riêng của bạn (không bắt buộc)<textarea id="f-lucky" rows="3" maxlength="300" placeholder="Mỗi dòng một câu, ví dụ: Hè này cả nhà đi Đà Lạt"></textarea></label>
+        <small>Người nhận chọn một trong sáu bao đỏ. Để trống thì dùng 15 câu chúc có sẵn.</small>
+      </div>
       <label>Lời nhắn bí mật<textarea id="f-secret" rows="3" maxlength="200" placeholder="Hiện ra giữa pháo hoa khi người nhận bấm “Ước một điều”"></textarea></label>
       <p class="pro-lock" id="open-lock" hidden>Hẹn giờ mở thiệp thuộc <a href="bang-gia.html" target="_blank">Gói Trọn Vẹn</a>, từ 29.000đ. <button type="button" class="link" id="open-try">Xem thử màn chờ</button></p>
       <div class="open-when"><label>Hẹn ngày mở thiệp<input type="date" id="f-openAt"></label><label>Giờ mở<input type="time" id="f-openTime" disabled></label></div>
@@ -163,9 +168,10 @@
 
     <div class="tab" id="tab-send" hidden>
       <div id="checks"><strong id="checks-title"></strong><div id="checks-list"></div></div>
-      <a class="pro-banner" id="pro-banner" href="bang-gia.html" target="_blank"><b>Gói Trọn Vẹn</b><span id="pro-text">Bỏ dòng “Tạo bằng Thiệp 3D Studio”, hẹn giờ mở thiệp, thiệp nhóm tới 20 người. Từ 29.000đ.</span></a>
+      <a class="pro-banner" id="pro-banner" href="bang-gia.html" target="_blank"><b>Gói Trọn Vẹn</b><span id="pro-text">Bỏ dòng “Tạo bằng Thiệp 3D Studio”, hẹn giờ mở thiệp, gửi riêng tên không giới hạn, thiệp nhóm tới 20 người. Từ 29.000đ.</span></a>
       <button type="button" class="primary wide" id="preview">Xem thử như người nhận</button>
       <button type="button" class="send" id="export-link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span><b>Sao chép liên kết thiệp</b><small id="link-note"></small></span></button>
+      <button type="button" class="send" id="export-many" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20a6 6 0 0 1 12 0M17 11a3 3 0 1 0 0-6M21 20a6 6 0 0 0-4-5.6"/></svg><span><b>Gửi riêng tên cho nhiều người</b><small>Mỗi người một liên kết mang đúng tên mình. Hợp chúc Tết khách hàng, họ hàng, cả lớp</small></span></button>
       <label id="link-manual" hidden>Liên kết thiệp<input id="link-url" readonly></label>
       <button type="button" class="send" id="export-html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg><span><b>Tải tệp thiệp</b><small>Một tệp .html có đủ ảnh, giọng nói. Máy tính và nhiều máy Android mở thẳng; iPhone mở qua trang xem</small></span></button>
       <div id="file-help" hidden>
@@ -234,6 +240,16 @@
   <dialog id="preview-dialog" aria-label="Xem thử">
     <div class="panel-head"><h2>Xem thử</h2><button type="button" id="preview-close">Đóng</button></div>
     <iframe id="preview-frame" title="Thiệp như người nhận thấy"></iframe>
+  </dialog>
+
+  <dialog id="many" aria-labelledby="many-title">
+    <div class="panel-head"><h2 id="many-title">Gửi riêng tên cho nhiều người</h2><button type="button" id="many-close">Đóng</button></div>
+    <label>Danh sách người nhận, mỗi dòng một tên<textarea id="many-names" rows="5" placeholder="Chị Lan&#10;Anh Tú&#10;Cô Hạnh"></textarea></label>
+    <p class="note" id="many-swap"></p>
+    <p class="pro-lock" id="many-lock" hidden>Bản miễn phí làm liên kết cho 3 người đầu. <a href="bang-gia.html" target="_blank">Gói Trọn Vẹn</a> làm không giới hạn, từ 29.000đ.</p>
+    <p class="many-count" id="many-count" role="status"></p>
+    <ol class="many-list" id="many-list"></ol>
+    <div class="actions"><button type="button" id="many-csv" disabled>Tải bảng (.csv)</button><button type="button" class="primary" id="many-all" disabled>Sao chép tất cả</button></div>
   </dialog>
 
   <dialog id="print-card" aria-label="In thiệp giấy">

@@ -128,7 +128,7 @@ export const THEMES = {
     defaults: { cover: 'Mùa Phượng Nhớ', title: 'Gửi Thời Áo Trắng', message: 'Cảm ơn mái trường, thầy cô và bè bạn đã cho chúng ta một quãng đời trong trẻo. Hẹn ngày gặp lại!', signature: 'Lớp mình mãi nhớ' },
   },
   tet: {
-    id: 'tet', name: 'Tết Sum Vầy', emblem: '福', accent: '#b3201c',
+    id: 'tet', name: 'Tết Sum Vầy', emblem: '福', accent: '#b3201c', lixi: true,
     paper: '#fdf3dc', floor: '#a6201f', coverBg: '#a3161a',
     tiers: [[0, 1.2, 6.4, 0.55, 1.9, '#c8844c'], [0, 2.35, 4.4, 0.27, 0.45, '#b8703c']],
     props: [
@@ -167,6 +167,76 @@ export const THEMES = {
     props: [['tree', -2.7, 1.8, 4.6], ['tree', -4.2, 3.8, 2.6], ['snowman', 0.3, 3.4, 2.5], ['tree', 3.9, 4.4, 2.2], ['gift', -1.5, 4.8, 1.2], ['gift', 2, 5.4, 0.9], ['tree', 2.5, 1.2, 3.6], ['tree', -0.6, 0.9, 2.8], ['tree', 1, 1, 2.1], ['tree', 4.3, 2.1, 2.9], ['lanterns', 2, 3, 1.5, 2.4, 'float'], ['lanterns', -1, 2.4, 1.4, 2.8, 'float'], ['tetKids', 1.9, 4.2, 1.9, 0, 'figure'], ['bench', -3, 5.6, 0.9], ['gift', -0.6, 5.7, 0.7], ['gift', 3.2, 5.9, 0.6]],
     petals: ['#ffffff', '#dcefff', '#ffe9a8'],
     defaults: { cover: 'Giáng Sinh An Lành', title: 'Merry Christmas', message: 'Chúc bạn và gia đình một mùa Giáng Sinh ấm áp, an lành và năm mới tràn đầy may mắn.', signature: 'Thân mến' },
+  },
+  xmasVillage: {
+    id: 'xmasVillage', name: 'Làng Tuyết Đêm Noel', emblem: '❄', accent: '#1f4a8a',
+    paper: '#f4f8fd', floor: '#eef4fb', coverBg: '#132a52',
+    props: [
+      ['snowPine', -2.4, 0.7, 2.6], ['snowCottage', 0.2, 1.4, 3.3], ['snowPine', -3.9, 1.8, 4.1], ['snowPine', 3.9, 2.3, 3.5],
+      ['reindeer', 2.5, 4.3, 2], ['santa', -1.1, 4.6, 2.6, 0, 'figure'], ['xmasGifts', -3.6, 5.4, 1.2], ['candyCanes', 4, 5.7, 1.4], ['xmasGifts', 0.9, 6.2, 0.75],
+    ],
+    petals: ['#ffffff', '#dcefff', '#ffe9a8'],
+    defaults: { cover: 'Đêm Noel Kỳ Diệu', title: 'Merry Christmas', message: 'Chúc bạn một đêm Noel lung linh như làng tuyết, có quà bất ngờ, có người thương và thật nhiều tiếng cười.', signature: 'Thân mến' },
+  },
+  xmasHearth: {
+    id: 'xmasHearth', name: 'Đêm Noel Bên Lò Sưởi', emblem: '✦', accent: '#8a2430',
+    paper: '#fbf4ea', floor: '#e8d2b4', coverBg: '#5a1a22',
+    props: [
+      ['fireplace', 0.3, 1.1, 3.1], ['xmasTreeBig', -3.5, 2.1, 4.4], ['armchair', 3.6, 3, 2.1], ['xmasGifts', -2.1, 4.7, 1.3],
+      ['catSleep', 1.3, 4.9, 0.85], ['cocoa', 3.4, 5.7, 0.75], ['xmasGifts', -3.9, 5.9, 0.8],
+    ],
+    petals: ['#ffffff', '#ffd9a0', '#f4a6a6'],
+    defaults: { cover: 'Giáng Sinh Bên Nhau', title: 'Gửi Người Thương', message: 'Ngoài kia tuyết rơi, trong này có lửa ấm, cây thông và chúng mình. Chúc mùa Giáng Sinh này thật bình yên.', signature: 'Thương thật nhiều' },
+  },
+  xmasChurch: {
+    id: 'xmasChurch', name: 'Nhà Thờ Đêm Thánh', emblem: '★', accent: '#2a3a8a',
+    paper: '#f6f4fb', floor: '#dcd6e8', coverBg: '#1c2458',
+    props: [
+      ['church', 0, 1.2, 4.3], ['xmasTreeBig', -3.9, 2.3, 3.6], ['xmasTreeBig', 3.9, 2.6, 3.2], ['starLanterns', -2.6, 1.5, 1.9, 2.3, 'float'], ['starLanterns', 2.5, 1.7, 1.6, 2.1, 'float'],
+      ['choirKids', 0.1, 4.6, 2.1, 0, 'figure'], ['poinsettia', -2.5, 4.9, 1], ['poinsettia', 2.6, 5.1, 0.95], ['xmasGifts', -3.9, 5.9, 0.85], ['candyCanes', 4, 5.9, 1.1],
+    ],
+    petals: ['#ffffff', '#ffe27a', '#f4a6c0', '#a8d0ff'],
+    defaults: { cover: 'Mừng Chúa Giáng Sinh', title: 'Đêm An Lành', message: 'Chúc bạn và gia đình một mùa Giáng Sinh an lành. Mong tiếng chuông nhà thờ mang bình yên và yêu thương đến từng ngôi nhà.', signature: 'Thân chúc' },
+  },
+  xmasNativity: {
+    id: 'xmasNativity', name: 'Hang Đá Bê-lem', emblem: '★', accent: '#6a3a8a',
+    paper: '#fbf3e6', floor: '#ead6a8', coverBg: '#3a2458',
+    props: [
+      ['palm', -4.3, 1.4, 3.4, 0, 'sway'], ['nativity', 0, 1.4, 3.4], ['palm', 4.2, 2.2, 3, 0, 'sway'], ['angel', -2.7, 2.4, 2.1, 2.3, 'float'], ['starLanterns', 2.6, 2, 1.6, 2.4, 'float'],
+      ['sheep', -2.8, 4.5, 1.1], ['sheep', 2.7, 4.9, 1], ['poinsettia', -1, 5.7, 0.9], ['poinsettia', 4, 5.9, 0.8], ['xmasGifts', 1.3, 6.1, 0.7],
+    ],
+    petals: ['#fffbe6', '#ffe27a', '#e8c4ff'],
+    defaults: { cover: 'Hang Đá Đêm Đông', title: 'Giáng Sinh An Bình', message: 'Ánh sao đêm ấy vẫn sáng mãi. Chúc bạn một mùa Giáng Sinh bình an, ấm áp tình thân và tràn đầy hy vọng.', signature: 'Thân chúc' },
+  },
+  xmasCandy: {
+    id: 'xmasCandy', name: 'Phố Kẹo Ngọt Noel', emblem: '❄', accent: '#c2386a',
+    paper: '#fff4f8', floor: '#fde8f0', coverBg: '#7a1f48',
+    props: [
+      ['lollipops', -3.9, 1.7, 3.4, 0, 'sway'], ['gingerHouse', -0.3, 1.4, 3.2], ['candyCanes', 2.4, 1.9, 2.2], ['lollipops', 3.9, 2.4, 3, 0, 'sway'],
+      ['toySoldier', -2.4, 4.3, 2.5, 0, 'figure'], ['snowman', 0.7, 4.5, 1.9], ['toySoldier', 2.7, 4.7, 2.2], ['xmasGifts', -3.9, 5.8, 1], ['bearGift', 1.3, 6.1, 1], ['giftRose', 4, 6, 0.8],
+    ],
+    petals: ['#f48fb1', '#a8d0ff', '#ffe27a', '#9be8c0'],
+    defaults: { cover: 'Giáng Sinh Ngọt Ngào', title: 'Gửi Bạn Nhỏ', message: 'Chúc bạn một Giáng Sinh ngọt như kẹo, rộn ràng như phố đồ chơi và có thật nhiều quà dưới gốc thông!', signature: 'Ông già Noel gửi tặng' },
+  },
+  tetMarket: {
+    id: 'tetMarket', name: 'Chợ Hoa Ngày Tết', emblem: '福', accent: '#c0392b', lixi: true,
+    paper: '#fff4e4', floor: '#f3d8b8', coverBg: '#a3161a',
+    props: [
+      ['kumquat', -3.7, 2.1, 3.4], ['flowerBike', 0.3, 2, 2.9], ['peach', 3.9, 2, 3.7, 0, 'sway'], ['lanterns', 2.4, 3.4, 1.5, 2.4, 'float'],
+      ['aoDai', -1.5, 4.3, 2.9, 0, 'figure'], ['marigolds', 2.3, 5, 1.2], ['marigolds', -3.7, 5.8, 0.95], ['melon', 3.9, 6.1, 0.8],
+    ],
+    petals: ['#f48fb1', '#ffd21f', '#f8bbd0'],
+    defaults: { cover: 'Du Xuân Chợ Hoa', title: 'Xuân Này Rực Rỡ', message: 'Chúc nhà mình năm mới đào nở thắm, quất sai trĩu quả, ai cũng khoẻ mạnh, bình an và có thật nhiều niềm vui.', signature: 'Con cháu kính chúc' },
+  },
+  tetLion: {
+    id: 'tetLion', name: 'Múa Lân Đón Xuân', emblem: '福', accent: '#b3201c', lixi: true,
+    paper: '#fdf0dc', floor: '#9a1a1e', coverBg: '#6a0e1e',
+    props: [
+      ['firecrackers', -4.3, 1.7, 3.4], ['firecrackers', 4.4, 1.6, 3.2], ['lanterns', -2.3, 1.4, 1.8, 2.5, 'float'], ['lanterns', -0.3, 1.1, 1.6, 2.8, 'float'],
+      ['lionDance', 0.7, 2.7, 2.9, 0, 'sway'], ['ongDia', -2.6, 4.3, 2.3, 0, 'figure'], ['lionDrum', 3.5, 4.7, 1.6], ['peach', -4.1, 6, 1.5], ['melon', 1.3, 6.1, 0.8],
+    ],
+    petals: ['#ffd21f', '#d81f1f', '#ff8ab0'],
+    defaults: { cover: 'Múa Lân Đón Xuân', title: 'Năm Mới Phát Tài', message: 'Tùng tùng xèng! Chúc bạn năm mới lân về tận cửa, lộc đầy túi áo, làm gì cũng hanh thông như tiếng trống đầu xuân.', signature: 'Thân chúc' },
   },
 };
 

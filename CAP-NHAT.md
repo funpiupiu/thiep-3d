@@ -21,6 +21,163 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.10.0 – 2026-12-04 19:07 – Thêm 3 mẫu Giáng Sinh nhiều màu: Nhà Thờ, Hang Đá, Phố Kẹo
+**Tóm tắt:** thêm 3 mẫu Giáng Sinh nhiều màu, nhiều hình, có nhà thờ. Giáng Sinh giờ có 7 mẫu, toàn bộ có 26 mẫu.
+
+**Yêu cầu:** người dùng muốn thêm nhiều mẫu Giáng Sinh đẹp, nhiều màu sắc, nhiều hình ảnh, có hình nhà thờ.
+
+**Thêm mới:**
+- **Nhà Thờ Đêm Thánh**:
+  - Nhà thờ trắng ba tháp mái xanh có thánh giá vàng. Có cửa sổ hoa hồng kính màu 12 cánh cầu vồng, cửa sổ vòm kính màu ở hai tháp và hai bên. Đồng hồ tháp chuông, chuông vàng, cửa chính sáng ấm có vòng nguyệt quế, dây đèn màu viền mái.
+  - Đèn ông sao đỏ, vàng, xanh treo lơ lửng.
+  - Ba em hát thánh ca áo đỏ, xanh dương, xanh lá cầm sách hát, nốt nhạc bay quanh.
+  - Hai cây thông trang trí, chậu hoa trạng nguyên, quà, gậy kẹo.
+  - Phông: đêm tím có sao chổi, đèn mờ nhiều màu, phố đêm. Nền: quảng trường lát đá, thảm đỏ dẫn vào cửa nhà thờ.
+- **Hang Đá Bê-lem**:
+  - Hang đá mái rơm. Mẹ Maria áo choàng xanh, Thánh Giuse cầm gậy, Hài Nhi trong máng cỏ toả sáng, ngôi sao trên mái.
+  - Thiên thần cánh trắng, vầng hào quang vàng, thổi kèn bay lơ lửng.
+  - Đàn cừu, hai cây dừa, đèn ông sao, hoa trạng nguyên, quà.
+  - Phông: trời chạng vạng tím hồng, ngôi sao lớn toả tia, nhà thờ nhỏ trên đồi. Nền: rơm vàng.
+- **Phố Kẹo Ngọt Noel**:
+  - Nhà bánh gừng phủ kem trắng, kẹo dẻo nhiều màu trên mái, cửa hồng, kẹo bạc hà.
+  - Kẹo mút xoáy cầu vồng, gậy kẹo, hai chú lính đồ chơi, người tuyết, gấu ôm quà, hộp quà.
+  - Phông: sọc kẹo pastel, mây, bóng bay 7 màu, cốm màu rắc khắp. Nền: ô cờ hồng trắng rắc cốm.
+- Cả 3 mẫu nằm trong dịp "Lễ Tết", xếp ngay sau mẫu Giáng Sinh gốc.
+
+**Sửa lỗi:** quầng sáng của sao, đèn ông sao, nến bị viền giấy cắt thành một đĩa tròn màu kem quanh hình. Nguyên nhân là viền giấy được cắt theo mọi điểm có màu, kể cả quầng sáng mờ. Cách sửa: trong hình cắt, quầng sáng chỉ phủ lên phần giấy đã vẽ. Sửa này áp dụng cho cả 4 mẫu của bản 1.9.0.
+
+**Cải tiến:**
+- Ảnh thu nhỏ của 7 mẫu mùa lễ được chụp lại sau khi sửa quầng sáng.
+- Hạn mức gói trang người nhận nâng từ 750 KB lên 800 KB. Gói nhúng trong tệp thiệp, nay 761 KB vì có tranh của 7 mẫu mới; thêm 11 KB không ảnh hưởng đáng kể khi gửi tệp.
+- Bài kiểm tra đồng bộ gói theo dõi thêm `art-season.js`.
+
+**Tệp thay đổi:**
+- `public/js/art-season.js`: thêm 11 hình mới, 3 phông, 3 nền; sửa quầng sáng.
+- `public/js/themes.js`: 3 mẫu mới.
+- `public/js/occasions.js`: xếp mẫu mới vào dịp Lễ Tết.
+- Mới: `public/thumbs/xmasChurch.jpg`, `xmasNativity.jpg`, `xmasCandy.jpg`. Chụp lại ảnh thu nhỏ của 4 mẫu bản 1.9.0.
+- `public/bang-gia.html`, `README.md`, `scripts/e2e.mjs`: 26 mẫu.
+- `scripts/test.mjs`: hạn mức gói 800 KB, theo dõi `art-season.js`.
+- `public/vendor/viewer.js`: dựng lại gói.
+- `package.json` 1.10.0.
+
+**Kiểm thử:**
+- 38 bài đơn vị và 47 bài giao diện, tổng 85 bài, đạt hết. Bài dựng mọi mẫu chạy cả 26 mẫu: đủ sáng, đủ màu, trong giới hạn tam giác, lời chúc không bị che.
+- Đã xem ảnh chụp toàn cảnh và cận cảnh của cả 3 mẫu mới.
+
+**Giới hạn đã biết:**
+- Chưa có nhạc Giáng Sinh riêng.
+- Chưa thử trên điện thoại thật.
+
+**Công khai:** chưa đẩy.
+
+## 1.9.0 – 2026-12-04 18:58 – Thêm 4 mẫu Giáng Sinh và Tết
+**Tóm tắt:** thêm 2 mẫu Giáng Sinh và 2 mẫu Tết, nâng tổng số từ 19 lên 23 mẫu. Mỗi mẫu có cảnh, phông, nền và lời chúc riêng.
+
+**Yêu cầu:** người dùng yêu cầu thêm các mẫu Giáng Sinh và Tết.
+
+**Thêm mới:**
+- **Làng Tuyết Đêm Noel**:
+  - Phông: trời đêm có cực quang, trăng tròn, xe tuần lộc bay ngang trăng, làng nhỏ sáng đèn, tuyết rơi.
+  - Cảnh: ngôi nhà mái phủ tuyết có ống khói, cửa sổ sáng ấm, vòng nguyệt quế, dây đèn màu; ba cây thông phủ tuyết; ông già Noel vác túi quà; tuần lộc mũi đỏ; gậy kẹo, chồng quà. Nền tuyết có dấu chân.
+- **Đêm Noel Bên Lò Sưởi**:
+  - Phông: tường xanh, cửa sổ nhìn ra đêm tuyết, dây kim tuyến và đèn.
+  - Cảnh: lò sưởi gạch có lửa cháy, bốn chiếc tất, nến; cây thông lớn có ngôi sao và quả châu; ghế bành đỏ vắt chăn len kẻ ô; mèo cam ngủ trên đệm; hai cốc ca cao; hộp quà. Nền sàn gỗ có thảm tròn.
+  - Nằm cả trong dịp Tình yêu.
+- **Chợ Hoa Ngày Tết**:
+  - Phông: dãy phố nhiều màu cắm cờ, dây đèn lồng, cánh hoa bay.
+  - Cảnh: xe đạp chở đào, mai và giỏ cúc vạn thọ; cây quất treo bao lì xì; cành đào; cô gái áo dài đỏ cầm cành đào; chậu cúc vạn thọ. Nền gạch lát có cánh hoa.
+  - Nằm cả trong dịp Cha mẹ.
+- **Múa Lân Đón Xuân**:
+  - Phông: pháo hoa, mái nhà cổ, hàng đèn lồng.
+  - Cảnh: con lân có đầu, thân vảy và chân người múa; Ông Địa cầm quạt; trống lân; hai dây pháo, đèn lồng, chậu đào, dưa hấu "Lộc". Nền đỏ rắc xác pháo.
+- Cả 4 mẫu nằm trong dịp "Lễ Tết". Hai mẫu Tết mới và mẫu Tết Sum Vầy bật sẵn trò bốc lì xì.
+- Mọi hình vẽ bằng mã (canvas), phong cách giấy cắt viền mực, không dùng ảnh hay hình của bên khác nên an toàn bản quyền khi bán.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:** trò bốc lì xì không còn gắn cứng với mẫu Tết Sum Vầy mà theo cờ `lixi` của từng mẫu.
+
+**Tệp thay đổi:**
+- Mới: `public/js/art-season.js` (16 hình mới, 4 phông, 4 nền), `public/thumbs/xmasVillage.jpg`, `xmasHearth.jpg`, `tetMarket.jpg`, `tetLion.jpg`.
+- `public/js/themes.js`: 4 mẫu mới, cờ `lixi`.
+- `public/js/scene.js`: nạp tranh mới.
+- `public/js/occasions.js`: xếp mẫu mới vào dịp Lễ Tết, Tình yêu, Cha mẹ.
+- `public/js/main.js`: bật lì xì theo cờ của mẫu.
+- `public/bang-gia.html`, `README.md`: 23 mẫu.
+- `scripts/e2e.mjs`: bài dựng mọi mẫu đổi tên thành 23 mẫu.
+- `package.json` 1.9.0.
+
+**Kiểm thử:**
+- 38 bài đơn vị và 47 bài giao diện, tổng 85 bài, đạt hết.
+- Bài dựng mọi mẫu chạy cả 4 mẫu mới: đủ sáng, đủ màu, trong giới hạn tam giác, lời chúc không bị che.
+- Đã xem ảnh chụp từng mẫu ở góc toàn cảnh và cận cảnh. Sau khi xem, đã sửa:
+  - mũi lân, thêm râu;
+  - dời đèn lồng đang che chữ ký;
+  - gạch lò sưởi lòi ra mép;
+  - chăn trên ghế bành.
+- Trang chủ cỡ 375px, lọc "Lễ Tết": hiện đủ 8 mẫu, ảnh thu nhỏ tải đủ, không cuộn ngang.
+
+**Giới hạn đã biết:**
+- Mẫu mới nằm cuối danh sách "Tất cả" ở trang chủ.
+- Chưa có nhạc Giáng Sinh riêng; mẫu Noel dùng nhạc hộp nhạc.
+- Chưa thử trên điện thoại thật.
+
+**Công khai:** chưa đẩy.
+
+## 1.8.0 – 2026-12-04 18:34 – Gửi riêng tên cho nhiều người, bốc lì xì đầu năm
+**Tóm tắt:**
+- Một mẫu thiệp gửi được cho cả danh sách: mỗi người nhận một liên kết mang đúng tên mình, lời chúc cũng gọi đúng tên. Hợp chúc Tết khách hàng, họ hàng, cả lớp.
+- Thiệp có thêm trò **bốc lì xì**: người nhận chọn một trong sáu bao đỏ và nhận một câu lộc đầu năm kèm số may mắn.
+
+**Yêu cầu:** tiếp tục cải tiến, tư duy sáng tạo. Còn khoảng 2 tháng tới Tết Đinh Mùi (6/2/2027), mùa gửi thiệp lớn nhất năm, nên hai tính năng đều nhắm vào dịp này. Gửi riêng tên cũng là lý do rõ để chủ cửa hàng mua gói trả phí.
+
+**Thêm mới:**
+- **Gửi riêng tên cho nhiều người** (bước Gửi, nút ngay dưới "Sao chép liên kết thiệp"):
+  - Dán danh sách tên, mỗi dòng một tên; dấu phẩy, chấm phẩy cũng tách được. Tên trùng tự bỏ, tối đa 300 người.
+  - Tên người nhận cũ trong bìa, tiêu đề và lời chúc được đổi thành tên từng người. Ví dụ thiệp viết cho "Ông Bà" thành "Chị Lan", "Anh Tú".
+  - Mỗi dòng có nút **Sao chép**, và nút **Gửi** mở bảng chia sẻ của điện thoại. Dòng đã gửi chuyển xanh, "Đã chép ✓", để biết còn ai chưa gửi.
+  - **Sao chép tất cả**: dạng "Tên: liên kết", mỗi người một đoạn. **Tải bảng (.csv)**: mở được bằng Excel, đúng dấu tiếng Việt.
+  - Bản miễn phí làm liên kết cho 3 người đầu. Gói Trọn Vẹn không giới hạn. Bảng giá thêm dòng so sánh.
+  - Chỉ dùng cho thiệp gửi được bằng liên kết, tức thiệp không có ảnh và giọng nói.
+- **Bốc lì xì đầu năm** (bước Bất ngờ, ô "Thêm trò bốc lì xì đầu năm"):
+  - Người gửi tự viết tối đa 8 câu lộc riêng, mỗi dòng một câu, ví dụ "Hè này cả nhà đi Đà Lạt". Để trống thì dùng 15 câu chúc có sẵn.
+  - Người nhận gặp bước "Có sáu bao lì xì đầu năm → Bốc lì xì" trong mạch xem, sau quà và trước điều ước.
+  - Mỗi người bốc một bao. Bao được chọn nổi lên, các bao khác mờ đi, pháo hoa nổ, hiện "Lộc đầu năm của Bà Ngoại", câu lộc và số may mắn 2 chữ số.
+  - Nút **Khoe lộc** chia sẻ hoặc sao chép câu lộc để khoe lên Zalo.
+  - Chọn mẫu Tết Sum Vầy thì trò này bật sẵn, bỏ được.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- Bảng Gói Trọn Vẹn ở bước Gửi và trang Bảng giá nêu thêm quyền gửi riêng tên không giới hạn.
+- Liên kết thiệp và máy chủ nhận thêm hai trường `lixi` (chỉ nhận đúng `true`) và `lucky` (tối đa 300 ký tự).
+
+**Tệp thay đổi:**
+- Mới: `public/js/many.js` (tách tên, đổi tên, bảng csv), `public/js/lixi.js` (câu lộc, chia bao, hộp bốc lì xì).
+- `public/studio.html`: ô lì xì, nút và hộp "Gửi riêng tên".
+- `public/js/main.js`: trường mới, bật sẵn với mẫu Tết, dựng danh sách liên kết, giới hạn 3 người cho bản miễn phí.
+- `public/js/viewer.js`, `public/js/journey.js`: bước bốc lì xì.
+- `public/js/link.js`, `server.js`: trường `lixi`, `lucky`.
+- `public/css/viewer.css`: bao lì xì; `public/css/app.css`: danh sách gửi.
+- `public/bang-gia.html`: hai dòng so sánh mới.
+- `scripts/test.mjs`, `scripts/e2e.mjs`: thêm 2 bài mỗi tệp.
+- `package.json` 1.8.0.
+
+**Kiểm thử:**
+- 38 bài đơn vị và 47 bài giao diện, tổng 85 bài, đạt hết.
+- Bài mới: tách tên và bỏ trùng; đổi tên trong lời chúc; bảng csv có BOM và ngoặc kép; sáu bao đủ câu khác nhau; lộc riêng đi qua liên kết; dữ liệu lạ `lixi: 'yes'` bị chặn.
+- Thử trên bản web tĩnh ở cỡ điện thoại 390px: chọn mẫu Tết bật lì xì; 5 tên có một tên trùng ra 3 liên kết và báo còn 1 người; mở liên kết của "Anh Tú" thì phong bì ghi "Gửi Anh Tú".
+- Thử ở cỡ 360px và 375px: sáu bao nằm trọn trong hộp, chọn bao thứ năm thì hiện lộc riêng, mạch đi tiếp sang "Ước một điều".
+
+**Giới hạn đã biết:**
+- Video dọc và thiệp giấy chưa có cảnh bốc lì xì.
+- Bốc lại được nếu người nhận tải lại trang; trò này để vui, không tính là lộc thật.
+- Liên kết gửi riêng tên vẫn phải gửi từng người bằng tay hoặc qua bảng .csv; chưa tự gửi hàng loạt qua Zalo.
+- Chưa thử trên iPhone thật.
+
+**Công khai:** chưa đẩy.
+
 ## 1.7.0 – 2026-12-04 16:57 – Sổ ngày quan trọng, ảnh xem trước khi gửi liên kết
 **Tóm tắt:**
 - Người dùng ghi được ngày sinh nhật và ngày kỷ niệm của người thân. Gần tới ngày, trang chủ nhắc và một chạm là mở sẵn thiệp đúng người, đúng dịp.
@@ -68,7 +225,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Ảnh xem trước giống nhau cho mọi thiệp, vì nội dung thiệp nằm sau dấu # nên máy chủ của Zalo không đọc được.
 - Chưa thử dán liên kết thật vào Zalo. Zalo có thể giữ ảnh cũ của liên kết trong bộ nhớ đệm một thời gian.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 17:12, commit `970c5b6` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.6.1 – 2026-12-04 15:30 – Giao diện điện thoại: đủ menu, không nút nào bị cắt
 **Tóm tắt:** trên điện thoại, kể cả màn hẹp 320px, menu trang chủ hiện đủ; thanh nút trang làm thiệp và trang người nhận vừa khung; bản xem trước thiệp giấy không còn tràn.

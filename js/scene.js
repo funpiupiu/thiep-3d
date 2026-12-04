@@ -6,6 +6,7 @@ import './scenes-art.js';
 import './art-hd.js';
 import { paperStack } from './art-craft.js';
 import './art-craft2.js';
+import './art-season.js';
 import { STRUCTURES } from './structures.js';
 import './structures2.js';
 import { buildMemories } from './memories.js';

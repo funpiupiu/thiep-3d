@@ -10,6 +10,7 @@ export function planSteps(card) {
     ...(card.voice ? [{ id: 'voice', ask: 'Có một giọng nói quen', act: 'Nghe lời nhắn' }] : []),
     ...(card.memories?.length ? [{ id: 'memories', ask: 'Vài khoảnh khắc được giữ lại', act: 'Xem ký ức' }] : []),
     ...(hasGift(card) ? [{ id: 'gift', ask: 'Còn một món quà đang giấu', act: 'Mở quà' }] : []),
+    ...(card.lixi ? [{ id: 'lixi', ask: 'Có sáu bao lì xì đầu năm', act: 'Bốc lì xì' }] : []),
     { id: 'wish', ask: 'Nhắm mắt lại và nghĩ về một điều', act: 'Ước một điều' },
     { id: 'reply', ask: 'Người gửi đang chờ bạn', act: 'Nhắn lại' },
   ];

@@ -5,7 +5,7 @@ import { pack, unpack } from './pack.js';
 import { cleanGuests } from './guests.js';
 import { OPEN_AT } from './when.js';
 
-const TEXT = { to: 60, cover: 60, title: 60, message: 400, signature: 60, secret: 200, friends: 800, gift: 120, openAt: 16, music: 20 };
+const TEXT = { to: 60, cover: 60, title: 60, message: 400, signature: 60, secret: 200, friends: 800, gift: 120, openAt: 16, music: 20, lucky: 300 };
 export const MAX_LINK = 4000;
 
 // Ảnh và giọng nói quá lớn cho một liên kết.
@@ -18,6 +18,7 @@ export async function encodeCard(card) {
   if (card.guests?.length) small.guests = card.guests;
   if (card.hideFigure) small.hideFigure = true;
   if (card.pro) small.pro = true;
+  if (card.lixi) small.lixi = true;
   if (Object.keys(card.tweaks).length) small.tweaks = card.tweaks;
   return pack(small);
 }
@@ -33,7 +34,7 @@ export async function decodeCard(code) {
 
 export function cleanCard(input) {
   const theme = Object.hasOwn(THEMES, input.theme) ? input.theme : 'teacher';
-  const card = { theme, light: Object.hasOwn(LIGHTS, input.light) ? input.light : 'sunset', angle: num(input.angle, 60, 125, 104), hideFigure: input.hideFigure === true, pro: input.pro === true, tweaks: {}, layers: [], backdrop: '', voice: '', giftImage: '', memories: [] };
+  const card = { theme, light: Object.hasOwn(LIGHTS, input.light) ? input.light : 'sunset', angle: num(input.angle, 60, 125, 104), hideFigure: input.hideFigure === true, pro: input.pro === true, lixi: input.lixi === true, tweaks: {}, layers: [], backdrop: '', voice: '', giftImage: '', memories: [] };
   for (const [k, max] of Object.entries(TEXT)) card[k] = typeof input[k] === 'string' ? input[k].slice(0, max) : '';
   card.ink = validInk(input.ink) ? input.ink : '';
   card.guests = cleanGuests(input.guests);
