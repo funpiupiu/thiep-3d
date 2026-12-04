@@ -1,4 +1,5 @@
 // Xuất thiệp thành một tệp HTML tự chạy, và quay video.
+import { validInk, inkBox, inkPaths } from './ink.js';
 import { THEMES } from './themes.js';
 import { customArtUrls, loadBrand } from './util.js';
 import { setMusic, musicStream, isPlaying } from './music.js';
@@ -40,7 +41,7 @@ function fallback(card, poster, memories) {
   const style = '<style>#fallback{position:absolute;inset:0;min-height:100%;overflow:auto;padding:28px 20px 60px;text-align:center;background:#f6ecdc;color:#3d2c1e;font:18px/1.7 "Be Vietnam Pro",system-ui,sans-serif}#fallback img{width:100%;max-width:720px;border-radius:14px}#fallback h1{font:italic 700 30px/1.3 "Playfair Display",serif;margin:20px 0 8px}#fallback p{max-width:560px;margin:12px auto;white-space:pre-line}#fallback small{display:block;margin-top:26px;font-size:14px}</style>';
   const body = locked
     ? `<h1>${esc(card.to ? `${card.to} ơi, chờ một chút nhé` : 'Chờ một chút nhé')}</h1><p>Thiệp sẽ mở vào ngày ${esc(card.openAt.split('-').reverse().join('/'))}.</p>`
-    : `${poster ? `<img src="${poster}" alt="">` : ''}<h1>${esc(card.title)}</h1><p>${esc(card.message)}</p><p><i>${esc(card.signature)}</i></p>${memories.map((m) => `<p><img src="${m.src}" alt=""><i>${esc(m.caption)}</i></p>`).join('')}`;
+    : `${poster ? `<img src="${poster}" alt="">` : ''}<h1>${esc(card.title)}</h1><p>${esc(card.message)}</p>${validInk(card.ink) ? `<svg viewBox="${inkBox(card.ink)}" width="200" style="fill:none;stroke:#5a1f2c;stroke-width:2.4;stroke-linecap:round">${inkPaths(card.ink).map((d) => `<path d="${d}"/>`).join('')}</svg>` : ''}<p><i>${esc(card.signature)}</i></p>${memories.map((m) => `<p><img src="${m.src}" alt=""><i>${esc(m.caption)}</i></p>`).join('')}`;
   return `${style}<div id="fallback">${body}<small>Đây là bản xem tĩnh. Để thấy thiệp 3D chuyển động, hãy mở tệp này bằng trình duyệt trên máy tính, hoặc nhờ người gửi gửi liên kết hay video.</small></div>`;
 }
 

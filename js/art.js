@@ -1,4 +1,5 @@
 // Toàn bộ hình vẽ của thiệp được tạo bằng canvas 2D.
+import { drawInk, validInk } from './ink.js';
 import { volume, paintFinish, paperEdge } from './paint.js';
 
 export function canvas(w, h) {
@@ -127,15 +128,17 @@ function notePanel(g, card, theme) {
   g.fillStyle = '#d4b26a';
   g.fillRect(x + w / 2 - 70, y + 118, 140, 2);
   g.fillStyle = '#4a3a2c';
+  const signed = validInk(card.ink);
   let size = 46, lines;
   do {
     g.font = `400 ${size}px ${SANS}`;
     lines = wrap(g, card.message, w - 76);
     size -= 1;
-  } while (lines.length * (size * 1.6) > 300 && size > 15);
+  } while (lines.length * (size * 1.6) > (signed ? 238 : 300) && size > 15);
   lines.forEach((l, i) => g.fillText(l, x + w / 2, y + 176 + i * size * 1.65));
   g.fillStyle = theme.accent;
-  fitText(g, card.signature, x + w / 2, y + h - 40, w - 70, 28, SERIF, 'italic 400');
+  if (signed) drawInk(g, card.ink, x + 70, y + h - 118, w - 140, 92, theme.accent);
+  else fitText(g, card.signature, x + w / 2, y + h - 40, w - 70, 28, SERIF, 'italic 400');
   // dấu sáp
   ellipse(g, x + w - 6, y + h - 90, 34, 34, '#a8202c');
   ellipse(g, x + w - 6, y + h - 90, 22, 22, '#c63844');

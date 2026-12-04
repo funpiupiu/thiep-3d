@@ -13,12 +13,12 @@
   <link rel="stylesheet" href="./vendor/fonts/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="modulepreload" href="./js/chunk-U76WVC7R.js">
-  <link rel="modulepreload" href="./js/chunk-JPD6FGTF.js">
-  <link rel="modulepreload" href="./js/chunk-P5JMUPQC.js">
-  <link rel="modulepreload" href="./js/chunk-FXPJDPFN.js">
-  <link rel="modulepreload" href="./js/chunk-ZOBBSF2G.js">
+  <link rel="modulepreload" href="./js/chunk-AQTCDPRJ.js">
+  <link rel="modulepreload" href="./js/chunk-XLOCPWHG.js">
+  <link rel="modulepreload" href="./js/chunk-JXWKJ5F6.js">
+  <link rel="modulepreload" href="./js/chunk-YX76FVCF.js">
   <link rel="modulepreload" href="./js/chunk-JOUDRYFY.js">
-  <link rel="modulepreload" href="./js/chunk-K2KTK2Q4.js">
+  <link rel="modulepreload" href="./js/chunk-SSRTKPXG.js">
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -67,6 +67,7 @@
     </div>
 
     <div class="tab" id="tab-theme">
+      <button type="button" class="send fast" id="open-quick"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 5 13h6l-1 9 8-11h-6Z"/></svg><span><b>Làm nhanh 60 giây</b><small>Trả lời vài câu, có ngay lời chúc đúng xưng hô và cảnh phù hợp</small></span></button>
       <label>Dịp tặng<select id="occasion"></select></label>
       <div id="themes"></div>
       <label class="check"><input type="checkbox" id="f-figure"> Hiện nhân vật của mẫu</label>
@@ -85,6 +86,11 @@
         <div id="wishes"></div>
       </details>
       <label>Ký tên<input id="f-signature" maxlength="60"></label>
+      <div class="hand-box">
+        <span id="ink-preview" hidden></span>
+        <button type="button" id="ink-open">Ký bằng tay</button>
+        <button type="button" id="ink-remove" class="danger" hidden>Xoá chữ ký</button>
+      </div>
       <details class="group-box">
       <summary>Cùng ký tên</summary>
       <label>Lời chúc của mọi người<textarea id="f-friends" rows="3" maxlength="800" placeholder="Mỗi dòng một người, ví dụ:&#10;Lan: Chúc cô luôn vui!&#10;Minh: Em cảm ơn cô"></textarea></label>
@@ -148,6 +154,12 @@
         <label>Liên kết (chỉ mở được khi app đang chạy)<input id="share-url" readonly></label>
         <button type="button" class="wide" id="copy">Sao chép liên kết</button>
       </div>
+      <details class="group-box" id="remind">
+        <summary>Nhắc tôi dịp này hằng năm</summary>
+        <label>Ngày của dịp này<input type="date" id="remind-date"></label>
+        <button type="button" class="wide" id="remind-save">Tải tệp lịch nhắc</button>
+        <small>Mở tệp để thêm vào lịch của bạn, lịch sẽ báo trước 3 ngày. Không cần tài khoản.</small>
+      </details>
       <div class="actions">
         <button type="button" id="open-library">Thiệp đã lưu</button>
         <button type="button" id="new-card">Thiệp mới</button>
@@ -155,6 +167,36 @@
     </div>
     <div class="steps"><button type="button" id="step-back">Quay lại</button><button type="button" class="primary" id="step-next"></button></div>
   </aside>
+
+  <dialog id="quick" aria-labelledby="q-title">
+    <form method="dialog">
+      <div class="panel-head"><h2 id="q-title">Làm nhanh 60 giây</h2><button type="button" class="link" id="q-close">Đóng</button></div>
+      <p class="q-h" id="q-l1">Thiệp dành cho ai?</p>
+      <div class="q-chips" id="q-relation" role="group" aria-labelledby="q-l1"></div>
+      <div class="q-row">
+        <label>Tên ghi trên thiệp<input id="q-to" maxlength="40" required placeholder="Mẹ Hương"></label>
+        <label>Bạn gọi họ là<input id="q-you" maxlength="20"></label>
+        <label>Bạn xưng là<input id="q-me" maxlength="20"></label>
+      </div>
+      <p class="q-h" id="q-l2">Nhân dịp gì?</p>
+      <div class="q-chips" id="q-occasion" role="group" aria-labelledby="q-l2"></div>
+      <div class="q-chips soft" id="q-tone" role="group" aria-label="Giọng điệu"></div>
+      <label>Một kỷ niệm giữa hai người (nếu muốn)<input id="q-memory" maxlength="90" placeholder="bát cháo nóng hôm mưa năm ấy"></label>
+      <label>Lời chúc<textarea id="q-message" rows="4" maxlength="400"></textarea></label>
+      <button type="button" class="link" id="q-again">Đổi lời khác</button>
+      <p class="q-h" id="q-l3">Chọn cảnh</p>
+      <div class="q-themes" id="q-themes" role="group" aria-labelledby="q-l3"></div>
+      <label>Ký tên<input id="q-from" maxlength="60" placeholder="Con gái của mẹ"></label>
+      <button class="primary wide q-go">Dựng thiệp</button>
+    </form>
+  </dialog>
+
+  <dialog id="ink" aria-labelledby="ink-title">
+    <div class="panel-head"><h2 id="ink-title">Ký bằng tay</h2><button type="button" class="link" id="ink-close">Đóng</button></div>
+    <p class="note">Ký bằng ngón tay, bút hoặc chuột. Người nhận sẽ thấy chữ ký được viết ra từng nét.</p>
+    <canvas id="ink-pad" width="1024" height="400" aria-label="Khung ký tên"></canvas>
+    <div class="actions"><button type="button" id="ink-undo">Bỏ nét cuối</button><button type="button" id="ink-clear">Ký lại</button><button type="button" class="primary" id="ink-ok">Dùng chữ ký này</button></div>
+  </dialog>
 
   <dialog id="library">
     <div class="panel-head"><h2>Thiệp đã lưu</h2><button type="button" class="link" id="library-close">Đóng</button></div>

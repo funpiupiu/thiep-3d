@@ -186,3 +186,11 @@ a.plain { width: max-content; }
 @media (max-height: 480px) { .memory { bottom: 6px; padding: 3px 7px; } .memory button { width: 42px; height: 42px; } }
 .memory .done { white-space: nowrap; }
 .memory .dots .done { padding: 0; }
+
+/* chữ ký tay và thổi bằng hơi */
+.hand { display: block; height: 78px; max-width: 80%; margin: 10px auto 0; overflow: visible; }
+.hand path { fill: none; stroke: var(--accent, #7a2036); stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: signing .8s linear forwards; }
+@keyframes signing { to { stroke-dashoffset: 0; } }
+[data-motion="calm"] .hand path { animation: none; stroke-dashoffset: 0; }
+.mic { position: fixed; left: 50%; top: max(18px, env(safe-area-inset-top)); transform: translateX(-50%); min-height: 44px; padding: 9px 20px; border: 1px solid rgba(255, 226, 170, .55); border-radius: 99px; background: rgba(30, 16, 10, .62); color: #ffeecb; font: inherit; font-size: 15px; max-width: 92vw; z-index: 6; cursor: pointer; }
+.mic:disabled { cursor: default; }

@@ -743,6 +743,24 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     lean.tx = (e.clientX / innerWidth - 0.5) * 2;
     lean.ty = (e.clientY / innerHeight - 0.5) * 2;
   });
+  // Nghiêng điện thoại thì cảnh nghiêng theo. Mốc là tư thế đang cầm, tự trôi về khi đổi tư thế.
+  let level = null;
+  function tilt(e) {
+    if (e.beta === null || e.gamma === null || calm()) return;
+    const side = screen.orientation?.angle || 0;
+    const [x, y] = side === 90 ? [e.beta, -e.gamma] : side === 270 ? [-e.beta, e.gamma] : [e.gamma, e.beta];
+    if (Math.abs(x) > 80) return;
+    level ??= { x, y };
+    level.x += (x - level.x) * 0.006;
+    level.y += (y - level.y) * 0.006;
+    lean.tx = clamp((x - level.x) / 16, -1.4, 1.4);
+    lean.ty = clamp((y - level.y) / 16, -1.4, 1.4);
+  }
+  // iPhone đòi hỏi hộp xin phép, dễ làm hỏng khoảnh khắc mở thiệp nên bỏ qua.
+  function followTilt() {
+    if (editable || film || !window.DeviceOrientationEvent || DeviceOrientationEvent.requestPermission) return;
+    window.addEventListener('deviceorientation', tilt);
+  }
   function breathe(now, dt) {
     const k = 1 - Math.exp(-dt * 2.6);
     lean.x += (lean.tx - lean.x) * k;
@@ -847,6 +865,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     build,
     setCustomArt,
     refreshText: paintText,
+    followTilt,
     updateItem,
     select,
     setAngle,
@@ -930,6 +949,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
       dispose(scene);
       for (const art of artCache.values()) toTexture(art, true).dispose();
       scene.environment?.dispose();
+      window.removeEventListener('deviceorientation', tilt);
       renderer.dispose();
       renderer.forceContextLoss();
       dom.remove();

@@ -1,4 +1,5 @@
 // Video dọc tự dựng: đạo diễn cả mạch thiệp thành một đoạn 9:16, quay ngay trong trình duyệt.
+import { drawInk, validInk } from './ink.js';
 import { createStage } from './scene.js';
 import { THEMES, palette } from './themes.js';
 import { SERIF, SANS } from './art.js';
@@ -312,7 +313,8 @@ export async function makeFilm(card, { keepSecret = false, view = () => {}, onPr
         const n = body.lines.join(' ').split(' ').length;
         ink(g, body, W / 2, y + 210, t - 1.3, Math.min(0.16, (dur - 4) / n));
         g.globalAlpha = k * between(t, dur - 2.8, dur - 2);
-        centred(g, card.signature, y + h - 70, serif(34, 'italic 400'), colours.deep, w - 100);
+        if (validInk(card.ink)) drawInk(g, card.ink, W / 2 - 170, y + h - 135, 340, 100, colours.deep, between(t, dur - 2.8, dur - 1.2));
+        else centred(g, card.signature, y + h - 70, serif(34, 'italic 400'), colours.deep, w - 100);
         g.restore();
       },
       voice: (t, dur) => {
