@@ -371,3 +371,29 @@ svg.hand { width: auto; flex: 0 1 auto; }
 
 .open-when input:disabled { opacity: .45; cursor: not-allowed; background: #f3ece6; }
 .pro-lock .link { min-height: 32px; padding: 2px 0; margin-left: 4px; font-size: 14px; text-decoration: underline; }
+
+/* điện thoại hẹp: thanh nút và hàng góc nhìn luôn vừa khung, không cắt nút */
+@media (max-width: 480px) {
+  .dock { padding: 0 8px; }
+  .bar { width: 100%; gap: 2px; padding: 5px; }
+  .bar button { flex: 1 1 0; min-width: 0; justify-content: center; padding: 10px 4px; }
+  .bar #toggle { flex: 2.3 1 0; white-space: nowrap; padding-inline: 10px; }
+  .bar #toggle span { overflow: hidden; text-overflow: ellipsis; }
+  .views { width: calc(100vw - 16px); justify-content: space-between; padding: 4px; }
+  .views button { flex: 1 1 auto; min-height: 36px; padding: 7px 4px; font-size: 11.5px; text-align: center; white-space: nowrap; }
+}
+@media (max-width: 380px) {
+  .bar #toggle { flex: 2.8 1 0; gap: 5px; padding-inline: 7px; }
+  .views button { padding: 7px 2px; font-size: 11px; letter-spacing: -.1px; }
+}
+/* bản in xem trước co theo bề ngang (tỉ lệ đặt bằng mã khi mở) */
+@media (max-width: 680px) {
+  .print-sheet { width: min(298px, calc(100vw - 64px)); height: auto; aspect-ratio: 210 / 297; }
+  #print-frame { transform: scale(var(--sheet, .375)); }
+  .print-body { grid-template-columns: minmax(0, 1fr); }
+}
+/* chạm dễ hơn trên điện thoại */
+@media (pointer: coarse) {
+  #checks-list button, #q-close, details > summary, .pro-lock a { min-height: 40px; }
+  details > summary { display: flex; align-items: center; }
+}

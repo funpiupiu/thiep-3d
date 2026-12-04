@@ -212,3 +212,5 @@ a.plain { width: max-content; }
 @keyframes pop { 0% { transform: scale(1); } 45% { transform: scale(1.25); } 100% { transform: scale(1); } }
 @media (prefers-reduced-motion: reduce) { .locked .lock-seal { animation: none; } }
 .locked .primary { border: 0; border-radius: 999px; color: #fff8ea; background: var(--c-deep, #8a2a3c); box-shadow: 0 8px 20px rgba(70, 20, 10, .28); font-weight: 700; cursor: pointer; }
+/* màn rất hẹp, nhiều nút (có giọng nói, ký ức): chữ nhỏ lại và được xuống dòng, không tràn sang nút bên */
+@media (max-width: 380px) { .bar button { font-size: 10.5px; line-height: 1.1; white-space: normal; text-align: center; overflow-wrap: normal; gap: 3px; } .bar svg { width: 19px; height: 19px; } }

@@ -21,6 +21,41 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.6.1 – 2026-12-04 15:30 – Giao diện điện thoại: đủ menu, không nút nào bị cắt
+**Tóm tắt:** trên điện thoại, kể cả màn hẹp 320px, menu trang chủ hiện đủ; thanh nút trang làm thiệp và trang người nhận vừa khung; bản xem trước thiệp giấy không còn tràn.
+
+**Yêu cầu:** người dùng muốn giao diện co giãn để điện thoại hiển thị đủ menu, hình đẹp, khung không vỡ.
+
+**Thêm mới:** công cụ đo bố cục tự động: chụp 8 trang và hộp thoại ở các cỡ 320, 360, 390px, tìm phần tử tràn ngang, ảnh bị méo, chữ bị cắt, nút quá nhỏ. Thêm 1 bài kiểm thử giữ lỗi không quay lại.
+
+**Sửa lỗi:**
+- **Menu trang chủ** (Mẫu thiệp, Hỏi đáp, Bảng giá) bị ẩn hẳn trên điện thoại. Nguyên nhân: quy tắc `display: none` cho màn dưới 800px. Cách sửa: hiện thành hàng nút tròn dưới tên thương hiệu; màn 320px thì thu chữ cho vừa một hàng.
+- Ở màn 320px, tên thương hiệu và nút "Làm thiệp" bị gãy thành hai dòng. Cách sửa: không cho xuống dòng và thu nhỏ.
+- **Thanh nút dưới của trang làm thiệp** tràn 10px, nút "Bảng" bị cắt mép. Cách sửa: các nút chia đều bề ngang.
+- Hàng góc nhìn chỉ hiện 3,5 trên 5 nút. Cách sửa: chữ nhỏ lại, chia đều, nên đủ cả 5.
+- **Bản xem trước thiệp giấy** rộng cố định 298px, làm tràn hộp thoại và cắt chữ hướng dẫn. Cách sửa: co theo bề ngang màn hình, tỉ lệ thu nhỏ tính lúc mở.
+- **Thanh nút trang người nhận** có 7–8 nút: chữ "Lời chúc" tràn sang nút bên. Cách sửa: chữ nhỏ lại và được xuống dòng.
+
+**Cải tiến:** trên màn cảm ứng, nút kiểm tra ở bước Gửi, nút Đóng của Làm nhanh và các mục hỏi đáp cao tối thiểu 40px cho dễ chạm. Liên kết chân trang và "Dùng mẫu này" có thêm vùng chạm.
+
+**Tệp thay đổi:**
+- `public/index.html`: menu điện thoại, vùng chạm.
+- `public/css/app.css`: thanh nút, góc nhìn, bản in, vùng chạm.
+- `public/css/viewer.css`: thanh nút người nhận.
+- `public/css/pricing.css`: mục hỏi đáp.
+- `public/js/main.js`: tỉ lệ bản in xem trước.
+- `scripts/e2e.mjs`: thêm 1 bài.
+- `package.json` 1.6.1.
+
+**Kiểm thử:**
+- 35 bài đơn vị và 44 bài giao diện, tổng 79 bài, đạt hết.
+- Đo tự động ở 320, 360, 390px, gồm trang chủ, làm thiệp với cả 5 bước, in thiệp giấy, bảng giá, xem thiệp, thiệp mẫu, Làm nhanh, ký tên, mở tệp: không còn tràn ngang, không ảnh méo.
+- Xem ảnh chụp từng trang bằng mắt.
+
+**Giới hạn đã biết:** chưa thử trên điện thoại thật; điện thoại xoay ngang chỉ dựa trên quy tắc cũ, chưa đo lại.
+
+**Công khai:** chưa đẩy.
+
 ## 1.6.0 – 2026-12-04 15:08 – Bắt đầu thu tiền: Gói Trọn Vẹn, bảng giá, chuyển khoản VietQR, mã kích hoạt
 **Tóm tắt:** sản phẩm có cách thu tiền thật mà không cần máy chủ. Khách chọn gói, quét VietQR chuyển khoản, nhận liên kết kích hoạt. Thiệp gửi đi bỏ dòng quảng cáo, mở khoá hẹn giờ mở thiệp, thiệp nhóm tới 20 người.
 
@@ -91,7 +126,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Một mã dùng được trên nhiều máy. Các giới hạn quyền lợi chỉ áp ở phía trình duyệt.
 - Mã VietQR chưa quét thử bằng ứng dụng ngân hàng thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 15:10, commit `a2c5321` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.5.0 – 2026-12-04 14:13 – Hẹn giờ mở thiệp, thiệp giấy có mã QR, video kèm mã QR
 **Tóm tắt:** hẹn được cả giờ mở thiệp và thiệp tự mở ngay khi đến giờ; in được thiệp giấy gấp tư, quét mã QR là mở bản 3D; video dọc có mã QR để người xem tự làm thiệp.

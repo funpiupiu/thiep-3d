@@ -64,7 +64,7 @@
     footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 34px; padding-bottom: 46px; font-size: 14px; color: #5c4a46; }
     footer a { margin-left: 18px; }
     [hidden] { display: none !important; }
-    nav { display: flex; align-items: center; gap: 24px; }
+    nav, nav .links { display: flex; align-items: center; gap: 24px; }
     nav a:not(.cta) { text-decoration: none; font-weight: 500; }
     nav a:not(.cta):hover { text-decoration: underline; }
     #resume { background: #fff; border-bottom: 1px solid var(--c-line); }
@@ -106,18 +106,25 @@
     .motion { background: none; border: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
     [data-motion="calm"] * { transition-duration: .01s !important; animation-duration: .01s !important; }
     @media (max-width: 800px) {
-      nav a:not(.cta) { display: none; }
+      header { flex-wrap: wrap; row-gap: 10px; padding-top: 14px; padding-bottom: 12px; }
+      header strong { font-size: 19px; white-space: nowrap; }
+      nav { display: contents; }
+      nav .cta { padding: 10px 20px; white-space: nowrap; }
+      footer a, .use, #resume a { display: inline-block; padding-block: 9px; }
+      nav .links { order: 3; width: 100%; display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; }
+      nav .links a { flex: none; padding: 8px 14px; border: 1px solid var(--c-line); border-radius: 999px; background: #fff; font-size: 15px; }
       .hero { gap: 18px; }
       .hero > :last-child { display: contents; }
       .hero .stage { position: sticky; top: 8px; z-index: 2; order: -2; aspect-ratio: 3 / 2; }
       .hero .pick { order: -1; margin-top: 0 !important; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
       .hero .pick button { flex: none; }
       .stage p { display: none; } .hero, .two { grid-template-columns: 1fr; gap: 28px; } .moments { grid-template-columns: repeat(3, 78%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -22px; padding: 0 22px; } .moments li { scroll-snap-align: center; } .grid { grid-template-columns: 1fr 1fr; gap: 14px; } .grid.all figure:nth-child(6n + 1):not(:last-child) { grid-row: auto; } .grid.all figure:nth-child(6n + 1):not(:last-child) .see { aspect-ratio: 36 / 25; } .grid figcaption { padding: 11px 13px 13px; font-size: 15px; } #occasions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -22px; padding-inline: 22px; } #occasions button { flex: none; } section { padding: 52px 0; } .hero { padding-top: 10px; padding-bottom: 48px; } }
+    @media (max-width: 380px) { header strong { font-size: 17px; } nav .cta { padding: 9px 16px; font-size: 15px; } nav .links { gap: 6px; } nav .links a { flex: 1 0 auto; text-align: center; padding: 8px 10px; font-size: 14px; } }
   </style>
 </head>
 <body>
   <div id="resume" hidden><div class="wrap"><span id="resume-text"></span><a href="./studio.html">Tiếp tục làm</a></div></div>
-  <header class="wrap"><strong class="brand-name">Thiệp 3D Studio</strong><nav aria-label="Chính"><a href="#mau">Mẫu thiệp</a><a href="#hoi-dap">Hỏi đáp</a><a href="./bang-gia.html">Bảng giá</a><a class="cta" href="./studio.html">Làm thiệp</a></nav></header>
+  <header class="wrap"><strong class="brand-name">Thiệp 3D Studio</strong><nav aria-label="Chính"><span class="links"><a href="#mau">Mẫu thiệp</a><a href="#hoi-dap">Hỏi đáp</a><a href="./bang-gia.html">Bảng giá</a></span><a class="cta" href="./studio.html">Làm thiệp</a></nav></header>
 
   <main>
     <div class="wrap hero">

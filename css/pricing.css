@@ -40,7 +40,7 @@ textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; bor
 .activate .primary { width: 100%; }
 .error { color: #a4223c; font-weight: 600; min-height: 1.6em; margin-top: 10px; }
 details { padding: 12px 0; border-bottom: 1px solid var(--line); }
-summary { font-weight: 600; cursor: pointer; }
+summary { font-weight: 600; cursor: pointer; padding: 8px 0; }
 details p { margin-top: 8px; }
 :focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
 @media (max-width: 620px) {
