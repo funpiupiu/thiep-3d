@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+  <meta name="app-mode" content="static">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#12483a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiệp 3D Studio</title>
+  <link rel="icon" href="./icon.svg">
+  <style>@view-transition { navigation: auto; }</style>
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="./css/app.css">
+  <link rel="modulepreload" href="./js/chunk-U76WVC7R.js">
+  <link rel="modulepreload" href="./js/chunk-JPD6FGTF.js">
+  <link rel="modulepreload" href="./js/chunk-P5JMUPQC.js">
+  <link rel="modulepreload" href="./js/chunk-FXPJDPFN.js">
+  <link rel="modulepreload" href="./js/chunk-ZOBBSF2G.js">
+  <link rel="modulepreload" href="./js/chunk-JOUDRYFY.js">
+  <link rel="modulepreload" href="./js/chunk-K2KTK2Q4.js">
+  <script type="module" src="./js/main.js"></script>
+</head>
+<body>
+  <main id="stage" aria-label="Thiệp 3D"></main>
+
+  <header class="topbar">
+    <div class="glass brand"><a id="home" href="./" title="Về trang chủ"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7M6 9.5V20h12V9.5"/></svg><span class="sr">Trang chủ</span></a><span id="brand-name">Thiệp 3D Studio</span><b id="angle-badge">0°</b></div>
+    <div class="glass group">
+      <button id="undo-card" class="icon" type="button" title="Hoàn tác (Ctrl+Z)" aria-label="Hoàn tác" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 14 4 9l5-5M4 9h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button id="redo-card" class="icon" type="button" title="Làm lại (Ctrl+Y)" aria-label="Làm lại" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m15 14 5-5-5-5M20 9H10a6 6 0 0 0 0 12h3"/></svg></button>
+      <span id="save-state">Thiệp mới</span>
+    </div>
+    <div class="glass chips" id="lights" role="group" aria-label="Ánh sáng"></div>
+    <button class="glass icon solo" id="hide-ui" type="button" title="Ẩn / hiện giao diện" aria-label="Ẩn hoặc hiện giao diện"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7S2 12 2 12ZM12 9a3 3 0 1 1 0 6 3 3 0 0 1 0-6"/></svg></button>
+  </header>
+
+  <nav class="glass views" id="views" aria-label="Góc nhìn"></nav>
+
+  <div class="glass selection" id="selection" hidden>
+    <strong id="selection-name"></strong>
+    <span class="tip">Kéo để di chuyển</span>
+    <button type="button" id="sel-smaller" aria-label="Thu nhỏ">−</button>
+    <button type="button" id="sel-bigger" aria-label="Phóng to">+</button>
+    <button type="button" id="sel-remove" class="danger">Xoá</button>
+    <button type="button" id="sel-close">Xong</button>
+  </div>
+
+  <footer class="dock">
+    <div class="glass bar">
+      <button id="toggle" class="primary" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5c3-1 6-1 8 1 2-2 5-2 8-1v14c-3-1-6-1-8 1-2-2-5-2-8-1ZM12 6v14"/></svg><span id="toggle-label">Mở thiệp</span></button>
+      <button id="cinema" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg><span>Điện ảnh</span></button>
+      <button id="confetti" class="accent" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l2 6 6 2-6 2-2 6-2-6-6-2 6-2Z"/></svg><span>Thả hoa</span></button>
+      <input id="angle" type="range" min="0" max="125" value="0" aria-label="Góc mở thiệp">
+      <button id="sound" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0ZM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z"/></svg><span>Nhạc</span></button>
+      <button id="panel-toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM14 5v14"/></svg><span>Bảng</span></button>
+    </div>
+  </footer>
+
+  <aside class="panel" id="panel" aria-label="Biên tập thiệp">
+    <div id="tabs" role="tablist" aria-label="Các bước làm thiệp">
+      <button type="button" role="tab" data-tab="theme" aria-selected="true"><i aria-hidden="true">1</i><span>Mẫu</span></button>
+      <button type="button" role="tab" data-tab="text" aria-selected="false"><i aria-hidden="true">2</i><span>Lời chúc</span></button>
+      <button type="button" role="tab" data-tab="photo" aria-selected="false"><i aria-hidden="true">3</i><span>Ảnh</span></button>
+      <button type="button" role="tab" data-tab="surprise" aria-selected="false"><i aria-hidden="true">4</i><span>Bất ngờ</span></button>
+      <button type="button" role="tab" data-tab="send" aria-selected="false"><i aria-hidden="true">5</i><span>Gửi</span></button>
+    </div>
+
+    <div class="tab" id="tab-theme">
+      <label>Dịp tặng<select id="occasion"></select></label>
+      <div id="themes"></div>
+      <label class="check"><input type="checkbox" id="f-figure"> Hiện nhân vật của mẫu</label>
+      <button type="button" class="wide" id="reset-scene" hidden>Trả vật về vị trí gốc</button>
+      <p class="note">Bấm vào một vật trong thiệp để chọn, sau đó kéo để di chuyển.</p>
+    </div>
+
+    <div class="tab" id="tab-text" hidden>
+      <label>Người nhận (ghi trên phong bì)<input id="f-to" maxlength="60" placeholder="Cô Lan"></label>
+      <label>Tiêu đề bìa<input id="f-cover" maxlength="60"></label>
+      <label>Lời mở đầu<input id="f-title" maxlength="60"></label>
+      <label>Lời chúc<textarea id="f-message" rows="6" maxlength="400"></textarea></label>
+      <details class="suggest">
+        <summary>Gợi ý lời chúc</summary>
+        <label>Dịp<select id="wish-occasion"></select></label>
+        <div id="wishes"></div>
+      </details>
+      <label>Ký tên<input id="f-signature" maxlength="60"></label>
+      <details class="group-box">
+      <summary>Cùng ký tên</summary>
+      <label>Lời chúc của mọi người<textarea id="f-friends" rows="3" maxlength="800" placeholder="Mỗi dòng một người, ví dụ:&#10;Lan: Chúc cô luôn vui!&#10;Minh: Em cảm ơn cô"></textarea></label>
+      </details>
+    </div>
+
+    <div class="tab" id="tab-photo" hidden>
+      <label class="drop">
+        <input type="file" id="f-photo" accept="image/*" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4M7 9l5-5 5 5M4 16v4h16v-4"/></svg><b>Chọn ảnh</b>
+        <small>hoặc kéo thả, Ctrl+V. Ảnh được xử lý ngay trên máy.</small>
+      </label>
+      <label>Cách tách
+        <select id="f-engine">
+          <option value="server">AI trên máy: kỹ nhất, 10–20 giây</option>
+          <option value="colour">Không AI: tách theo màu, rất nhanh</option>
+          <option value="fast">Nhanh: AI trong trình duyệt, chỉ người, kém hơn</option>
+          <option value="manual">Tự khoanh bằng tay</option>
+        </select>
+      </label>
+      <div id="progress" hidden><progress id="progress-bar" max="100" value="0"></progress><small id="progress-label"></small></div>
+      <div id="layers"></div>
+      <section class="roll">
+        <h3>Cuộn ký ức</h3>
+        <p class="note">Đến 8 ảnh treo trên dây đèn. Người nhận được dẫn qua từng tấm, theo thứ tự bạn xếp.</p>
+        <label class="pick-file"><input type="file" id="f-memories" accept="image/*" multiple><span>Thêm ảnh ký ức</span></label>
+        <ol id="memories"></ol>
+      </section>
+    </div>
+
+    <div class="tab" id="tab-surprise" hidden>
+      <p class="note lead">Người nhận sẽ gặp lần lượt: lời chúc, giọng nói, quà, điều ước rồi nhắn lại bạn. Ở đây tuỳ bạn thêm.</p>
+      <label>Nhạc nền<select id="f-music"></select></label>
+      <div class="voice">
+        <audio id="voice-player" controls hidden></audio>
+        <div class="actions"><button type="button" id="voice-record">Thu giọng nói</button><button type="button" id="voice-remove" class="danger" hidden>Xoá</button></div>
+        <small>Lời nhắn bằng giọng của bạn, tối đa 60 giây.</small>
+      </div>
+      <label>Quà trong thẻ cào<textarea id="f-gift" rows="2" maxlength="120" placeholder="Ví dụ: Một bữa tối do con nấu"></textarea></label>
+      <div class="gift-photo">
+        <label class="pick-file"><input type="file" id="f-gift-image" accept="image/*"><span id="gift-image-label">Thêm ảnh quà</span></label>
+        <img id="gift-image" alt="Ảnh quà" hidden>
+        <button type="button" id="gift-image-remove" class="danger" hidden>Xoá</button>
+        <small>Vé, voucher, mã đổi quà hay ảnh chuyến đi. Thiệp có ảnh thì gửi bằng tệp.</small>
+      </div>
+      <label>Lời nhắn bí mật<textarea id="f-secret" rows="3" maxlength="200" placeholder="Hiện ra giữa pháo hoa khi người nhận bấm “Ước một điều”"></textarea></label>
+      <label>Chỉ mở được từ ngày<input type="date" id="f-openAt"></label>
+    </div>
+
+    <div class="tab" id="tab-send" hidden>
+      <div id="checks"><strong id="checks-title"></strong><div id="checks-list"></div></div>
+      <button type="button" class="primary wide" id="preview">Xem thử như người nhận</button>
+      <button type="button" class="send" id="export-link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span><b>Sao chép liên kết thiệp</b><small id="link-note"></small></span></button>
+      <label id="link-manual" hidden>Liên kết thiệp<input id="link-url" readonly></label>
+      <button type="button" class="send" id="export-html"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h8l5 5v13H6ZM14 3v5h5"/></svg><span><b>Tải tệp thiệp</b><small>Một tệp .html chạy không cần mạng trên máy tính và nhiều máy Android; iPhone chỉ hiện bản tĩnh</small></span></button>
+      <button type="button" class="send" id="export-film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7ZM11 9l4 3-4 3Z"/></svg><span><b>Dựng video dọc</b><small>Tự dựng cả câu chuyện thành video 9:16, hợp TikTok, Reels, Zalo. iPhone xem được đầy đủ</small></span></button>
+      <button type="button" class="send" id="export-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3ZM15 10l6-3v10l-6-3"/></svg><span><b>Quay video</b><small>10 giây mở thiệp kèm nhạc, hợp để gửi Zalo, Messenger</small></span></button>
+      <button type="button" class="send" id="snapshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM4 16l5-5 4 4 3-3 4 4"/></svg><span><b>Lưu ảnh</b><small>Ảnh PNG theo góc đang xem</small></span></button>
+      <button type="button" class="send" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5ZM8 4v5h7V4M8 20v-6h8v6"/></svg><span><b>Lưu vào máy</b><small>Để sửa tiếp hoặc xem bằng liên kết</small></span></button>
+      <div id="share" hidden>
+        <label>Liên kết (chỉ mở được khi app đang chạy)<input id="share-url" readonly></label>
+        <button type="button" class="wide" id="copy">Sao chép liên kết</button>
+      </div>
+      <div class="actions">
+        <button type="button" id="open-library">Thiệp đã lưu</button>
+        <button type="button" id="new-card">Thiệp mới</button>
+      </div>
+    </div>
+    <div class="steps"><button type="button" id="step-back">Quay lại</button><button type="button" class="primary" id="step-next"></button></div>
+  </aside>
+
+  <dialog id="library">
+    <div class="panel-head"><h2>Thiệp đã lưu</h2><button type="button" class="link" id="library-close">Đóng</button></div>
+    <div id="library-list"></div>
+  </dialog>
+
+  <dialog id="preview-dialog" aria-label="Xem thử">
+    <div class="panel-head"><h2>Xem thử</h2><button type="button" id="preview-close">Đóng</button></div>
+    <iframe id="preview-frame" title="Thiệp như người nhận thấy"></iframe>
+  </dialog>
+
+  <dialog id="film" aria-label="Dựng video dọc">
+    <div class="panel-head"><h2>Video dọc</h2><button type="button" id="film-close">Đóng</button></div>
+    <div class="film-body">
+      <div class="film-screen" id="film-screen"></div>
+      <div class="film-side">
+        <div id="film-setup">
+          <p id="film-story"></p>
+          <label class="check"><input type="checkbox" id="film-hide"> Giấu quà và lời bí mật (khi đăng công khai)</label>
+          <button type="button" class="primary wide" id="film-start">Bắt đầu dựng</button>
+          <small>Máy quay trực tiếp nên mất đúng bằng thời lượng video. Giữ trang này mở và không chuyển thẻ.</small>
+        </div>
+        <div id="film-busy" hidden>
+          <p id="film-left" role="status"></p>
+          <progress id="film-progress" max="100" value="0" aria-label="Tiến độ dựng video"></progress>
+          <button type="button" class="wide" id="film-stop">Dừng dựng</button>
+        </div>
+        <div id="film-done" hidden>
+          <p id="film-size"></p>
+          <button type="button" class="primary wide" id="film-save">Tải video</button>
+          <button type="button" class="wide" id="film-share" hidden>Chia sẻ</button>
+          <button type="button" class="wide" id="film-again">Dựng lại</button>
+          <small id="film-note"></small>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="confirm-new">
+    <h2>Bắt đầu thiệp mới?</h2>
+    <p>Những thay đổi chưa lưu của thiệp hiện tại sẽ mất.</p>
+    <div class="actions"><button type="button" id="new-cancel">Quay lại</button><button type="button" class="primary" id="new-ok">Tạo thiệp mới</button></div>
+  </dialog>
+
+  <dialog id="studio" aria-label="Xưởng bóc tách ảnh">
+    <div class="panel-head">
+      <h2>Xưởng bóc tách ảnh</h2>
+      <div class="actions">
+        <button type="button" id="studio-cancel">Huỷ</button>
+        <button type="button" class="primary" id="studio-apply">Đưa vào thiệp</button>
+      </div>
+    </div>
+    <div class="studio-body">
+      <div class="studio-work">
+        <div class="toolbar">
+          <div id="tools" role="group" aria-label="Công cụ">
+            <button type="button" data-tool="erase">Tẩy bớt</button>
+            <button type="button" data-tool="restore">Khôi phục</button>
+            <button type="button" data-tool="smart">Thêm thông minh</button>
+            <button type="button" data-tool="fill">Vẽ bù</button>
+            <button type="button" data-tool="cut">Cắt rời</button>
+            <button type="button" data-tool="lasso">Khoanh vùng</button>
+            <button type="button" data-tool="frame">Khung tự tách</button>
+          </div>
+          <label>Cỡ cọ<input type="range" id="brush" min="8" max="120" value="40"></label>
+          <button type="button" id="undo">↶ Hoàn tác</button>
+          <button type="button" id="reset-mask">Làm lại</button>
+        </div>
+        <div class="canvas-wrap"><canvas id="studio-canvas"></canvas></div>
+        <small id="studio-state" role="status"></small>
+        <small><b>Bị mất chân, tay?</b> Nếu phần đó còn thấy trong ảnh: "Thêm thông minh", tô đại khái lên nó, máy tự bám mép. Nếu bị đồ vật che: "Vẽ bù", tô vào chỗ trống, máy nối bằng chính vải, da bên cạnh. Không muốn nối thì bấm "Hoa che chân".</small>
+        <small>Phần sáng là chủ thể. "Khung tự tách": kéo khung quanh một vật, máy tách theo màu, không dùng AI. "Cắt rời": vẽ một đường để tách hai người đang chạm nhau. "Khoanh vùng": vẽ vòng quanh đồ vật để tạo lớp riêng.</small>
+      </div>
+      <div class="studio-side">
+        <h3>Các phần đã tách</h3>
+        <div id="parts"></div>
+        <label class="check"><input type="checkbox" id="s-sticker" checked> Viền trắng quanh lớp</label>
+        <label class="check"><input type="checkbox" id="s-frame"> Thêm ảnh gốc dạng khung</label>
+        <label>Phông tấm lưng
+          <select id="s-backdrop">
+            <option value="none">Giữ phông của mẫu</option>
+            <option value="clean">Nền ảnh đã xoá chủ thể</option>
+            <option value="original">Cả ảnh gốc</option>
+          </select>
+        </label>
+        <h3>Tải về</h3>
+        <div class="actions">
+          <button type="button" id="dl-all">Mọi phần</button>
+          <button type="button" id="dl-background">Nền đã xoá</button>
+          <button type="button" id="dl-original">Ảnh gốc</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <div id="toast" role="status"></div>
+</body>
+</html>

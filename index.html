@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+  <meta name="app-mode" content="static">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#12483a">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thiệp 3D Studio · Tấm thiệp mở ra một thế giới nhỏ</title>
+  <meta name="description" content="Tạo thiệp pop-up 3D có ảnh và giọng nói của bạn, gửi bằng một tệp hoặc video.">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <link rel="modulepreload" href="./js/chunk-U76WVC7R.js">
+  <link rel="modulepreload" href="./js/chunk-FXPJDPFN.js">
+  <link rel="modulepreload" href="./js/chunk-JOUDRYFY.js">
+  <link rel="modulepreload" href="./js/chunk-K2KTK2Q4.js">
+  <script type="module" src="./js/home.js"></script>
+  <style>
+    @view-transition { navigation: auto; }
+    :root { --c-page: #f8eef0; --c-soft: #f6e2e6; --c-line: #e0c4ca; --c-deep: #7c2a50; --c-back: #f4e4e8; }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body { font: 17px/1.65 "Be Vietnam Pro", system-ui, sans-serif; color: #2c2220; background: var(--c-page); transition: background .8s; }
+    img { display: block; width: 100%; height: auto; }
+    a { color: inherit; }
+    h1, h2 { font-family: "Playfair Display", Georgia, serif; font-weight: 700; line-height: 1.15; text-wrap: balance; }
+    .wrap { max-width: 1120px; margin: 0 auto; padding-inline: 22px; }
+    header { display: flex; justify-content: space-between; align-items: center; gap: 16px; padding-top: 20px; padding-bottom: 20px; }
+    header strong { font: 700 20px "Playfair Display", serif; }
+    .cta { display: inline-block; background: var(--c-deep); color: #fff; text-decoration: none; font-weight: 600; padding: 13px 26px; border-radius: 999px; }
+    .cta:hover { background: color-mix(in srgb, var(--c-deep), #000 22%); }
+    a:focus-visible, summary:focus-visible { outline: 3px solid #bd3550; outline-offset: 3px; }
+    .hero { display: grid; grid-template-columns: 5fr 7fr; gap: 44px; align-items: center; padding-top: 30px; padding-bottom: 76px; }
+    h1 { font-size: clamp(38px, 5.4vw, 64px); }
+    .hero > div > p { margin: 18px 0 22px; max-width: 34em; }
+    section { padding: 72px 0; }
+    h2 { font-size: clamp(28px, 3.6vw, 42px); margin-bottom: 28px; }
+    .dark { background: var(--c-deep); color: #fff6ea; transition: background .8s; }
+    .moments { display: grid; grid-template-columns: repeat(3, 1fr); gap: 34px; counter-reset: m; }
+    .moments li { list-style: none; }
+    .moments img { border-radius: 16px; aspect-ratio: 4 / 5; object-fit: cover; margin-bottom: 18px; }
+    .moments b { display: block; font: 700 22px "Playfair Display", serif; margin-bottom: 6px; }
+    .grid { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-flow: dense; gap: 22px; }
+    .grid figure { background: #fff; border-radius: 18px; overflow: hidden; box-shadow: 0 2px 10px rgba(60, 40, 40, .07); transition: transform .3s, box-shadow .3s; }
+    .grid figure:hover { transform: translateY(-4px); box-shadow: 0 16px 34px rgba(60, 40, 40, .14); }
+    .grid.all figure:nth-child(6n + 1):not(:last-child) { grid-column: span 2; grid-row: span 2; }
+    .grid.all figure:nth-child(6n + 1):not(:last-child) .see { aspect-ratio: auto; flex: 1; }
+    .grid figure { display: flex; flex-direction: column; }
+    .see { aspect-ratio: 36 / 25; }
+    .see img { width: 100%; height: 100%; object-fit: cover; }
+    figcaption { padding: 12px 16px; font-weight: 500; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 54px; align-items: center; }
+    .two img { border-radius: 16px; }
+    .two p + p { margin-top: 14px; }
+    details { border-top: 1px solid var(--c-line); padding: 16px 0; }
+    summary { cursor: pointer; font-weight: 600; }
+    details p { padding-top: 10px; max-width: 46em; }
+    .end { text-align: center; }
+    .cta.light { background: #fff; color: var(--c-deep); }
+    .cta.light:hover { background: var(--c-soft); }
+    footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; padding-top: 34px; padding-bottom: 46px; font-size: 14px; color: #5c4a46; }
+    footer a { margin-left: 18px; }
+    [hidden] { display: none !important; }
+    nav { display: flex; align-items: center; gap: 24px; }
+    nav a:not(.cta) { text-decoration: none; font-weight: 500; }
+    nav a:not(.cta):hover { text-decoration: underline; }
+    #resume { background: #fff; border-bottom: 1px solid var(--c-line); }
+    #resume .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding-block: 12px; }
+    #resume a { font-weight: 600; }
+    .stage { position: relative; aspect-ratio: 3 / 2.3; border-radius: 20px; overflow: hidden; background: var(--c-back); box-shadow: 0 34px 70px color-mix(in srgb, var(--c-deep) 28%, transparent); transition: background .8s, box-shadow .8s; }
+    .stage img { position: absolute; inset: 0; height: 100%; object-fit: cover; border-radius: 0; box-shadow: none; }
+    #live { position: absolute; inset: 0; opacity: 0; transition: opacity .8s; }
+    #live.on { opacity: 1; }
+    #live canvas { display: block; cursor: grab; }
+    .stage p { position: absolute; left: 16px; bottom: 14px; margin: 0; font-size: 14px; background: rgba(255, 250, 241, .92); border-radius: 999px; padding: 5px 14px; pointer-events: none; }
+    .pick { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pick button { font: inherit; font-size: 14px; font-weight: 500; color: inherit; cursor: pointer; background: #fff; border: 1px solid var(--c-line); border-radius: 999px; padding: 8px 16px; }
+    .pick button:hover { border-color: var(--c-deep); }
+    .pick button[aria-pressed="true"] { background: var(--c-deep); border-color: var(--c-deep); color: #fff; }
+    button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #bd3550; outline-offset: 2px; }
+    form label { display: block; font-weight: 600; font-size: 15px; margin-bottom: 14px; }
+    form input, form textarea { display: block; width: 100%; margin-top: 6px; font: inherit; font-weight: 400; color: inherit; background: #fff; border: 1px solid #a48f88; border-radius: 12px; padding: 11px 14px; resize: vertical; }
+    form ::placeholder { color: #7c6650; }
+    .actions { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin-top: 4px; }
+    button.cta { border: 0; font: inherit; font-weight: 600; cursor: pointer; }
+    button.ghost { font: inherit; font-weight: 600; color: var(--c-deep); background: none; border: 2px solid var(--c-deep); border-radius: 999px; padding: 11px 22px; cursor: pointer; }
+    button.ghost:hover { background: rgba(18, 72, 58, .08); }
+    #occasions { margin-bottom: 26px; }
+    .see { display: block; overflow: hidden; }
+    .see img { transition: transform .5s; }
+    .see:hover img { transform: scale(1.05); }
+    .grid figcaption { display: flex; flex-direction: column; align-items: flex-start; gap: 2px; padding: 14px 18px 16px; }
+    .use { font-size: 14px; font-weight: 600; color: var(--c-deep); text-decoration: none; }
+    .use:hover { text-decoration: underline; }
+    ::view-transition-old(root) { animation: leave .38s ease both; }
+    ::view-transition-new(root) { animation: arrive .6s cubic-bezier(.22, .8, .24, 1) both; }
+    @keyframes leave { to { opacity: 0; } }
+    @keyframes arrive { from { opacity: 0; transform: scale(1.012); } }
+    @supports (animation-timeline: view()) {
+      [data-motion="full"] :is(.grid figure, .moments li, section > h2, section .two > *) { animation: appear both; animation-timeline: view(); animation-range: entry 0% entry 70%; }
+      @keyframes appear { from { opacity: .25; transform: translateY(30px); } }
+    }
+    .motion { background: none; border: 0; font: inherit; color: inherit; text-decoration: underline; cursor: pointer; min-height: 44px; }
+    [data-motion="calm"] * { transition-duration: .01s !important; animation-duration: .01s !important; }
+    @media (max-width: 800px) {
+      nav a:not(.cta) { display: none; }
+      .hero { gap: 18px; }
+      .hero > :last-child { display: contents; }
+      .hero .stage { position: sticky; top: 8px; z-index: 2; order: -2; aspect-ratio: 3 / 2; }
+      .hero .pick { order: -1; margin-top: 0 !important; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+      .hero .pick button { flex: none; }
+      .stage p { display: none; } .hero, .two { grid-template-columns: 1fr; gap: 28px; } .moments { grid-template-columns: repeat(3, 78%); gap: 18px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; margin: 0 -22px; padding: 0 22px; } .moments li { scroll-snap-align: center; } .grid { grid-template-columns: 1fr 1fr; gap: 14px; } .grid.all figure:nth-child(6n + 1):not(:last-child) { grid-row: auto; } .grid.all figure:nth-child(6n + 1):not(:last-child) .see { aspect-ratio: 36 / 25; } .grid figcaption { padding: 11px 13px 13px; font-size: 15px; } #occasions { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-inline: -22px; padding-inline: 22px; } #occasions button { flex: none; } section { padding: 52px 0; } .hero { padding-top: 10px; padding-bottom: 48px; } }
+  </style>
+</head>
+<body>
+  <div id="resume" hidden><div class="wrap"><span id="resume-text"></span><a href="./studio.html">Tiếp tục làm</a></div></div>
+  <header class="wrap"><strong class="brand-name">Thiệp 3D Studio</strong><nav aria-label="Chính"><a href="#mau">Mẫu thiệp</a><a href="#hoi-dap">Hỏi đáp</a><a class="cta" href="./studio.html">Làm thiệp</a></nav></header>
+
+  <main>
+    <div class="wrap hero">
+      <div>
+        <h1>Gõ tên người bạn thương</h1>
+        <p>Rồi nhìn tấm thiệp gọi đúng tên họ. Thêm ảnh, giọng nói của bạn và gửi đi; người nhận chạm vào phong bì là cả khung cảnh dựng lên.</p>
+        <form id="try-form" autocomplete="off">
+          <label>Gửi đến<input id="try-to" maxlength="30" placeholder="Mẹ, cô Lan, em yêu..."></label>
+          <label>Lời chúc<textarea id="try-message" rows="2" maxlength="280"></textarea></label>
+          <div class="actions"><button class="cta">Làm tiếp tấm này</button><button type="button" class="ghost" id="hero-demo">Xem như người nhận</button></div>
+        </form>
+      </div>
+      <div>
+        <div class="stage"><img id="poster" src="./thumbs/hero-carousel.jpg" alt=""><div id="live" aria-label="Thiệp 3D, kéo để xoay"></div><p><span id="hero-name"></span> · kéo để xoay</p></div>
+        <div class="pick" id="featured" role="group" aria-label="Chọn mẫu xem thử" style="margin-top:16px"></div>
+      </div>
+    </div>
+
+    <section class="dark">
+      <div class="wrap">
+        <h2>Khoảnh khắc người nhận giữ lại</h2>
+        <ul class="moments">
+          <li><img src="./thumbs/khoanh-khac-1.jpg" width="480" height="600" loading="lazy" alt="Phong bì niêm phong bằng dấu sáp"><b>Phong bì ghi tên họ</b>Niêm phong bằng dấu sáp. Chạm là mở, nhạc vang lên.</li>
+          <li><img src="./thumbs/khoanh-khac-2.jpg" width="480" height="600" loading="lazy" alt="Cảnh giấy 3D đang dựng lên khi mở thiệp"><b>Cả khung cảnh dựng lên</b>Từng lớp giấy đứng dậy, rồi giọng nói của bạn cất lên.</li>
+          <li><img src="./thumbs/khoanh-khac-3.jpg" width="480" height="600" loading="lazy" alt="Lời nhắn bí mật hiện giữa pháo hoa"><b>Ước một điều</b>Đèn tối lại, pháo hoa nở, và điều bạn giấu kín hiện ra. Có quà thì họ phải cào mới thấy.</li>
+        </ul>
+      </div>
+    </section>
+
+    <section id="mau">
+      <div class="wrap">
+        <h2>Mỗi dịp một kiểu giấy</h2>
+        <div class="pick" id="occasions" role="group" aria-label="Lọc theo dịp"></div>
+        <div class="grid" id="gallery"></div>
+      </div>
+    </section>
+
+    <section class="wrap two">
+      <img src="./thumbs/hero-dalat.jpg" width="1200" height="800" loading="lazy" alt="Thiệp toàn cảnh Đà Lạt nhiều lớp">
+      <div>
+        <h2>Ảnh của bạn đứng trong cảnh</h2>
+        <p>Công cụ bóc tách lấy từng người, từng vật ra khỏi ảnh rồi dựng thành hình cắt bìa có độ dày. Kéo để đặt ở đâu tuỳ bạn.</p>
+        <p>Ảnh và giọng nói được xử lý trên máy bạn và không được gửi lên Internet.</p>
+      </div>
+    </section>
+
+    <section class="wrap" id="hoi-dap">
+      <h2>Câu hỏi thường gặp</h2>
+      <details><summary>Người nhận có cần cài gì không?</summary><p>Không. Thiệp chữ gửi bằng liên kết hoặc video, mở được trên mọi điện thoại. Thiệp có ảnh gửi bằng video, hoặc tệp .html: máy tính và nhiều máy Android chạy đủ 3D, còn iPhone thường chỉ hiện bản tĩnh kèm lời chúc.</p></details>
+      <details><summary>Hẹn ngày mở có an toàn tuyệt đối không?</summary><p>Không. Tính năng này để tạo bất ngờ; người rành kỹ thuật có thể xem trước nội dung trong tệp.</p></details>
+      <details><summary>Điện thoại cũ có xem được không?</summary><p>Thiệp tự giảm độ nét trên máy yếu. Máy không hỗ trợ 3D vẫn đọc được lời chúc.</p></details>
+    </section>
+  </main>
+
+  <section class="dark end">
+    <div class="wrap">
+      <h2>Ai sẽ mỉm cười hôm nay?</h2>
+      <a class="cta light" href="./studio.html">Làm tấm thiệp đầu tiên</a>
+    </div>
+  </section>
+  <footer class="wrap"><span class="brand-name">Thiệp 3D Studio</span><span><a href="#mau">Mẫu thiệp</a> <a href="#hoi-dap">Hỏi đáp</a> <a href="./studio.html">Làm thiệp</a></span></footer>
+</body>
+</html>
