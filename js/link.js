@@ -17,6 +17,7 @@ export async function encodeCard(card) {
   if (card.ink) small.ink = card.ink;
   if (card.guests?.length) small.guests = card.guests;
   if (card.hideFigure) small.hideFigure = true;
+  if (card.pro) small.pro = true;
   if (Object.keys(card.tweaks).length) small.tweaks = card.tweaks;
   return pack(small);
 }
@@ -32,7 +33,7 @@ export async function decodeCard(code) {
 
 export function cleanCard(input) {
   const theme = Object.hasOwn(THEMES, input.theme) ? input.theme : 'teacher';
-  const card = { theme, light: Object.hasOwn(LIGHTS, input.light) ? input.light : 'sunset', angle: num(input.angle, 60, 125, 104), hideFigure: input.hideFigure === true, tweaks: {}, layers: [], backdrop: '', voice: '', giftImage: '', memories: [] };
+  const card = { theme, light: Object.hasOwn(LIGHTS, input.light) ? input.light : 'sunset', angle: num(input.angle, 60, 125, 104), hideFigure: input.hideFigure === true, pro: input.pro === true, tweaks: {}, layers: [], backdrop: '', voice: '', giftImage: '', memories: [] };
   for (const [k, max] of Object.entries(TEXT)) card[k] = typeof input[k] === 'string' ? input[k].slice(0, max) : '';
   card.ink = validInk(input.ink) ? input.ink : '';
   card.guests = cleanGuests(input.guests);

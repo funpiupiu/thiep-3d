@@ -2,5 +2,32 @@
   "name": "Thiệp 3D Studio",
   "credit": "Tạo bằng Thiệp 3D Studio",
   "showCredit": true,
-  "siteUrl": "https://funpiupiu.github.io/thiep-3d"
+  "siteUrl": "https://funpiupiu.github.io/thiep-3d",
+  "plans": {
+    "dip": {
+      "price": 29000,
+      "days": 14,
+      "note": "Cho một dịp: sinh nhật, 20/10, Tết"
+    },
+    "nam": {
+      "price": 149000,
+      "days": 365,
+      "note": "Mọi dịp trong năm cho cả gia đình"
+    },
+    "shop": {
+      "price": 490000,
+      "days": 365,
+      "note": "Cho shop hoa, tiệm bánh, quà tặng: in thiệp giấy không giới hạn"
+    }
+  },
+  "payment": {
+    "bank": "",
+    "account": "",
+    "holder": "",
+    "zalo": ""
+  },
+  "proKey": {
+    "x": "Bf_i-8SIAylLjVpCWK7KK3VXbiEtOgiROxYEMrKDe7U",
+    "y": "IDKVa_hledec-nLNJGt4axiEyZlNJxR_Xl1IuLYHC1M"
+  }
 }

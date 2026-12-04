@@ -21,6 +21,78 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.6.0 – 2026-12-04 15:08 – Bắt đầu thu tiền: Gói Trọn Vẹn, bảng giá, chuyển khoản VietQR, mã kích hoạt
+**Tóm tắt:** sản phẩm có cách thu tiền thật mà không cần máy chủ. Khách chọn gói, quét VietQR chuyển khoản, nhận liên kết kích hoạt. Thiệp gửi đi bỏ dòng quảng cáo, mở khoá hẹn giờ mở thiệp, thiệp nhóm tới 20 người.
+
+**Yêu cầu:** người dùng muốn thêm ý tưởng và chạy vòng lặp thử, nhận phản hồi, cải tiến cho tới khi sản phẩm kiếm được tiền.
+
+**Thêm mới:**
+- **Gói Trọn Vẹn**, ba mức giá chỉnh được trong `brand.json`:
+  - Dịp Lễ: 29.000đ, 14 ngày.
+  - Cả Năm: 149.000đ.
+  - Cửa Hàng: 490.000đ.
+- **Quyền lợi gói Trọn Vẹn:**
+  - Không có dòng "Tạo bằng Thiệp 3D Studio", ở cả trang người nhận, video dọc và thiệp giấy.
+  - Không có mã QR quảng cáo.
+  - Hẹn giờ mở thiệp.
+  - Thiệp nhóm ghép tới 20 lời ký, bản miễn phí 5.
+- **Trang Bảng giá `bang-gia.html`:**
+  - Bảng so sánh Miễn phí và Trọn Vẹn, ba thẻ gói, hỏi đáp.
+  - Chọn gói thì hiện mã **VietQR** đã điền sẵn số tiền và nội dung có mã đơn (ví dụ `T3D NAM 7KQ2`), kèm nút gửi ảnh giao dịch qua Zalo.
+  - Ô dán mã kích hoạt, và liên kết `#kich-hoat=…` bấm là bật gói.
+- **Mã kích hoạt ký số ECDSA P-256:**
+  - Web chỉ giữ khoá công khai, khoá bí mật nằm ở `ban-hang/` trên máy người bán, nên không tạo được mã giả.
+  - Mã dài 117 ký tự, chịu được chữ thường, gạch nối, nhầm O với 0. Có hạn dùng.
+  - Kiểm lại chữ ký mỗi lần mở trang, nên sửa localStorage không có tác dụng.
+- **Công cụ người bán `scripts/ma.mjs`:**
+  - `khoa`: tạo khoá.
+  - `ban <gói> "<tên khách>"`: in sẵn lời nhắn kèm liên kết kích hoạt và ghi sổ `ban-hang/so-ban-hang.csv`.
+  - `kiem <mã>`: kiểm một mã.
+- **Trang làm thiệp:**
+  - Thẻ "Gói Trọn Vẹn" ở bước Gửi; khi đã mua thì đổi sang màu xanh, ghi hạn dùng.
+  - Ô hẹn giờ khoá với bản miễn phí, có nút **Xem thử màn chờ**.
+  - Quay lại thẻ sau khi mua thì tự nhận gói, không cần tải lại.
+- **Hướng dẫn bán hàng** `docs/BAN-HANG.md`: cài tài khoản nhận tiền, quy trình mỗi đơn, sao lưu khoá, giới hạn, ý tưởng tăng doanh thu.
+- Trang chủ có thêm mục "Bảng giá" trên thanh điều hướng.
+
+**Sửa lỗi** (từ vòng thử vai):
+- Khi đang ở sẵn trang Bảng giá mà mở liên kết kích hoạt thì không có gì xảy ra. Nguyên nhân: trình duyệt chỉ đổi phần sau dấu #, không tải lại trang. Cách sửa: lắng nghe sự kiện `hashchange`.
+- Ô ngày giờ bị khoá vẫn trông như đang dùng được. Cách sửa: làm mờ và đổi con trỏ.
+- Bấm vào liên kết gói thì rời khỏi thiệp đang làm. Cách sửa: mở ở thẻ mới, và tự nhận gói khi quay lại.
+
+**Cải tiến:** thiệp mang cờ `pro` trong liên kết, tệp và máy chủ. Trang xem, video và bản in dựa vào cờ này để bỏ dòng ghi công.
+
+**Tệp thay đổi:**
+- Mới:
+  - `public/js/pro.js`, `public/js/vietqr.js`, `public/js/pricing.js`.
+  - `public/bang-gia.html`, `public/css/pricing.css`.
+  - `scripts/ma.mjs`, `docs/BAN-HANG.md`.
+  - `ban-hang/`: khoá bí mật và sổ bán hàng, không đưa lên web.
+- `public/js/main.js`, `viewer.js`, `film.js`, `link.js`, `server.js`.
+- `public/studio.html`, `public/index.html`, `public/css/app.css`.
+- `public/brand.json`: thêm `plans`, `payment` (để trống) và `proKey`.
+- `scripts/site.mjs`: thêm trang Bảng giá vào bản dựng.
+- `.gitignore`.
+- `scripts/test.mjs`: thêm 2 bài (mã ký số, VietQR). `scripts/e2e.mjs`: thêm 1 bài (mua, kích hoạt, khoá tính năng).
+- `package.json` 1.6.0.
+
+**Kiểm thử:**
+- 35 bài đơn vị và 43 bài giao diện, tổng 78 bài, đạt hết.
+- CRC của VietQR khớp giá trị kiểm chuẩn (29B1).
+- Thử vai trên trình duyệt cỡ điện thoại:
+  - Vòng 1, người mua: xem bảng giá, chọn gói, thấy mã QR (dùng tài khoản giả, đã gỡ), bấm liên kết kích hoạt, trang làm thiệp nhận gói, thiệp gửi đi không còn dòng ghi công.
+  - Vòng 2, người dùng miễn phí: thấy ô khoá, thấy nút xem thử màn chờ.
+- Đã kiểm tra `dist/` không chứa khoá bí mật.
+- Tốc độ: trang chủ 3,9 s, thiệp mẫu 2,5 s, làm thiệp 5,1 s.
+
+**Giới hạn đã biết:**
+- **Chưa cài tài khoản nhận tiền.** Chủ sản phẩm cần tự điền `payment` trong `brand.json`; Claude không nhập thông tin tài khoản ngân hàng.
+- Duyệt đơn bằng tay. Tự động cần máy chủ và tài khoản dịch vụ thanh toán.
+- Một mã dùng được trên nhiều máy. Các giới hạn quyền lợi chỉ áp ở phía trình duyệt.
+- Mã VietQR chưa quét thử bằng ứng dụng ngân hàng thật.
+
+**Công khai:** chưa đẩy.
+
 ## 1.5.0 – 2026-12-04 14:13 – Hẹn giờ mở thiệp, thiệp giấy có mã QR, video kèm mã QR
 **Tóm tắt:** hẹn được cả giờ mở thiệp và thiệp tự mở ngay khi đến giờ; in được thiệp giấy gấp tư, quét mã QR là mở bản 3D; video dọc có mã QR để người xem tự làm thiệp.
 
@@ -68,7 +140,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Mã QR của thiệp có ảnh không kèm ảnh. Muốn kèm cần máy chủ lưu thiệp (ý tưởng link ngắn).
 - Video dọc vẫn ra WebM trên trình duyệt không quay được MP4 (Firefox); có ghi chú hướng dẫn dùng Chrome, Edge.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 14:54, commit `25ff916` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.4.0 – 2026-12-04 10:46 – Thiệp có ảnh xem đủ 3D trên iPhone, người trong ảnh không còn bẹt
 **Tóm tắt:** thiệp có ảnh và giọng nói giờ xem được đủ hiệu ứng trên iPhone qua trang Mở tệp thiệp; ảnh người trông đúng dáng trên điện thoại.

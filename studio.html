@@ -13,15 +13,16 @@
   <link rel="stylesheet" href="./vendor/fonts/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="modulepreload" href="./js/chunk-RNTQ5B2D.js">
-  <link rel="modulepreload" href="./js/chunk-TT4VBFSH.js">
-  <link rel="modulepreload" href="./js/chunk-UH2ZOIPT.js">
-  <link rel="modulepreload" href="./js/chunk-YGWOICML.js">
-  <link rel="modulepreload" href="./js/chunk-DUANVHHJ.js">
-  <link rel="modulepreload" href="./js/chunk-JKBVLRYS.js">
-  <link rel="modulepreload" href="./js/chunk-WO3NO56Z.js">
+  <link rel="modulepreload" href="./js/chunk-3YE2YDP6.js">
   <link rel="modulepreload" href="./js/chunk-TC4DGXPF.js">
   <link rel="modulepreload" href="./js/chunk-I53SN4I5.js">
+  <link rel="modulepreload" href="./js/chunk-EGIXIHLC.js">
+  <link rel="modulepreload" href="./js/chunk-UH2ZOIPT.js">
+  <link rel="modulepreload" href="./js/chunk-YGWOICML.js">
+  <link rel="modulepreload" href="./js/chunk-GRSANWLA.js">
+  <link rel="modulepreload" href="./js/chunk-JKBVLRYS.js">
   <link rel="modulepreload" href="./js/chunk-6QLW6TXS.js">
+  <link rel="modulepreload" href="./js/chunk-WO3NO56Z.js">
   <link rel="modulepreload" href="./js/chunk-OYE4EVJ6.js">
   <script type="module" src="./js/main.js"></script>
 </head>
@@ -146,12 +147,14 @@
         <small>Vé, voucher, mã đổi quà hay ảnh chuyến đi. Thiệp có ảnh thì gửi bằng tệp.</small>
       </div>
       <label>Lời nhắn bí mật<textarea id="f-secret" rows="3" maxlength="200" placeholder="Hiện ra giữa pháo hoa khi người nhận bấm “Ước một điều”"></textarea></label>
+      <p class="pro-lock" id="open-lock" hidden>Hẹn giờ mở thiệp thuộc <a href="bang-gia.html" target="_blank">Gói Trọn Vẹn</a>, từ 29.000đ. <button type="button" class="link" id="open-try">Xem thử màn chờ</button></p>
       <div class="open-when"><label>Hẹn ngày mở thiệp<input type="date" id="f-openAt"></label><label>Giờ mở<input type="time" id="f-openTime" disabled></label></div>
       <small>Trước giờ này người nhận chỉ thấy hộp quà và đồng hồ đếm ngược. Hết giờ, thiệp tự mở ngay. Ví dụ gửi từ hôm trước, mở đúng 0 giờ ngày sinh nhật.</small>
     </div>
 
     <div class="tab" id="tab-send" hidden>
       <div id="checks"><strong id="checks-title"></strong><div id="checks-list"></div></div>
+      <a class="pro-banner" id="pro-banner" href="bang-gia.html" target="_blank"><b>Gói Trọn Vẹn</b><span id="pro-text">Bỏ dòng “Tạo bằng Thiệp 3D Studio”, hẹn giờ mở thiệp, thiệp nhóm tới 20 người. Từ 29.000đ.</span></a>
       <button type="button" class="primary wide" id="preview">Xem thử như người nhận</button>
       <button type="button" class="send" id="export-link" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a4 4 0 0 0 6 0l3-3a4 4 0 0 0-6-6l-1 1M14 10a4 4 0 0 0-6 0l-3 3a4 4 0 0 0 6 6l1-1"/></svg><span><b>Sao chép liên kết thiệp</b><small id="link-note"></small></span></button>
       <label id="link-manual" hidden>Liên kết thiệp<input id="link-url" readonly></label>

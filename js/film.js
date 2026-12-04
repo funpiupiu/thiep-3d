@@ -357,9 +357,9 @@ export async function makeFilm(card, { keepSecret = false, view = () => {}, onPr
         caption(card.title || card.cover, H * 0.13, 58);
         if (card.signature) caption(card.signature, H * 0.84, 40);
         g.globalAlpha = between(t, 1.6, 2.4);
-        if (brand.showCredit && brand.credit) caption(brand.credit, H * 0.94, 26, sans(26));
+        if (brand.showCredit && brand.credit && !card.pro) caption(brand.credit, H * 0.94, 26, sans(26));
         // mã QR nhỏ ở góc: người xem video quét được để tự làm thiệp
-        if (brand.showCredit && /^https:\/\//.test(brand.siteUrl || '')) {
+        if (brand.showCredit && !card.pro && /^https:\/\//.test(brand.siteUrl || '')) {
           const size = 132;
           g.save();
           g.globalAlpha = between(t, 1.8, 2.6);

@@ -1,0 +1,50 @@
+* { box-sizing: border-box; margin: 0; }
+[hidden] { display: none !important; }
+:root { --c: #8a2a3c; --deep: #6e1f30; --page: #fbf4ec; --line: #ead8c8; }
+body { min-height: 100dvh; background: var(--page); color: #3d2c1e; font: 17px/1.6 "Be Vietnam Pro", system-ui, sans-serif; }
+header { display: flex; justify-content: space-between; align-items: center; max-width: 960px; margin: 0 auto; padding: max(14px, env(safe-area-inset-top)) 20px 14px; }
+.brand { font: italic 700 20px "Playfair Display", Georgia, serif; color: var(--deep); text-decoration: none; }
+.cta, .button { display: inline-flex; align-items: center; justify-content: center; min-height: 44px; padding: 10px 22px; border-radius: 99px; background: var(--deep); color: #fff; font-weight: 600; text-decoration: none; }
+main { max-width: 960px; margin: 0 auto; padding: 12px 20px max(48px, env(safe-area-inset-bottom)); }
+h1 { font: italic 700 clamp(30px, 7vw, 46px)/1.2 "Playfair Display", Georgia, serif; color: var(--deep); margin: 18px 0 10px; text-wrap: balance; }
+h2 { font: italic 700 26px/1.3 "Playfair Display", Georgia, serif; color: var(--deep); margin: 40px 0 14px; }
+.lead { max-width: 640px; font-size: 18px; }
+.status { margin-top: 22px; padding: 18px 20px; border-radius: 16px; background: #fff; border: 2px solid #3d8b62; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+.status p { flex: 1 1 260px; }
+.compare { width: 100%; margin-top: 28px; border-collapse: collapse; background: #fff; border-radius: 16px; overflow: hidden; }
+.compare th, .compare td { padding: 12px 14px; border-bottom: 1px solid var(--line); text-align: center; }
+.compare td:first-child { text-align: left; }
+.compare th:last-child, .compare td:last-child { background: #fff5ea; color: var(--deep); font-weight: 700; }
+.plans { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 24px 20px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--line); }
+.plan.best { border: 2px solid var(--deep); box-shadow: 0 10px 28px rgba(110, 31, 48, .14); }
+.plan .tag { position: absolute; top: -13px; left: 20px; padding: 2px 12px; border-radius: 99px; background: var(--deep); color: #fff; font-size: 13px; font-weight: 600; }
+.plan h3 { font-size: 19px; }
+.price { font: 700 32px/1.2 "Playfair Display", Georgia, serif; color: var(--deep); }
+.days { opacity: .75; }
+.plan .note { flex: 1; font-size: 15px; }
+button { min-height: 44px; padding: 10px 20px; border: 1px solid var(--line); border-radius: 99px; background: transparent; color: inherit; font: inherit; cursor: pointer; }
+button.primary { margin-top: 10px; background: var(--deep); border-color: var(--deep); color: #fff; font-weight: 600; }
+button.plain { border: 0; text-decoration: underline; text-underline-offset: 4px; }
+.pay { margin-top: 32px; padding: 4px 22px 24px; border-radius: 18px; background: #fff; }
+.pay-grid { display: grid; grid-template-columns: 240px 1fr; gap: 22px; align-items: center; }
+.qr svg { display: block; width: 100%; height: auto; }
+dl { display: grid; grid-template-columns: auto 1fr; gap: 6px 16px; }
+dt { opacity: .7; }
+dd { font-weight: 600; overflow-wrap: anywhere; }
+.pay ol { margin: 18px 0 8px; padding-left: 22px; display: grid; gap: 6px; }
+.note { padding: 14px 0; }
+.activate { max-width: 560px; }
+label { display: block; font-weight: 600; }
+textarea { display: block; width: 100%; margin-top: 8px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 12px; background: #fff; font: 14px/1.5 ui-monospace, Consolas, monospace; word-break: break-all; }
+.activate .primary { width: 100%; }
+.error { color: #a4223c; font-weight: 600; min-height: 1.6em; margin-top: 10px; }
+details { padding: 12px 0; border-bottom: 1px solid var(--line); }
+summary { font-weight: 600; cursor: pointer; }
+details p { margin-top: 8px; }
+:focus-visible { outline: 2px solid var(--deep); outline-offset: 2px; }
+@media (max-width: 620px) {
+  .pay-grid { grid-template-columns: 1fr; }
+  .qr { max-width: 260px; margin: 0 auto; }
+  .compare th, .compare td { padding: 10px 8px; font-size: 15px; }
+}
