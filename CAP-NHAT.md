@@ -21,6 +21,55 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.5.0 – 2026-12-04 14:13 – Hẹn giờ mở thiệp, thiệp giấy có mã QR, video kèm mã QR
+**Tóm tắt:** hẹn được cả giờ mở thiệp và thiệp tự mở ngay khi đến giờ; in được thiệp giấy gấp tư, quét mã QR là mở bản 3D; video dọc có mã QR để người xem tự làm thiệp.
+
+**Yêu cầu:** người dùng chọn làm ba ý đầu trong danh sách ý tưởng: thiệp hẹn giờ mở, video MP4, thiệp giấy in kèm QR. Hai ý đầu đã có từ trước ở dạng cơ bản nên bản này nâng cấp; ý thứ ba làm mới.
+
+**Thêm mới:**
+- **Giờ mở thiệp** (bước Bất ngờ, ô "Giờ mở" cạnh "Hẹn ngày mở thiệp"). Để trống là mở lúc 0 giờ. Ví dụ gửi từ tối hôm trước, mở đúng 7:30 sáng ngày sinh nhật.
+- **Màn chờ mới cho người nhận:** con dấu rung nhẹ, dòng "Thiệp sẽ tự mở lúc 7:30 sáng 24/12/2026", đồng hồ đếm ngược và nút **Nhắc tôi đúng giờ mở** (tải tệp lịch .ics, báo đúng giờ). Hết giờ thì hiện "…ơi, đến giờ rồi!" kèm nút **Mở thiệp**, mở ngay tại chỗ, không tải lại trang. Trước đây trang tự tải lại nên mất thao tác chạm, nhạc không phát được.
+- **In thiệp giấy** (bước Gửi):
+  - Dựng trang A4 in một mặt, gấp tư thành thiệp A6. Bìa trước là ảnh thiệp 3D kèm tiêu đề bìa. Mặt sau có mã QR mở bản 3D, kèm giờ mở nếu có hẹn giờ. Mặt trong trái là ảnh ký ức đầu tiên hoặc biểu tượng mẫu. Mặt trong phải là lời chúc, chữ ký tay, tên người cùng ký.
+  - Nửa trên in ngược để gấp xong thì đúng chiều. Có đường gấp nét đứt.
+  - Hộp xem trước hướng dẫn 3 bước gấp và nút **In hoặc lưu PDF**.
+  - Thiệp có ảnh hoặc giọng nói thì mã QR mở bản 3D không kèm ảnh và giọng nói, vì quá lớn cho một mã, và hộp thoại có ghi rõ điều này. Lời chúc quá dài cho một mã thì in không có mã và báo cách rút gọn.
+- **Bộ tạo mã QR tự viết** `qr.js` (chuẩn ISO 18004, chế độ byte UTF-8, phiên bản 1–40, mức sửa lỗi M, quá dài thì hạ xuống L, chọn mặt nạ theo điểm phạt). Không dùng thư viện ngoài nên không vướng bản quyền.
+- **Mã QR trong cảnh kết của video dọc**: góc dưới phải có mã trỏ tới trang web kèm dòng "Quét để làm thiệp". Chỉ hiện khi bật dòng ghi công trong `brand.json`. Mỗi video đăng lên mạng trở thành một lời mời làm thiệp.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- Trường `openAt` nhận dạng `2026-12-24T07:30` ngoài dạng ngày cũ; thiệp cũ vẫn đọc đúng. Liên kết, tệp, máy chủ và bản xem tĩnh (iPhone xem trước) cùng dùng một cách tính giờ (`when.js`).
+- Kiểm tra trước khi gửi tính số ngày theo cả giờ mở.
+
+**Tệp thay đổi:**
+- Mới: `public/js/qr.js`, `public/js/when.js`, `public/js/print.js`.
+- `public/js/viewer.js` – màn chờ mới, mở tại chỗ.
+- `public/js/main.js` – ô giờ mở, hộp In thiệp giấy.
+- `public/js/film.js` – mã QR cảnh kết.
+- `public/js/share.js` – xuất `inline`, `inlineFonts`; bản tĩnh ghi giờ mở.
+- `public/js/link.js` – nhận giờ mở.
+- `public/js/check.js`, `server.js` – nhận giờ mở.
+- `public/studio.html`, `public/css/app.css`, `public/css/viewer.css`.
+- `scripts/test.mjs` – thêm 3 bài: mã QR, hẹn giờ, thiệp giấy.
+- `scripts/e2e.mjs` – thêm 2 bài: mở đúng giờ, xem trước bản in. Bài thư mục con thêm phần thử thiệp giấy.
+- `package.json` 1.5.0.
+
+**Kiểm thử:**
+- 33 bài đơn vị và 42 bài giao diện, tổng 75 bài, đạt hết.
+- Mã QR được giải lại bằng một bộ đọc QR độc lập (jsQR, chỉ dùng để thử, không đưa vào sản phẩm): 45 mẫu từ 1 tới 2.800 ký tự, có chữ Việt và emoji, phiên bản 2–40, đọc đúng 45/45.
+- Thử tay trong trình duyệt: thiệp hẹn mở sau 1 phút hiện màn chờ, đến giờ chuyển sang "Mẹ ơi, đến giờ rồi!", bấm Mở thiệp thì ra phong bì; hộp In thiệp giấy với mẫu Bó Hồng.
+- Tốc độ: trang chủ 3,3 s, thiệp mẫu 2,6 s, làm thiệp 5,6 s.
+
+**Giới hạn đã biết:**
+- Chưa in ra giấy thật và chưa quét mã bằng điện thoại thật. Lề in tuỳ máy in, nên chọn Không lề hoặc 100%.
+- Giờ mở theo đồng hồ máy người nhận, đổi giờ máy là mở sớm được. Chặn hẳn cần máy chủ.
+- Mã QR của thiệp có ảnh không kèm ảnh. Muốn kèm cần máy chủ lưu thiệp (ý tưởng link ngắn).
+- Video dọc vẫn ra WebM trên trình duyệt không quay được MP4 (Firefox); có ghi chú hướng dẫn dùng Chrome, Edge.
+
+**Công khai:** chưa đẩy.
+
 ## 1.4.0 – 2026-12-04 10:46 – Thiệp có ảnh xem đủ 3D trên iPhone, người trong ảnh không còn bẹt
 **Tóm tắt:** thiệp có ảnh và giọng nói giờ xem được đủ hiệu ứng trên iPhone qua trang Mở tệp thiệp; ảnh người trông đúng dáng trên điện thoại.
 
@@ -54,7 +103,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - AI trong trình duyệt vẫn có thể sót chân hoặc dính đồ vật, cần sửa trong xưởng ảnh.
 - Người nhận phải làm thêm bước chọn tệp; muốn một chạm là xem thì cần máy chủ lưu thiệp.
 
-**Công khai:** đẩy lúc 2026-12-04 11:22, commit "Ban 1.4.0" – https://funpiupiu.github.io/thiep-3d/
+**Công khai:** đẩy lúc 2026-12-04 11:22, commit `7ef1617` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.3.1 – 2026-12-04 10:09 – Sửa theo thử nghiệm người dùng
 **Tóm tắt:** thử vai người con làm thiệp sinh nhật tặng mẹ từ trang chủ tới lúc người nhận hồi đáp; sửa những chỗ làm thiệp kém riêng.

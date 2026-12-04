@@ -348,3 +348,17 @@ svg.hand { width: auto; flex: 0 1 auto; }
 #ink-preview svg.hand { height: 64px; }
 #guests svg.hand { height: 30px; }
 #q-again { min-height: 40px; font-size: 14px; }
+
+.open-when { display: grid; grid-template-columns: 1fr 7.5em; gap: 10px; }
+
+/* thiệp giấy */
+#print-card { width: min(820px, calc(100vw - 20px)); max-width: none; max-height: calc(100vh - 20px); }
+.print-body { display: grid; grid-template-columns: auto 1fr; gap: 24px; align-items: start; }
+.print-sheet { width: 397px; height: 561px; overflow: hidden; border-radius: 6px; box-shadow: 0 6px 22px rgba(60, 30, 10, .2); background: #fff; }
+#print-frame { width: 794px; height: 1123px; border: 0; transform: scale(.5); transform-origin: 0 0; }
+.print-steps { padding-left: 20px; display: grid; gap: 8px; font-size: 15px; }
+@media (max-width: 680px) {
+  .print-body { grid-template-columns: 1fr; gap: 16px; }
+  .print-sheet { width: 298px; height: 421px; margin: 0 auto; }
+  #print-frame { transform: scale(.375); }
+}

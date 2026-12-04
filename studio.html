@@ -13,14 +13,15 @@
   <link rel="stylesheet" href="./vendor/fonts/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
   <link rel="modulepreload" href="./js/chunk-RNTQ5B2D.js">
-  <link rel="modulepreload" href="./js/chunk-HSJ4XLGM.js">
-  <link rel="modulepreload" href="./js/chunk-I53SN4I5.js">
+  <link rel="modulepreload" href="./js/chunk-TT4VBFSH.js">
   <link rel="modulepreload" href="./js/chunk-UH2ZOIPT.js">
   <link rel="modulepreload" href="./js/chunk-YGWOICML.js">
-  <link rel="modulepreload" href="./js/chunk-GRSANWLA.js">
+  <link rel="modulepreload" href="./js/chunk-DUANVHHJ.js">
   <link rel="modulepreload" href="./js/chunk-JKBVLRYS.js">
-  <link rel="modulepreload" href="./js/chunk-6QLW6TXS.js">
   <link rel="modulepreload" href="./js/chunk-WO3NO56Z.js">
+  <link rel="modulepreload" href="./js/chunk-TC4DGXPF.js">
+  <link rel="modulepreload" href="./js/chunk-I53SN4I5.js">
+  <link rel="modulepreload" href="./js/chunk-6QLW6TXS.js">
   <link rel="modulepreload" href="./js/chunk-OYE4EVJ6.js">
   <script type="module" src="./js/main.js"></script>
 </head>
@@ -145,7 +146,8 @@
         <small>Vé, voucher, mã đổi quà hay ảnh chuyến đi. Thiệp có ảnh thì gửi bằng tệp.</small>
       </div>
       <label>Lời nhắn bí mật<textarea id="f-secret" rows="3" maxlength="200" placeholder="Hiện ra giữa pháo hoa khi người nhận bấm “Ước một điều”"></textarea></label>
-      <label>Chỉ mở được từ ngày<input type="date" id="f-openAt"></label>
+      <div class="open-when"><label>Hẹn ngày mở thiệp<input type="date" id="f-openAt"></label><label>Giờ mở<input type="time" id="f-openTime" disabled></label></div>
+      <small>Trước giờ này người nhận chỉ thấy hộp quà và đồng hồ đếm ngược. Hết giờ, thiệp tự mở ngay. Ví dụ gửi từ hôm trước, mở đúng 0 giờ ngày sinh nhật.</small>
     </div>
 
     <div class="tab" id="tab-send" hidden>
@@ -160,6 +162,7 @@
         <label id="open-manual" hidden>Lời nhắn<textarea id="open-text" rows="3" readonly></textarea></label>
       </div>
       <button type="button" class="send" id="export-film"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h10v18H7ZM11 9l4 3-4 3Z"/></svg><span><b>Dựng video dọc</b><small>Tự dựng cả câu chuyện thành video 9:16, hợp TikTok, Reels, Zalo. iPhone xem được đầy đủ</small></span></button>
+      <button type="button" class="send" id="export-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 9V3h10v6M7 17H4v-8h16v8h-3M7 14h10v7H7Z"/></svg><span><b>In thiệp giấy</b><small>Khổ A4 gấp tư thành thiệp nhỏ, mặt sau có mã QR mở bản 3D. Kèm vào hoa, bánh hay quà</small></span></button>
       <button type="button" class="send" id="export-video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h12v12H3ZM15 10l6-3v10l-6-3"/></svg><span><b>Quay video</b><small>10 giây mở thiệp kèm nhạc, hợp để gửi Zalo, Messenger</small></span></button>
       <button type="button" class="send" id="snapshot"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v14H4ZM4 16l5-5 4 4 3-3 4 4"/></svg><span><b>Lưu ảnh</b><small>Ảnh PNG theo góc đang xem</small></span></button>
       <button type="button" class="send" id="save"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5ZM8 4v5h7V4M8 20v-6h8v6"/></svg><span><b>Lưu vào máy</b><small>Để sửa tiếp hoặc xem bằng liên kết</small></span></button>
@@ -219,6 +222,22 @@
   <dialog id="preview-dialog" aria-label="Xem thử">
     <div class="panel-head"><h2>Xem thử</h2><button type="button" id="preview-close">Đóng</button></div>
     <iframe id="preview-frame" title="Thiệp như người nhận thấy"></iframe>
+  </dialog>
+
+  <dialog id="print-card" aria-label="In thiệp giấy">
+    <div class="panel-head"><h2>Thiệp giấy</h2><button type="button" id="print-close">Đóng</button></div>
+    <div class="print-body">
+      <div class="print-sheet"><iframe id="print-frame" title="Bản in thiệp giấy"></iframe></div>
+      <div class="print-side">
+        <ol class="print-steps">
+          <li>In một mặt trên giấy A4, chọn <b>Không lề</b> hoặc <b>Tỉ lệ 100%</b>. Giấy dày 160–250 g/m² đẹp hơn.</li>
+          <li>Gấp đôi theo đường ngang, phần chữ ngược ra phía sau.</li>
+          <li>Gấp đôi lần nữa theo đường dọc là xong thiệp khổ A6.</li>
+        </ol>
+        <p class="note" id="print-note"></p>
+        <button type="button" class="primary wide" id="print-go">In hoặc lưu PDF</button>
+      </div>
+    </div>
   </dialog>
 
   <dialog id="film" aria-label="Dựng video dọc">

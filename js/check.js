@@ -1,5 +1,6 @@
 // Kiểm tra thiệp trước khi gửi. level: "error" phải sửa, "warn" nên xem lại.
 import { THEMES } from './themes.js';
+import { unlockAt } from './when.js';
 
 export function checkCard(card, today = new Date()) {
   const out = [];
@@ -20,7 +21,7 @@ export function checkCard(card, today = new Date()) {
     }
   });
   if (card.openAt) {
-    const days = Math.ceil((new Date(`${card.openAt}T00:00:00`) - today) / 86400000);
+    const days = Math.ceil(((unlockAt(card) || today) - today) / 86400000);
     if (days < 0) add('warn', 'surprise', 'Ngày mở thiệp đã qua');
     if (days > 366) add('warn', 'surprise', 'Ngày mở thiệp còn hơn một năm nữa');
   }

@@ -3,8 +3,9 @@ import { THEMES, LIGHTS } from './themes.js';
 import { validInk } from './ink.js';
 import { pack, unpack } from './pack.js';
 import { cleanGuests } from './guests.js';
+import { OPEN_AT } from './when.js';
 
-const TEXT = { to: 60, cover: 60, title: 60, message: 400, signature: 60, secret: 200, friends: 800, gift: 120, openAt: 10, music: 20 };
+const TEXT = { to: 60, cover: 60, title: 60, message: 400, signature: 60, secret: 200, friends: 800, gift: 120, openAt: 16, music: 20 };
 export const MAX_LINK = 4000;
 
 // Ảnh và giọng nói quá lớn cho một liên kết.
@@ -35,7 +36,7 @@ export function cleanCard(input) {
   for (const [k, max] of Object.entries(TEXT)) card[k] = typeof input[k] === 'string' ? input[k].slice(0, max) : '';
   card.ink = validInk(input.ink) ? input.ink : '';
   card.guests = cleanGuests(input.guests);
-  if (!/^\d{4}-\d{2}-\d{2}$/.test(card.openAt)) card.openAt = '';
+  if (!OPEN_AT.test(card.openAt)) card.openAt = '';
   for (const [k, t] of Object.entries(input.tweaks && typeof input.tweaks === 'object' ? input.tweaks : {}).slice(0, 40)) {
     if (!/^\d{1,2}$/.test(k) || !t || typeof t !== 'object') continue;
     card.tweaks[k] = t.off ? { off: true } : { x: num(t.x, -4.5, 4.5, 0), z: num(t.z, 0.5, 6.5, 3), h: num(t.h, 0.3, 6, 2) };

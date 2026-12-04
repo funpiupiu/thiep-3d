@@ -7,6 +7,7 @@ import { paintFoil } from './gift.js';
 import { hasGift } from './journey.js';
 import { setMusic, setTune, musicStream, loadClip, duck, sound, isPlaying } from './music.js';
 import { customArtUrls, loadFonts, loadBrand } from './util.js';
+import { drawQr } from './qr.js';
 
 export const W = 720;
 export const H = 1280;
@@ -357,6 +358,21 @@ export async function makeFilm(card, { keepSecret = false, view = () => {}, onPr
         if (card.signature) caption(card.signature, H * 0.84, 40);
         g.globalAlpha = between(t, 1.6, 2.4);
         if (brand.showCredit && brand.credit) caption(brand.credit, H * 0.94, 26, sans(26));
+        // mã QR nhỏ ở góc: người xem video quét được để tự làm thiệp
+        if (brand.showCredit && /^https:\/\//.test(brand.siteUrl || '')) {
+          const size = 132;
+          g.save();
+          g.globalAlpha = between(t, 1.8, 2.6);
+          g.shadowColor = 'rgba(0, 0, 0, .35)';
+          g.shadowBlur = 12;
+          drawQr(g, brand.siteUrl, W - size - 28, H - size - 28, size);
+          g.shadowBlur = 0;
+          g.font = sans(17, 600);
+          g.textAlign = 'center';
+          g.fillStyle = '#fff6e0';
+          g.fillText('Quét để làm thiệp', W - size / 2 - 28, H - size - 40);
+          g.restore();
+        }
         g.globalAlpha = 1;
         veil(g, '#1a0d08', between(t, dur - 0.5, dur));
       },
