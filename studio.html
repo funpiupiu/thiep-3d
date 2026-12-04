@@ -214,18 +214,20 @@
             <button type="button" data-tool="erase">Tẩy bớt</button>
             <button type="button" data-tool="restore">Khôi phục</button>
             <button type="button" data-tool="smart">Thêm thông minh</button>
+            <button type="button" data-tool="smart-off">Bớt thông minh</button>
             <button type="button" data-tool="fill">Vẽ bù</button>
             <button type="button" data-tool="cut">Cắt rời</button>
             <button type="button" data-tool="lasso">Khoanh vùng</button>
             <button type="button" data-tool="frame">Khung tự tách</button>
           </div>
           <label>Cỡ cọ<input type="range" id="brush" min="8" max="120" value="40"></label>
+          <span class="zoom"><button type="button" id="zoom-out" aria-label="Thu nhỏ">−</button><button type="button" id="zoom-fit">Vừa khung</button><button type="button" id="zoom-in" aria-label="Phóng to">+</button></span>
           <button type="button" id="undo">↶ Hoàn tác</button>
           <button type="button" id="reset-mask">Làm lại</button>
         </div>
         <div class="canvas-wrap"><canvas id="studio-canvas"></canvas></div>
         <small id="studio-state" role="status"></small>
-        <small><b>Bị mất chân, tay?</b> Nếu phần đó còn thấy trong ảnh: "Thêm thông minh", tô đại khái lên nó, máy tự bám mép. Nếu bị đồ vật che: "Vẽ bù", tô vào chỗ trống, máy nối bằng chính vải, da bên cạnh. Không muốn nối thì bấm "Hoa che chân".</small>
+        <small><b>Bị mất chân, tay?</b> Nếu phần đó còn thấy trong ảnh: "Thêm thông minh", tô đại khái lên nó, máy tự bám mép; "Bớt thông minh" bỏ một vật dính vào theo cách đó. Nếu bị đồ vật che: "Vẽ bù", tô vào chỗ trống, máy nối bằng chính vải, da bên cạnh. Không muốn nối thì bấm "Hoa che chân". Phóng to để tô chuẩn: chụm hai ngón hoặc lăn chuột.</small>
         <small>Phần sáng là chủ thể. "Khung tự tách": kéo khung quanh một vật, máy tách theo màu, không dùng AI. "Cắt rời": vẽ một đường để tách hai người đang chạm nhau. "Khoanh vùng": vẽ vòng quanh đồ vật để tạo lớp riêng.</small>
       </div>
       <div class="studio-side">

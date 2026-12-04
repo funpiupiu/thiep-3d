@@ -78,8 +78,9 @@ function cut(src, [x, y, w, h], scale = 1) {
   return c;
 }
 
-// Tô đại khái, máy tự bám mép: lõi nét chắc chắn lấy, quanh nét để máy quyết, xa hơn là nền. Cộng vào mask.
-export async function smartAdd(source, mask, points, width) {
+// Tô đại khái, máy tự bám mép: lõi nét chắc chắn lấy, quanh nét để máy quyết, xa hơn là nền.
+// Cộng vật tìm được vào mask, hoặc bớt khỏi mask khi remove.
+export async function smartAdd(source, mask, points, width, remove = false) {
   const box = around(points, width * 1.5 + 8, source.width, source.height);
   if (box[2] < 8 || box[3] < 8) return;
   const [x, y, w, h] = box;
@@ -94,8 +95,9 @@ export async function smartAdd(source, mask, points, width) {
   for (let i = 0; i < seeds.length; i++) seeds[i] = core[i * 4 + 3] > 128 ? 1 : band[i * 4 + 3] > 128 ? 0 : 2;
   const found = await colourMask(cut(source, box), null, seeds);
   const g = mask.getContext('2d');
-  g.globalCompositeOperation = 'source-over';
+  g.globalCompositeOperation = remove ? 'destination-out' : 'source-over';
   g.drawImage(found, x, y);
+  g.globalCompositeOperation = 'source-over';
 }
 
 const FILL_SIDE = 420;
@@ -275,22 +277,29 @@ function attachPieces(found, big, labels, total) {
   }
 }
 
-// Bụi hoa mọc che những đoạn chân bị cắt cụt ở đáy phần ảnh. Trả về ảnh mới.
-export function flowerBase(src) {
+// Các đoạn cột [từ, đến] mà đáy hình lơ lửng: thường là chân bị cắt cụt.
+function cutRuns(src, lift, minWidth) {
   const { width: w, height: h } = src;
   const data = pixels(src);
   const bottom = new Int32Array(w).fill(-1);
   for (let x = 0; x < w; x++) for (let y = h - 1; y >= 0; y--) if (data[(y * w + x) * 4 + 3] > 128) { bottom[x] = y; break; }
-  const lift = h * 0.07;
   const runs = [];
   let from = -1;
   for (let x = 0; x <= w; x++) {
     // cao quá nửa người là tay, vai chìa ra, không phải chân cụt
-    const cutOff = x < w && bottom[x] >= 0 && h - 1 - bottom[x] > lift && h - 1 - bottom[x] < h * 0.46;
+    const cutOff = x < w && bottom[x] >= 0 && h - 1 - bottom[x] > h * lift && h - 1 - bottom[x] < h * 0.46;
     if (cutOff && from < 0) from = x;
-    if (!cutOff && from >= 0) { if (x - from > w * 0.05) runs.push([from, x]); from = -1; }
+    if (!cutOff && from >= 0) { if (x - from > w * minWidth) runs.push([from, x]); from = -1; }
   }
-  // không có đoạn cụt thì viền hoa thấp dọc đáy
+  return { runs, bottom };
+}
+
+export const looksCut = (src) => cutRuns(src, 0.16, 0.12).runs.length > 0;
+
+// Bụi hoa mọc che những đoạn chân bị cắt cụt ở đáy phần ảnh; không có thì viền hoa thấp dọc đáy. Trả về ảnh mới.
+export function flowerBase(src) {
+  const { width: w, height: h } = src;
+  const { runs, bottom } = cutRuns(src, 0.07, 0.05);
   const out = clone(src);
   const g = out.getContext('2d');
   let s = 11;

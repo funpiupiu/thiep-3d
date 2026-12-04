@@ -1,6 +1,6 @@
 // Xưởng bóc tách: sửa mặt nạ bằng tay, xem các phần, tải về và đưa vào thiệp.
 import { canvas } from './art.js';
-import { clone, colourMask, findParts, cleanBackground, layersFromParts, frameLayer, outline, smartAdd, fillMissing, flowerBase } from './cutout.js';
+import { clone, colourMask, findParts, cleanBackground, layersFromParts, frameLayer, outline, smartAdd, fillMissing, flowerBase, looksCut } from './cutout.js';
 
 const $ = (id) => document.getElementById(id);
 const COLORS = ['#ffd23c', '#4cd8ff', '#ff7ab0', '#8cf07a', '#c79bff', '#ff9a4c'];
@@ -27,6 +27,7 @@ export function openStudio({ source: photo, mask }) {
   const view = $('studio-canvas');
   view.width = source.width;
   view.height = source.height;
+  view.style.transform = '';
   const g = view.getContext('2d');
   const original = clone(mask);
   const [subject, sg] = canvas(source.width, source.height);
@@ -49,9 +50,12 @@ export function openStudio({ source: photo, mask }) {
   const without = (list, p) => list.filter((mark) => !listed([mark], p));
   const isSkipped = (p) => listed(skipped, p);
   const finished = (p) => (listed(flowered, p) ? flowerBase(p.image) : p.image);
-  const SMART = ['smart', 'fill'];
+  const SMART = ['smart', 'smart-off', 'fill'];
+  let zoom = { k: 1, x: 0, y: 0 };
+  const fingers = new Map();
+  let pinch = null;
 
-  const brush = () => Number($('brush').value) * Math.max(source.width, source.height) / 1000;
+  const brush = () => Number($('brush').value) * Math.max(source.width, source.height) / 1000 / zoom.k;
 
   function render() {
     g.clearRect(0, 0, view.width, view.height);
@@ -98,7 +102,7 @@ export function openStudio({ source: photo, mask }) {
       g.stroke();
     }
     if (stroke && SMART.includes(tool)) {
-      g.strokeStyle = tool === 'smart' ? 'rgba(76, 216, 255, .5)' : 'rgba(255, 122, 176, .55)';
+      g.strokeStyle = tool === 'smart' ? 'rgba(76, 216, 255, .5)' : tool === 'smart-off' ? 'rgba(255, 90, 70, .5)' : 'rgba(255, 122, 176, .55)';
       g.lineWidth = brush();
       g.lineCap = g.lineJoin = 'round';
       g.beginPath();
@@ -131,6 +135,7 @@ export function openStudio({ source: photo, mask }) {
       });
       const thumb = Object.assign(document.createElement('img'), { src: finished(p).toDataURL(), alt: '' });
       const name = Object.assign(document.createElement('span'), { textContent: `${i + 1}. ${p.kind === 'object' ? 'Vùng khoanh' : 'Chủ thể'}` });
+      if (p.kind === 'person' && !listed(flowered, p) && looksCut(p.image)) name.append(Object.assign(document.createElement('em'), { textContent: 'Có thể thiếu chân' }));
       const save = Object.assign(document.createElement('button'), { type: 'button', className: 'link', textContent: 'Tải PNG' });
       save.addEventListener('click', () => download(($('s-sticker').checked ? outline(finished(p)) : finished(p)).toDataURL('image/png'), `phan-${i + 1}.png`));
       const hide = Object.assign(document.createElement('button'), { type: 'button', className: 'link', textContent: 'Hoa che chân', title: 'Trồng bụi hoa che phần bị cắt cụt ở đáy' });
@@ -189,9 +194,51 @@ export function openStudio({ source: photo, mask }) {
     return [(e.clientX - r.left) * view.width / r.width, (e.clientY - r.top) * view.height / r.height];
   };
 
+  // Phóng to quanh một điểm màn hình; không cho ảnh trôi khỏi khung.
+  const wrap = view.parentElement;
+  function applyZoom() {
+    const w = view.offsetWidth, h = view.offsetHeight;
+    zoom.x = Math.min(0, Math.max(w * (1 - zoom.k), zoom.x));
+    zoom.y = Math.min(0, Math.max(h * (1 - zoom.k), zoom.y));
+    view.style.transform = zoom.k > 1 ? `translate(${zoom.x}px, ${zoom.y}px) scale(${zoom.k})` : '';
+    $('zoom-fit').disabled = zoom.k <= 1;
+  }
+  function zoomAt(k, cx, cy) {
+    const r = view.getBoundingClientRect();
+    const next = Math.min(8, Math.max(1, k));
+    zoom.x += (cx - r.left) * (1 - next / zoom.k);
+    zoom.y += (cy - r.top) * (1 - next / zoom.k);
+    zoom.k = next;
+    applyZoom();
+    render();
+  }
+  const step = (f) => { const r = wrap.getBoundingClientRect(); zoomAt(zoom.k * f, r.left + r.width / 2, r.top + r.height / 2); };
+  on($('zoom-in'), 'click', () => step(1.6));
+  on($('zoom-out'), 'click', () => step(1 / 1.6));
+  on($('zoom-fit'), 'click', () => { zoom = { k: 1, x: 0, y: 0 }; applyZoom(); render(); });
+  wrap.addEventListener('wheel', (e) => {
+    e.preventDefault();
+    zoomAt(zoom.k * Math.exp(-e.deltaY / 400), e.clientX, e.clientY);
+  }, { signal: abort.signal, passive: false });
+  const spread = () => {
+    const [a, b] = [...fingers.values()];
+    return { x: (a[0] + b[0]) / 2, y: (a[1] + b[1]) / 2, d: Math.max(10, Math.hypot(a[0] - b[0], a[1] - b[1])) };
+  };
+
   on(view, 'pointerdown', (e) => {
     if (busy) return;
     view.setPointerCapture(e.pointerId);
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (e.button === 1) { pinch = { pan: [e.clientX, e.clientY] }; e.preventDefault(); return; }
+    if (fingers.size === 2) {
+      // ngón thứ hai chạm xuống: bỏ nét vừa chớm, chuyển sang phóng to và kéo
+      if (stroke) { stroke = null; restore(history.pop()); }
+      pinch = spread();
+      pointer = null;
+      render();
+      return;
+    }
+    if (fingers.size > 1 || pinch) return;
     const p = point(e);
     remember();
     stroke = { last: p, points: [p] };
@@ -200,6 +247,24 @@ export function openStudio({ source: photo, mask }) {
   });
   on(view, 'pointermove', (e) => {
     if (busy) return;
+    if (fingers.has(e.pointerId)) fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    if (pinch?.pan) {
+      zoom.x += e.clientX - pinch.pan[0];
+      zoom.y += e.clientY - pinch.pan[1];
+      pinch.pan = [e.clientX, e.clientY];
+      applyZoom();
+      return;
+    }
+    if (pinch) {
+      if (fingers.size !== 2) return;
+      const now = spread();
+      zoom.x += now.x - pinch.x;
+      zoom.y += now.y - pinch.y;
+      applyZoom();
+      zoomAt(zoom.k * now.d / pinch.d, now.x, now.y);
+      pinch = now;
+      return;
+    }
     pointer = point(e);
     if (stroke) {
       if (tool === 'lasso' || SMART.includes(tool)) stroke.points.push(pointer);
@@ -242,12 +307,14 @@ export function openStudio({ source: photo, mask }) {
     }
   }
 
-  const finish = async () => {
+  const finish = async (e) => {
+    fingers.delete(e.pointerId);
+    if (pinch) { if (!fingers.size) pinch = null; return; }
     if (!stroke || busy) return;
     const { points, last } = stroke;
     if (SMART.includes(tool)) {
       const size = brush();
-      if (tool === 'smart') await heavy('Đang bám theo mép...', () => smartAdd(source, mask, points, size));
+      if (tool !== 'fill') await heavy('Đang bám theo mép...', () => smartAdd(source, mask, points, size, tool === 'smart-off'));
       else await heavy('Đang vẽ bù phần bị che...', () => fillMissing(source, mask, points, size));
       stroke = null;
       if (!abort.signal.aborted) refresh();
@@ -298,6 +365,7 @@ export function openStudio({ source: photo, mask }) {
     $('s-frame').checked = false;
     $('studio-state').textContent = '';
     pickTool('erase');
+    applyZoom();
     dialog.showModal();
     refresh();
   });

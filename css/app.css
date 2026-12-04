@@ -292,3 +292,26 @@ button { transition: background .25s, color .25s, border-color .25s; }
 #film-progress { display: block; margin-bottom: 18px; height: 10px; }
 @media (max-width: 620px) { .film-body { grid-template-columns: 1fr; gap: 16px; } .film-screen { height: 50vh; margin: 0 auto; } }
 @media (max-height: 560px) { .film-screen { height: calc(100vh - 110px); } }
+
+/* xưởng ảnh: phóng to và bố cục điện thoại */
+.canvas-wrap { overflow: hidden; touch-action: none; }
+#studio-canvas { transform-origin: 0 0; }
+.zoom { display: inline-flex; gap: 4px; }
+.part em { display: block; font-size: 11px; color: #a23b16; }
+@media (max-width: 800px) {
+  #studio { width: 100vw; height: 100dvh; max-height: none; margin: 0; border-radius: 0; padding: 10px 12px calc(16px + env(safe-area-inset-bottom)); }
+  #studio .panel-head { position: sticky; top: -10px; z-index: 3; background: inherit; background-color: #fcf7f7; margin: -10px -12px 8px; padding: 8px 12px; flex-wrap: nowrap; }
+  #studio .panel-head h2 { font-size: 16px; }
+  #studio .panel-head .actions { flex-wrap: nowrap; margin: 0; }
+  #studio .panel-head button { padding: 8px 12px; font-size: 14px; white-space: nowrap; }
+  .studio-work { display: flex; flex-direction: column; }
+  .toolbar { order: 1; gap: 6px; margin: 4px 0 8px; }
+  .canvas-wrap { order: 0; }
+  #studio-state { order: 1; }
+  .studio-work > small { order: 2; margin-top: 4px; }
+  #tools { flex-wrap: nowrap; overflow-x: auto; width: 100%; scrollbar-width: none; padding-bottom: 2px; }
+  #tools button { flex: none; min-height: 40px; font-size: 14px; }
+  .toolbar button { min-height: 40px; font-size: 14px; }
+  #parts { max-height: none; }
+  .part { flex-wrap: wrap; }
+}
