@@ -256,3 +256,14 @@ OTHER DEALINGS IN THE FONT SOFTWARE.
 | MODNet | Apache-2.0 | github.com/ZHKKKe/MODNet (bản ONNX: Xenova/modnet) |
 
 Dữ liệu huấn luyện của các mô hình có thể có điều khoản riêng; xem TIEU-CHUAN.md.
+
+## Giai điệu
+
+Nhạc nền phát bằng WebAudio, không dùng tệp ghi âm. Mọi giai điệu do dự án tự sáng tác, trừ hai bài Giáng Sinh cổ đã thuộc phạm vi công cộng:
+
+| Bản trong ứng dụng | Giai điệu gốc | Tác giả | Tình trạng |
+| --- | --- | --- | --- |
+| Leng keng Noel | Jingle Bells (1857) | James Lord Pierpont (mất 1893) | Phạm vi công cộng |
+| Đêm yên bình | Stille Nacht / Silent Night (1818) | Franz Xaver Gruber (mất 1863) | Phạm vi công cộng |
+
+Chỉ dùng giai điệu, không dùng bản phối hay bản thu âm nào của bên khác. Hai bài Tết (Hoa xuân, Trống lân) là sáng tác riêng.

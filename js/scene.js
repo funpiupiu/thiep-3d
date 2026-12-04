@@ -172,7 +172,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
   }
 
   function addItem(key, source, spec, keepTexture) {
-    const { x, z, h, lift = 0, role, bend = 0 } = spec;
+    const { x, z, h, lift = 0, role, bend = 0, name = '' } = spec;
     const card = standee(source, toTexture(source, keepTexture), h, bend);
     const pivot = new THREE.Group();
     pivot.add(card);
@@ -180,7 +180,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     const shadow = lift > 0.6 || role === 'float' ? null : contactShadow(card.userData.width);
     shadow?.position.set(x, lift + 0.025, z + 0.05);
     const popup = addPopup(pivot, z, h, 'fold', shadow);
-    const item = { key, pivot, card, popup, lift, baseHeight: h };
+    const item = { key, name, pivot, card, popup, lift, baseHeight: h };
     card.userData.front.userData.item = item;
     items.push(item);
     if (role && role !== 'figure') animated.push({ card, type: role, phase: animated.length * 1.7 });
@@ -314,7 +314,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
       const t = tweaks[i] || {};
       if (t.off) return;
       if (role === 'figure' && (card.hideFigure || card.layers.some((l) => l.kind === 'person'))) return;
-      addItem(`prop:${i}`, artFor(name), { x: t.x ?? x, z: t.z ?? z, h: t.h ?? h, lift, role, bend }, true);
+      addItem(`prop:${i}`, artFor(name), { x: t.x ?? x, z: t.z ?? z, h: t.h ?? h, lift, role, bend, name }, true);
     });
     card.layers.forEach((l, i) => {
       if (images[i]) addItem(`layer:${i}`, l.kind === 'frame' ? framed(images[i]) : images[i], l, false);
@@ -552,7 +552,20 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     }
     petals = petals.slice(-MAX_FALL);
   }
+  // Mẫu Noel: tuyết rơi nhẹ, lặng lẽ suốt lúc xem.
+  let snowDue = 0;
+  function snowfall(dt) {
+    if (!theme?.snow || still() || petals.length > MAX_FALL - 240) return;
+    snowDue += Math.min(dt, 0.1) * 11;
+    for (; snowDue > 1; snowDue--) {
+      petals.push({
+        x: (Math.random() - 0.5) * 13, y: 7 + Math.random() * 2, z: Math.random() * 9 - 2,
+        size: 0.16 + Math.random() * 0.18, color: '#ffffff', speed: 0.32 + Math.random() * 0.3, spin: Math.random() * 2 - 1, phase: Math.random() * 6, rx: 0, ry: 0,
+      });
+    }
+  }
   function updatePetals(now, dt) {
+    snowfall(dt);
     if (!petals.length && !falling.count) return;
     petals = petals.filter((p) => p.y > 0.05);
     petals.forEach((p, i) => {
@@ -746,7 +759,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     }
     poked.add(item.key);
     const all = poked.size === items.length;
-    onPoke(poked.size, items.length);
+    onPoke(poked.size, items.length, item.name);
     if (all) { poked.clear(); burst(); }
   }
   const release = () => {

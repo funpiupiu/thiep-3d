@@ -965,3 +965,25 @@ FLOORS.xmasCandy = (g) => {
   seed = 371;
   for (let i = 0; i < 220; i++) { g.save(); g.translate(rand() * 1400, rand() * 1000); g.rotate(rand() * 3); fill(g, R(-9, -3, 18, 6, 3), RAINBOW[i % RAINBOW.length], 0); g.restore(); }
 };
+
+// ================= Nâng cấp phông mẫu "Giáng Sinh" gốc: cực quang, dây đèn màu, rừng thông tuyết =================
+BACKDROPS.christmas = (g, card) => {
+  frame(g, lin(g, 0, 70, 0, 960, '#0b1e3a', '#16365e', '#2d5d7c'));
+  g.save();
+  g.globalAlpha = 0.45;
+  for (let i = 0; i < 2; i++) fill(g, (c) => { c.moveTo(70, 330 + i * 50); c.bezierCurveTo(330, 200 + i * 40, 560, 440, 850, 300 + i * 50); c.lineTo(850, 350 + i * 50); c.bezierCurveTo(560, 500, 330, 260 + i * 40, 70, 380 + i * 50); c.closePath(); }, ['#3fe0a8', '#7a9af0'][i], 0);
+  g.restore();
+  seed = 381;
+  for (let i = 0; i < 200; i++) fill(g, E(90 + rand() * 740, 90 + rand() * 640, 1 + rand() * 2.6), '#fff', 0);
+  glow(g, 700, 250, 120, 'rgba(255,240,190,.5)');
+  fill(g, E(700, 250, 62), '#fdf3c4', 0);
+  for (let i = 0; i < 13; i++) {
+    const x = 90 + i * 62, h = 120 + rand() * 140;
+    fill(g, P([[x - 48, 900], [x, 900 - h], [x + 48, 900]]), i % 2 ? '#12402e' : '#1a5238', 0);
+    fill(g, P([[x - 14, 900 - h * 0.72], [x, 900 - h], [x + 14, 900 - h * 0.72]]), '#eef6ff', 0);
+  }
+  fill(g, R(70, 860, 780, 100, 20), '#e8f3fa', 0);
+  bulbs(g, [[70, 120], [270, 175], [460, 130], [660, 180], [850, 120]], 28);
+  snowfall(g, 70);
+  title(g, card.cover, '#fff5d6', 330);
+};

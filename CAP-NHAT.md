@@ -21,6 +21,87 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.11.0 – 2026-12-04 19:27 – Nhạc Giáng Sinh và nhạc Tết, quả cầu tuyết, tuyết rơi, tiếng chuông khi chạm
+**Tóm tắt:**
+- Mỗi mẫu Noel và Tết có nhạc riêng.
+- Thiệp Noel có tuyết rơi suốt lúc xem.
+- Chạm vào nhà thờ nghe chuông ngân, chạm tuần lộc nghe lục lạc, chạm lò sưởi nghe lửa lách tách.
+- Người nhận có thêm **quả cầu tuyết**: chạm hoặc lắc điện thoại, tuyết bay tung rồi tụ lại thành lời chúc của người gửi.
+
+**Yêu cầu:** thêm nhạc Giáng Sinh và nhạc Tết riêng; nâng cấp từng thiệp cho đẹp và trải nghiệm sâu sắc hơn, tập trung vào thiệp Giáng Sinh.
+
+**Thêm mới:**
+- **4 bản nhạc mới** (ô Nhạc nền):
+  - **Leng keng Noel**: giai điệu Jingle Bells (1857), kèm tiếng lục lạc theo nhịp.
+  - **Đêm yên bình**: giai điệu Silent Night (1818), nhịp 3/4 chậm, êm.
+  - **Hoa xuân**: bài Tết tự sáng tác, âm giai ngũ cung, có trống nhẹ.
+  - **Trống lân**: bài Tết tự sáng tác, nhịp nhanh, có trống và chũm chọe "tùng tùng xèng".
+  - Hai giai điệu Giáng Sinh đã thuộc phạm vi công cộng, ghi rõ nguồn trong `THIRD-PARTY.md`. Không dùng bài Tết nào còn bản quyền.
+- **Nhạc theo mẫu**:
+  - Leng keng Noel: Giáng Sinh, Cây Thông & Đoàn Tàu, Làng Tuyết, Phố Kẹo.
+  - Đêm yên bình: Nhà Thờ, Hang Đá, Lò Sưởi.
+  - Hoa xuân: Tết Sum Vầy, Chợ Hoa.
+  - Trống lân: Múa Lân.
+  - Êm dịu: Trung Thu.
+  - Đổi mẫu thì đổi nhạc theo, trừ khi người dùng đã tự chọn bản khác. Trang xem thử mẫu cũng phát đúng nhạc của mẫu.
+- **Tuyết rơi** nhẹ, liên tục trong 7 mẫu Giáng Sinh. Tự tắt khi máy bật giảm chuyển động và khi quay video.
+- **Tiếng khi chạm vật** (người nhận):
+  - Nhà thờ: chuông đồng ba hồi.
+  - Ông già Noel, tuần lộc: lục lạc.
+  - Lò sưởi: lửa lách tách.
+  - Cây thông, đèn ông sao, gậy kẹo: tiếng lấp lánh.
+  - Thiên thần, các em hát thánh ca: hợp âm sáng.
+  - Lân, trống, Ông Địa, dây pháo: tiếng trống lân.
+- **Quả cầu tuyết** (bước Bất ngờ, ô "Thêm quả cầu tuyết Giáng Sinh"; bật sẵn với 7 mẫu Noel):
+  - Người gửi có thể viết câu cho tuyết tụ thành, tối đa 60 ký tự, ví dụ "Mãi bên nhau nhé". Để trống thì chọn ngẫu nhiên một câu chúc có sẵn.
+  - Người nhận gặp bước "Có một quả cầu tuyết nhỏ → Lắc quả cầu tuyết".
+  - Trong cầu là cảnh thu nhỏ: nhà thờ với mẫu Nhà Thờ và Hang Đá, cây thông và ngôi nhà với các mẫu khác. Đế gỗ ghi "Gửi Na".
+  - Chạm hoặc lắc điện thoại (iPhone hỏi quyền ở lần chạm đầu) thì quả cầu rung, tuyết bay tung, rồi hàng nghìn bông tuyết bay về tụ thành câu chúc. Câu chúc hiện cả bằng chữ bên dưới.
+  - Đóng lại thì pháo hoa giấy rơi và mạch xem đi tiếp.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- **Mẫu "Giáng Sinh" gốc**:
+  - Bỏ đèn lồng và hai bé mặc đồ Tết, thay bằng đèn ông sao, các em hát thánh ca và tuần lộc.
+  - Phông mới: cực quang, dây đèn màu, rừng thông phủ tuyết, tuyết rơi.
+- **Mẫu "Cây Thông & Đoàn Tàu"**: quà vẽ đẹp hơn, thêm gậy kẹo và đèn ông sao.
+- Trang xem thử mẫu bật sẵn lì xì hoặc quả cầu tuyết theo mẫu, để người xem thử thấy đủ trải nghiệm.
+- Nhạc nền hỗ trợ trống, chũm chọe, lục lạc theo nhịp.
+
+**Tệp thay đổi:**
+- Mới: `public/js/globe.js` (quả cầu tuyết).
+- `public/js/music.js`: 4 bản nhạc, trống theo nhịp, 6 tiếng hiệu ứng mới.
+- `public/js/themes.js`: nhạc theo mẫu, cờ `snow`, `globe`, đổi vật của 2 mẫu Noel cũ.
+- `public/js/scene.js`: tuyết rơi, báo tên vật được chạm.
+- `public/js/viewer.js`: tiếng khi chạm, quả cầu tuyết, mẫu xem thử bật đủ tính năng.
+- `public/js/journey.js`: bước quả cầu tuyết.
+- `public/js/main.js`, `public/studio.html`: ô quả cầu tuyết, đổi nhạc theo mẫu.
+- `public/js/link.js`, `server.js`: trường `globe`, `globeText`.
+- `public/js/art-season.js`: phông mới cho mẫu Giáng Sinh.
+- `public/css/viewer.css`: quả cầu tuyết, hiệu ứng rung.
+- `THIRD-PARTY.md`, `scripts/licenses.mjs`: nguồn hai giai điệu phạm vi công cộng.
+- `public/thumbs/christmas.jpg`, `trainTree.jpg`: chụp lại.
+- `scripts/test.mjs`, `scripts/e2e.mjs`: thêm 2 bài đơn vị và 1 bài giao diện. Bài "mọi bản nhạc phát ra tiếng" giờ tự lấy mọi bản đang có, thay vì danh sách ghi cứng 4 bản cũ.
+- `package.json` 1.11.0.
+
+**Kiểm thử:**
+- 40 bài đơn vị và 48 bài giao diện, tổng 88 bài.
+- Bài mới:
+  - nhịp và nốt trầm của 4 bản nhạc khớp nhau;
+  - mỗi mẫu trỏ tới bản nhạc có thật;
+  - quả cầu tuyết chia dòng, câu mặc định, đi qua liên kết, dữ liệu lạ bị chặn;
+  - mở thiệp Làng Tuyết ở cỡ 375px: đi tới bước quả cầu, quả cầu nằm trọn trong hộp, chạm thì hiện "Mãi bên nhau", mạch đi tiếp sang điều ước;
+  - ở studio, chọn Nhà Thờ thì nhạc thành Đêm yên bình và bật quả cầu; chọn Múa Lân thì nhạc thành Trống lân và bật lì xì; nhạc tự chọn được giữ khi đổi mẫu.
+- Đã xem ảnh chụp quả cầu tuyết ở cỡ 390px với mẫu Nhà Thờ và Làng Tuyết. Sau khi xem, đã đổi chữ tuyết sang nét đậm, dày hơn, đặt cao hơn để không đè lên nhà thờ.
+
+**Giới hạn đã biết:**
+- Chưa nghe thử nhạc và tiếng hiệu ứng trên loa điện thoại thật; mới kiểm tra rằng mọi bản đều phát ra tiếng.
+- Lắc máy cần cảm biến chuyển động; máy tính chỉ dùng chạm hoặc bấm chuột.
+- Video dọc chưa có cảnh quả cầu tuyết.
+
+**Công khai:** chưa đẩy.
+
 ## 1.10.0 – 2026-12-04 19:07 – Thêm 3 mẫu Giáng Sinh nhiều màu: Nhà Thờ, Hang Đá, Phố Kẹo
 **Tóm tắt:** thêm 3 mẫu Giáng Sinh nhiều màu, nhiều hình, có nhà thờ. Giáng Sinh giờ có 7 mẫu, toàn bộ có 26 mẫu.
 
@@ -69,7 +150,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Chưa có nhạc Giáng Sinh riêng.
 - Chưa thử trên điện thoại thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 19:15, commit `52d5710` (gộp 1.8.0, 1.9.0, 1.10.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.9.0 – 2026-12-04 18:58 – Thêm 4 mẫu Giáng Sinh và Tết
 **Tóm tắt:** thêm 2 mẫu Giáng Sinh và 2 mẫu Tết, nâng tổng số từ 19 lên 23 mẫu. Mỗi mẫu có cảnh, phông, nền và lời chúc riêng.
@@ -123,7 +204,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Chưa có nhạc Giáng Sinh riêng; mẫu Noel dùng nhạc hộp nhạc.
 - Chưa thử trên điện thoại thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 19:15, commit `52d5710` (gộp 1.8.0, 1.9.0, 1.10.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.8.0 – 2026-12-04 18:34 – Gửi riêng tên cho nhiều người, bốc lì xì đầu năm
 **Tóm tắt:**
@@ -176,7 +257,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Liên kết gửi riêng tên vẫn phải gửi từng người bằng tay hoặc qua bảng .csv; chưa tự gửi hàng loạt qua Zalo.
 - Chưa thử trên iPhone thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 19:15, commit `52d5710` (gộp 1.8.0, 1.9.0, 1.10.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.7.0 – 2026-12-04 16:57 – Sổ ngày quan trọng, ảnh xem trước khi gửi liên kết
 **Tóm tắt:**
