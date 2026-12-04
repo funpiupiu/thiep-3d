@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+  <meta name="app-mode" content="static">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#12483a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="robots" content="noindex">
+  <title>Cùng ký thiệp</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="./css/sign.css">
+  <script type="module" src="./js/sign.js"></script>
+</head>
+<body>
+  <main id="sign" hidden>
+    <p class="top" id="s-from"></p>
+    <h1 id="s-title">Cùng ký thiệp</h1>
+    <form id="s-form" novalidate>
+      <label>Tên của bạn<input id="s-name" maxlength="40" autocomplete="name"></label>
+      <label>Lời chúc<textarea id="s-text" rows="4" maxlength="160"></textarea></label>
+      <small id="s-count"></small>
+      <p class="label" id="s-ink-label">Ký tên (nếu muốn)</p>
+      <canvas id="s-pad" width="1024" height="400" aria-labelledby="s-ink-label"></canvas>
+      <div class="row"><button type="button" id="s-undo">Bỏ nét cuối</button><button type="button" id="s-clear">Ký lại</button></div>
+      <p class="error" id="s-error" role="alert"></p>
+      <button class="primary">Xong, tạo lời ký</button>
+    </form>
+    <section id="s-done" hidden>
+      <div class="note"><p id="s-echo"></p><b id="s-echo-name"></b><span id="s-echo-ink"></span></div>
+      <p>Gửi lời ký này cho người tổ chức qua Zalo hoặc Messenger. Lời của bạn chỉ nằm trong tin nhắn đó.</p>
+      <button type="button" class="primary" id="s-send">Gửi lời ký</button>
+      <textarea id="s-code" rows="3" readonly aria-label="Mã lời ký"></textarea>
+      <div class="row"><button type="button" id="s-copy">Sao chép</button><button type="button" id="s-back">Sửa lại</button></div>
+      <p id="s-state" role="status"></p>
+      <a class="make" href="./">Làm một tấm thiệp 3D của riêng bạn</a>
+    </section>
+  </main>
+  <p id="s-broken" hidden></p>
+</body>
+</html>

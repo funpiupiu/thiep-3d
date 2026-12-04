@@ -194,3 +194,5 @@ a.plain { width: max-content; }
 [data-motion="calm"] .hand path { animation: none; stroke-dashoffset: 0; }
 .mic { position: fixed; left: 50%; top: max(18px, env(safe-area-inset-top)); transform: translateX(-50%); min-height: 44px; padding: 9px 20px; border: 1px solid rgba(255, 226, 170, .55); border-radius: 99px; background: rgba(30, 16, 10, .62); color: #ffeecb; font: inherit; font-size: 15px; max-width: 92vw; z-index: 6; cursor: pointer; }
 .mic:disabled { cursor: default; }
+
+.friends .hand { height: 54px; max-width: 70%; margin: 6px 0 0 auto; }

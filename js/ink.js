@@ -27,11 +27,11 @@ function simplify(points, tolerance) {
 }
 
 // Nét theo toạ độ 256×100; tự giản lược dần tới khi đủ gọn.
-export function encodeInk(strokes) {
+export function encodeInk(strokes, max = INK_MAX) {
   const hex = (v, max) => Math.max(0, Math.min(max, Math.round(v))).toString(16).padStart(2, '0');
   for (let tolerance = 0.5; tolerance < 12; tolerance *= 1.4) {
     const s = strokes.filter((l) => l.length).map((l) => simplify(l, tolerance).map(([x, y]) => hex(x, INK_W - 1) + hex(y, INK_H - 1)).join('')).join('.');
-    if (s.length <= INK_MAX) return s;
+    if (s.length <= max) return s;
   }
   return '';
 }
@@ -148,6 +148,6 @@ export function inkPad(canvas, onChange = () => {}) {
     clear() { strokes = []; paint(); onChange(); },
     undo() { strokes.pop(); paint(); onChange(); },
     get empty() { return !strokes.length; },
-    value: () => encodeInk(strokes),
+    value: (max) => encodeInk(strokes, max),
   };
 }

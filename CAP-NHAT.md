@@ -21,6 +21,42 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.3.0 – 2026-12-04 09:23 – Thiệp chung cả nhóm, đèn trời mang tên
+**Tóm tắt:** cả lớp, cả công ty cùng ký một tấm thiệp từ điện thoại của mỗi người, không cần tài khoản hay máy chủ. Khi người nhận ước, đèn trời mang tên từng người bay lên.
+
+**Yêu cầu:** tiếp tục phát triển; ghi đầy đủ chi tiết mỗi bản.
+
+**Thêm mới:**
+- **Liên kết mời ký** (bước Lời chúc → Thiệp chung cả nhóm): chép liên kết, dán vào nhóm chat. Liên kết chỉ chứa tên người nhận, tên người mời và mẫu thiệp.
+- **Trang ký `ky.html`**: khách ghi tên (tối đa 40 ký tự), lời chúc (160), ký tay; nhận mã `KY1...` để gửi lại qua Zalo, Messenger. Trang này không gửi dữ liệu đi đâu.
+- **Dán lời ký**: dán một hay nhiều tin nhắn cùng lúc; tự nhặt mã, bỏ mã trùng, báo mã bị thiếu. Tối đa 20 người, xoá từng người, hoàn tác được.
+- Lời và chữ ký của từng người hiện trong thư. Có trong thiệp gửi bằng liên kết, tệp thiệp và thiệp lưu trên máy; bản tĩnh của tệp chỉ hiện chữ.
+- **Đèn trời mang tên** bay lên sau khi thổi nến, dùng tên người ký chung và các dòng "Tên: lời", tối đa 24 đèn.
+
+**Sửa lỗi:** Không có lỗi người dùng báo. Gia cố: dữ liệu nén trong liên kết → trước đây giải nén hết rồi mới kiểm cỡ → nay dừng ngay khi vượt giới hạn.
+
+**Cải tiến:**
+- Bản chạy trên máy tạo được liên kết thiệp và liên kết mời (trước: ẩn), nhờ khai báo địa chỉ web công khai trong `brand.json`. Thiệp xuất ra từ máy nay cũng có thể hiện nút "Làm tấm của bạn" dẫn tới địa chỉ đó.
+- Ô "Lời chúc của mọi người" đổi thành "Hoặc tự nhập lời của mọi người".
+
+**Tệp thay đổi:**
+- Mới: `public/ky.html`, `public/css/sign.css`, `public/js/sign.js` (trang ký), `guests.js` (mời, ký, gộp), `pack.js` (nén, giải nén có giới hạn).
+- `public/js/main.js`, `public/studio.html`, `public/css/app.css` – mời, dán, danh sách.
+- `public/js/viewer.js`, `public/css/viewer.css` – lời ký trong thư. `public/js/scene.js` – đèn trời.
+- `public/js/link.js`, `draft.js`, `share.js`, `ink.js`, `server.js` – lưu, gửi, làm sạch dữ liệu `guests`.
+- `public/brand.json` – `siteUrl`. `scripts/site.mjs` – đóng gói trang ký.
+- `scripts/test.mjs`, `scripts/e2e.mjs` – thêm 2 bài.
+
+**Kiểm thử:** 29 bài đơn vị + 39 bài giao diện = 68/68; sau đó chỉnh vị trí đèn trời và chạy lại bài thiệp chung, đạt. Tốc độ: trang chủ 3,3 s, thiệp mẫu 2,9 s, làm thiệp 5,5 s. Đã xem ảnh chụp 390×844. Thiệp 6 người ký dài 2.239 ký tự mã.
+
+**Giới hạn đã biết:**
+- Liên kết thiệp tối đa 4.000 ký tự: khoảng 10 người ký tay; đông hơn thì gửi bằng tệp.
+- Mã lời ký không mã hoá: ai có mã đều đọc được lời trong đó.
+- Người tổ chức phải tự dán mã; chưa có thông báo khi có người ký.
+- Chưa thử gửi mã qua Zalo, Messenger thật và chưa thử trên điện thoại thật.
+
+**Công khai:** đẩy lúc 2026-12-04 09:47, commit "Ban 1.3.0" – https://funpiupiu.github.io/thiep-3d/
+
 ## 1.2.0 – 2026-12-04 09:06 – Làm nhanh, chữ ký tay, thổi nến bằng hơi
 **Tóm tắt:** người mới có một tấm thiệp trọn vẹn chỉ sau vài câu hỏi; thiệp mang nét chữ của người gửi; người nhận thổi nến và nghiêng máy như đang cầm thiệp thật.
 
@@ -48,7 +84,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 **Giới hạn đã biết:** chưa thử micro với hơi thổi thật và chưa thử nghiêng máy trên điện thoại thật; tệp lịch chưa mở thử trong ứng dụng lịch; các câu chúc nên có người Việt đọc duyệt trước khi bán.
 
-**Công khai:** đẩy lúc 2026-12-04 09:07, commit "Ban 1.2.0" – https://funpiupiu.github.io/thiep-3d/
+**Công khai:** đẩy lúc 2026-12-04 09:07, commit `74e8989` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.1.1 – 2026-12-04 08:01 – Nhật ký cập nhật chi tiết
 **Tóm tắt:** mọi bản cập nhật được ghi lại đầy đủ, có thời gian và số phiên bản.

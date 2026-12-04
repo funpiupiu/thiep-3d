@@ -578,7 +578,70 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     scene.add(points);
     rockets.push({ points, pos, at, age: 0, power: 2.6 + Math.random() * 1.6 });
   }
+  // Đèn trời mang tên từng người, bay lên sau điều ước.
+  const lamps = [];
+  function lanternFace(name) {
+    const [c, g] = canvas(256, 320);
+    const glow = g.createRadialGradient(128, 230, 10, 128, 170, 170);
+    glow.addColorStop(0, '#fff3b8');
+    glow.addColorStop(0.45, '#ffb84d');
+    glow.addColorStop(1, '#d9541e');
+    g.fillStyle = glow;
+    g.beginPath();
+    g.moveTo(56, 40);
+    g.quadraticCurveTo(128, 2, 200, 40);
+    g.quadraticCurveTo(246, 170, 196, 292);
+    g.quadraticCurveTo(128, 312, 60, 292);
+    g.quadraticCurveTo(10, 170, 56, 40);
+    g.fill();
+    g.strokeStyle = 'rgba(140, 50, 10, .35)';
+    g.lineWidth = 3;
+    for (const x of [92, 164]) { g.beginPath(); g.moveTo(x, 22); g.quadraticCurveTo(x + (x - 128) * 0.5, 170, x, 302); g.stroke(); }
+    g.fillStyle = '#6b1d08';
+    g.textAlign = 'center';
+    g.textBaseline = 'middle';
+    const parts = name.length > 11 && name.includes(' ') ? [name.slice(0, name.lastIndexOf(' ', Math.ceil(name.length * 0.6))), name.slice(name.lastIndexOf(' ', Math.ceil(name.length * 0.6)) + 1)].filter(Boolean) : [name];
+    let size = 46;
+    do { g.font = `italic 700 ${size}px "Playfair Display", Georgia, serif`; size -= 2; } while (Math.max(...parts.map((p) => g.measureText(p).width)) > 178 && size > 14);
+    parts.forEach((p, i) => g.fillText(p, 128, 172 + (i - (parts.length - 1) / 2) * (size + 8)));
+    const t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    return t;
+  }
+  function lanterns(names) {
+    const many = Math.min(24, names.length);
+    for (let i = 0; i < many; i++) {
+      const sprite = new THREE.Sprite(new THREE.SpriteMaterial({ map: lanternFace(names[i]), transparent: true, opacity: 0, depthWrite: false, fog: false, toneMapped: false }));
+      const size = (camera.aspect < 0.85 ? 2.5 : 1.8) * (0.9 + Math.random() * 0.2);
+      sprite.scale.set(size * 0.8, size, 1);
+      const spot = many > 1 ? (i * 0.618 + 0.13) % 1 : 0.5;
+      const x = (spot - 0.5) * Math.min(9, 3 + many);
+      sprite.position.set(x, 1, 2.6 - Math.random() * 2);
+      scene.add(sprite);
+      lamps.push({ sprite, x, age: -i * Math.min(0.7, 7 / many), speed: 0.62 + Math.random() * 0.22, phase: Math.random() * 6 });
+    }
+  }
+  function updateLamps(dt) {
+    for (let i = lamps.length - 1; i >= 0; i--) {
+      const l = lamps[i];
+      l.age += dt;
+      if (l.age < 0) continue;
+      const { sprite } = l;
+      sprite.position.y = 1 + l.age * l.speed;
+      sprite.position.x = l.x + Math.sin(l.age * 0.7 + l.phase) * 0.35;
+      sprite.material.rotation = Math.sin(l.age * 0.9 + l.phase) * 0.06;
+      sprite.material.opacity = Math.min(1, l.age / 1.2) * Math.min(1, Math.max(0, (17 - l.age) / 3));
+      if (l.age > 17) dropLamp(i);
+    }
+  }
+  function dropLamp(i) {
+    const [{ sprite }] = lamps.splice(i, 1);
+    scene.remove(sprite);
+    sprite.material.map.dispose();
+    sprite.material.dispose();
+  }
   function updateRockets(dt) {
+    updateLamps(dt);
     for (let i = rockets.length - 1; i >= 0; i--) {
       const r = rockets[i];
       r.age += dt;
@@ -885,6 +948,8 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
         return { x: ((p.x + 1) / 2) * host.clientWidth, y: ((1 - p.y) / 2) * host.clientHeight };
       });
     },
+    lanterns,
+    get lanternCount() { return lamps.length; },
     fireworks(count = 12) { for (let i = 0; i < count; i++) setTimeout(firework, i * 420); },
     // Tỉ lệ ô lời chúc nhìn thấy từ góc máy hiện tại (dùng cho kiểm thử).
     noteVisibility() {

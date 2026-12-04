@@ -335,3 +335,10 @@ button { transition: background .25s, color .25s, border-color .25s; }
 .hand path { fill: none; stroke: #5a1f2c; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 #ink-pad { display: block; width: 100%; aspect-ratio: 2.56; border: 1px dashed var(--line); border-radius: 14px; background: linear-gradient(transparent 74%, rgba(120, 80, 40, .25) 74%, rgba(120, 80, 40, .25) 74.6%, transparent 74.6%) #fffdf7; touch-action: none; cursor: crosshair; }
 @media (max-width: 620px) { .q-row { grid-template-columns: 1fr 1fr; } .q-row label:first-child { grid-column: 1 / -1; } .q-themes { grid-template-columns: 1fr 1fr; } }
+
+/* thiệp chung */
+#guests { list-style: none; display: grid; gap: 6px; margin: 6px 0 12px; }
+#guests li { display: flex; align-items: center; gap: 8px; padding: 8px 10px; border-radius: 10px; background: var(--c-soft); }
+#guests li div { flex: 1; min-width: 0; overflow-wrap: anywhere; }
+#guests small { display: block; }
+#guests .hand { height: 30px; max-width: 84px; }

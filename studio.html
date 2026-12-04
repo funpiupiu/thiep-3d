@@ -12,13 +12,16 @@
   <style>@view-transition { navigation: auto; }</style>
   <link rel="stylesheet" href="./vendor/fonts/fonts.css">
   <link rel="stylesheet" href="./css/app.css">
-  <link rel="modulepreload" href="./js/chunk-U76WVC7R.js">
-  <link rel="modulepreload" href="./js/chunk-AQTCDPRJ.js">
-  <link rel="modulepreload" href="./js/chunk-XLOCPWHG.js">
-  <link rel="modulepreload" href="./js/chunk-JXWKJ5F6.js">
-  <link rel="modulepreload" href="./js/chunk-YX76FVCF.js">
-  <link rel="modulepreload" href="./js/chunk-JOUDRYFY.js">
-  <link rel="modulepreload" href="./js/chunk-SSRTKPXG.js">
+  <link rel="modulepreload" href="./js/chunk-RNTQ5B2D.js">
+  <link rel="modulepreload" href="./js/chunk-G6AO3EYS.js">
+  <link rel="modulepreload" href="./js/chunk-I53SN4I5.js">
+  <link rel="modulepreload" href="./js/chunk-DHW3YRQA.js">
+  <link rel="modulepreload" href="./js/chunk-YGWOICML.js">
+  <link rel="modulepreload" href="./js/chunk-UMDAYLVX.js">
+  <link rel="modulepreload" href="./js/chunk-JKBVLRYS.js">
+  <link rel="modulepreload" href="./js/chunk-6TW7UEM7.js">
+  <link rel="modulepreload" href="./js/chunk-WO3NO56Z.js">
+  <link rel="modulepreload" href="./js/chunk-OYE4EVJ6.js">
   <script type="module" src="./js/main.js"></script>
 </head>
 <body>
@@ -91,9 +94,14 @@
         <button type="button" id="ink-open">Ký bằng tay</button>
         <button type="button" id="ink-remove" class="danger" hidden>Xoá chữ ký</button>
       </div>
-      <details class="group-box">
-      <summary>Cùng ký tên</summary>
-      <label>Lời chúc của mọi người<textarea id="f-friends" rows="3" maxlength="800" placeholder="Mỗi dòng một người, ví dụ:&#10;Lan: Chúc cô luôn vui!&#10;Minh: Em cảm ơn cô"></textarea></label>
+      <details class="group-box" id="group">
+      <summary>Thiệp chung cả nhóm <b id="guest-count"></b></summary>
+      <p class="note">Gửi liên kết mời, mỗi người viết lời và ký tên trên máy mình rồi gửi lại bạn một mã.</p>
+      <button type="button" class="wide" id="invite">Sao chép liên kết mời ký</button>
+      <label id="invite-manual" hidden>Liên kết mời<input id="invite-url" readonly></label>
+      <label>Dán lời ký nhận được<textarea id="f-guests" rows="2" placeholder="Dán một hay nhiều tin nhắn có mã KY1..."></textarea></label>
+      <ul id="guests"></ul>
+      <label>Hoặc tự nhập lời của mọi người<textarea id="f-friends" rows="3" maxlength="800" placeholder="Mỗi dòng một người, ví dụ:&#10;Lan: Chúc cô luôn vui!&#10;Minh: Em cảm ơn cô"></textarea></label>
       </details>
     </div>
 

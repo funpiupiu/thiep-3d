@@ -24,7 +24,7 @@ export const loadDraft = () => run('readonly', (s) => s.get('current')).catch(()
 export const saveDraft = (draft) => run('readwrite', (s) => s.put(draft, 'current')).catch(() => {});
 
 // Lịch sử hoàn tác: ảnh dùng chung chuỗi nên mỗi bước rất nhẹ.
-const copy = (card) => ({ ...card, layers: card.layers.map((l) => ({ ...l })), memories: (card.memories || []).map((m) => ({ ...m })), tweaks: Object.fromEntries(Object.entries(card.tweaks).map(([k, t]) => [k, { ...t }])) });
+const copy = (card) => ({ ...card, layers: card.layers.map((l) => ({ ...l })), guests: (card.guests || []).map((g) => ({ ...g })), memories: (card.memories || []).map((m) => ({ ...m })), tweaks: Object.fromEntries(Object.entries(card.tweaks).map(([k, t]) => [k, { ...t }])) });
 export function createHistory(initial) {
   let past = [];
   let future = [];
