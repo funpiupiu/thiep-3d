@@ -21,6 +21,55 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.7.0 – 2026-12-04 16:57 – Sổ ngày quan trọng, ảnh xem trước khi gửi liên kết
+**Tóm tắt:**
+- Người dùng ghi được ngày sinh nhật và ngày kỷ niệm của người thân. Gần tới ngày, trang chủ nhắc và một chạm là mở sẵn thiệp đúng người, đúng dịp.
+- Liên kết thiệp dán vào Zalo, Messenger, Facebook giờ hiện ảnh phong bì "Bạn có một tấm thiệp 3D" thay vì trống.
+
+**Yêu cầu:** tiếp tục phát triển, tự chọn hướng mang lại giá trị và giữ chân người dùng.
+
+**Thêm mới:**
+- **Sổ ngày quan trọng** (trang chủ, mục "Sổ ngày"):
+  - Ghi tên, dịp (sinh nhật, ngày yêu nhau, ngày cưới, ngày khác), mối quan hệ và ngày.
+  - Các thẻ sắp theo số ngày còn lại, ghi tuổi sắp tròn; ngày trong 7 ngày tới có viền nổi bật.
+  - Kèm ngày lễ chung trong 45 ngày tới: 8/3, 20/10, 20/11, Giáng Sinh, 14/2.
+  - **Dải nhắc trên cùng trang chủ** khi có ngày riêng trong 7 ngày tới, ví dụ "Sinh nhật Mẹ Hương còn 3 ngày (7/12)", kèm nút **Làm thiệp**.
+  - **Làm thiệp** mở thẳng Làm nhanh đã điền tên, quan hệ, dịp và cách gọi, ví dụ "Bà Ngoại", Ông bà, Sinh nhật, "bà".
+  - **Thêm cả sổ vào lịch điện thoại**: một tệp .ics, lặp hằng năm, báo trước 3 ngày; sinh ngày 29/2 thì năm thường nhắc ngày cuối tháng 2.
+  - Sổ chỉ lưu trong trình duyệt, không tài khoản, không gửi đi.
+- **Ảnh xem trước khi dán liên kết**, gắn vào thẻ `og:` và `twitter:` lúc dựng web:
+  - Trang người nhận và trang Mở tệp: ảnh phong bì đỏ niêm phong, chữ "Bạn có một tấm thiệp 3D – Chạm để mở". Không lộ tên hay nội dung thiệp.
+  - Trang chủ, làm thiệp, bảng giá: ảnh thiệp mẫu kèm "Làm thiệp miễn phí".
+  - Trang ký tên: "Mời bạn cùng ký vào tấm thiệp chung".
+- Công cụ `scripts/og.mjs` dựng lại 3 ảnh 1200×630 bằng trình duyệt.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- Làm nhanh nhận gợi ý quan hệ và dịp khi được mở từ nơi khác.
+- Menu trang chủ thêm mục "Sổ ngày"; màn 320px xếp 4 mục thành lưới 2×2 để hiện đủ.
+
+**Tệp thay đổi:**
+- Mới: `public/js/dates.js`, `scripts/og.mjs`, `public/thumbs/og-thiep.jpg`, `og-home.jpg`, `og-ky.jpg`.
+- `public/index.html`, `public/js/home.js`, `public/js/quick.js`, `public/js/main.js`.
+- `scripts/site.mjs`: thẻ xem trước.
+- `scripts/test.mjs`: thêm 1 bài.
+- `scripts/e2e.mjs`: thêm 1 bài.
+- `package.json` 1.7.0.
+
+**Kiểm thử:**
+- 36 bài đơn vị và 45 bài giao diện, tổng 81 bài, đạt hết.
+- Thử vai trên trình duyệt cỡ điện thoại: thêm sinh nhật mẹ còn 3 ngày, dải nhắc hiện đúng; bấm làm thiệp ra Làm nhanh đúng tên, quan hệ, dịp và lời chúc gọi "mẹ".
+- Thử màn 320px và xoay ngang 740×360 ở trang làm thiệp (đóng và mở bảng) và trang người nhận: không nút nào tràn.
+- Tốc độ: trang chủ 2,8 s, thiệp mẫu 2,6 s, làm thiệp 5,9 s.
+
+**Giới hạn đã biết:**
+- Dải nhắc chỉ hiện khi người dùng mở trang chủ. Muốn thông báo đẩy về điện thoại thì cần máy chủ; trước mắt dùng tệp lịch.
+- Ảnh xem trước giống nhau cho mọi thiệp, vì nội dung thiệp nằm sau dấu # nên máy chủ của Zalo không đọc được.
+- Chưa thử dán liên kết thật vào Zalo. Zalo có thể giữ ảnh cũ của liên kết trong bộ nhớ đệm một thời gian.
+
+**Công khai:** chưa đẩy.
+
 ## 1.6.1 – 2026-12-04 15:30 – Giao diện điện thoại: đủ menu, không nút nào bị cắt
 **Tóm tắt:** trên điện thoại, kể cả màn hẹp 320px, menu trang chủ hiện đủ; thanh nút trang làm thiệp và trang người nhận vừa khung; bản xem trước thiệp giấy không còn tràn.
 
@@ -54,7 +103,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 **Giới hạn đã biết:** chưa thử trên điện thoại thật; điện thoại xoay ngang chỉ dựa trên quy tắc cũ, chưa đo lại.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 15:43, commit `60036e6` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.6.0 – 2026-12-04 15:08 – Bắt đầu thu tiền: Gói Trọn Vẹn, bảng giá, chuyển khoản VietQR, mã kích hoạt
 **Tóm tắt:** sản phẩm có cách thu tiền thật mà không cần máy chủ. Khách chọn gói, quét VietQR chuyển khoản, nhận liên kết kích hoạt. Thiệp gửi đi bỏ dòng quảng cáo, mở khoá hẹn giờ mở thiệp, thiệp nhóm tới 20 người.

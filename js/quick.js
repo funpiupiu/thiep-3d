@@ -88,8 +88,11 @@ export function createQuick({ onDone }) {
   });
 
   return {
-    open(to = '') {
+    open(to = '', hint = {}) {
       typed = false;
+      const rel = RELATIONS.find((r) => r.id === hint.relation);
+      if (rel) { pick.relation = rel; $('q-you').value = ''; $('q-me').value = ''; }
+      if (hint.occasion && pick.relation.occasions.includes(hint.occasion)) pick.occasion = hint.occasion;
       if (to) { $('q-to').value = to.slice(0, 40); $('q-you').value = guessCall(to); }
       setOccasion(pick.relation.occasions.includes(pick.occasion) ? pick.occasion : pick.relation.occasions[0]);
       $('q-you').value ||= pick.relation.you;
