@@ -987,3 +987,24 @@ BACKDROPS.christmas = (g, card) => {
   snowfall(g, 70);
   title(g, card.cover, '#fff5d6', 330);
 };
+
+// ================= Tấm lót màu sau tờ giấy kirigami (nhìn thấy qua các ô khoét) =================
+function backing(g, stops, glows, dots) {
+  const l = g.createLinearGradient(0, 0, 0, 1000);
+  stops.forEach((c, i) => l.addColorStop(i / (stops.length - 1), c));
+  g.fillStyle = l;
+  g.fillRect(0, 0, 1400, 1000);
+  for (const [x, y, r, c] of glows) glow(g, x, y, r, c);
+  seed = 401;
+  for (let i = 0; i < dots[0]; i++) fill(g, E(rand() * 1400, rand() * 1000, 1 + rand() * dots[2]), dots[1], 0);
+}
+BACKDROPS.kiriChurch = (g) => backing(g, ['#ffe9a8', '#ffc870', '#ff9a5a'], [[700, 600, 420, 'rgba(255,220,150,.55)'], [300, 300, 160, 'rgba(160,200,255,.35)']], [160, 'rgba(255,255,255,.8)', 2.2]);
+BACKDROPS.kiriVillage = (g) => backing(g, ['#fff4c8', '#ffd98a', '#ffb870'], [[1000, 300, 260, 'rgba(255,245,200,.6)'], [500, 800, 300, 'rgba(255,200,120,.35)']], [180, 'rgba(255,255,255,.85)', 2.4]);
+BACKDROPS.kiriTet = (g) => backing(g, ['#fff2a8', '#ffd24a', '#ffa82a'], [[700, 650, 480, 'rgba(255,230,140,.6)'], [250, 250, 160, 'rgba(255,200,90,.4)']], [120, 'rgba(255,226,122,.8)', 2.6]);
+BACKDROPS.kiriLove = (g) => backing(g, ['#fff0e0', '#ffd0d8', '#ffb0c0'], [[700, 620, 420, 'rgba(255,235,220,.55)']], [140, 'rgba(255,255,255,.8)', 2.2]);
+for (const id of ['kiriChurch', 'kiriVillage', 'kiriTet', 'kiriLove']) {
+  FLOORS[id] = (g) => { const l = g.createLinearGradient(0, 0, 0, 1000); l.addColorStop(0, 'rgba(255,255,255,.18)'); l.addColorStop(1, 'rgba(0,0,0,.18)'); g.fillStyle = l; g.fillRect(0, 0, 1400, 1000); };
+}
+BACKDROPS.kiriMarket = (g) => backing(g, ['#fff2c8', '#ffd08a', '#ff9a7a'], [[700, 600, 420, 'rgba(255,235,170,.6)']], [140, 'rgba(255,255,255,.8)', 2.2]);
+BACKDROPS.kiriHoian = (g) => backing(g, ['#ffe9a8', '#ffb860', '#ff7a4a'], [[700, 620, 460, 'rgba(255,220,140,.6)']], [120, 'rgba(255,240,200,.8)', 2.4]);
+for (const id of ['kiriMarket', 'kiriHoian']) FLOORS[id] = FLOORS.kiriChurch;

@@ -21,6 +21,409 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.17.0 – 2026-12-05 09:49 – Ảnh người xoá phông thành khối kirigami dáng người
+**Tóm tắt:**
+- Trong mẫu kirigami, ảnh người đã tách nền (xoá phông) giờ thành **một khối dáng người xẻ ra từ chính tờ giấy**, có ảnh in lên, đứng trước một ngôi nhà. Mở thiệp là người dựng lên, gấp lại là nằm phẳng; bản in vẫn một tờ.
+- Mỗi ảnh có nút chuyển sang **Đứng rời** (to hơn, đặt đâu cũng được, khi in là mảnh dán rời).
+
+**Yêu cầu:** người dùng muốn ảnh tự xoá phông rồi hiện trong thiệp, hoặc hiện trực tiếp trong hình, thay vì chỉ đính ảnh lên.
+
+**Thêm mới:**
+- **Dò dáng người** (`silhouette.js`):
+  - lấy mặt nạ từ ảnh đã tách nền, giữ mảng lớn nhất, khép kẽ nhỏ;
+  - nới 2 điểm ảnh làm viền trắng như giấy cắt, làm phẳng chân;
+  - dò đường viền ngoài, làm gọn đường, ra "mái" của khối từ chân trái vòng qua đầu về chân phải;
+  - tính khung in ảnh khớp đúng đường viền.
+- **Tự tìm chỗ đứng hợp lệ trên tờ giấy** (`placePerson` trong `kiri.js`):
+  - chọn khối nhà phía sau làm điểm neo;
+  - chân không vướng cửa, lỗ khoét hay khối đã có;
+  - đủ sâu để gấp phẳng;
+  - thử từ chiều cao mong muốn nhỏ dần tới 0,8 đơn vị, ưu tiên người to và gần chỗ người dùng đặt.
+
+  Khối người phải qua bộ kiểm tra thiết kế mới được nhận. Không có chỗ thì người đứng rời như cũ.
+- **Nút "Đứng rời" / "Cắt liền tờ"** cho từng ảnh người trong danh sách lớp ở studio, chỉ hiện với mẫu kirigami. Máy chủ lưu lựa chọn này.
+- **Trang xem thử:**
+  - `?nguoi=ten-tep`: ảnh người đã tách nền trong `public/_local`;
+  - thêm `&roi=1`: xem kiểu đứng rời;
+  - `?anh=ten-tep`: ảnh khung polaroid.
+- **Demo trên máy:**
+  - ảnh gia đình từ Unsplash (Kelly Sikkema, Unsplash License), tải với sự đồng ý của người dùng;
+  - xoá phông bằng chính bộ tách nền MODNet của Xưởng ảnh;
+  - lưu ở `public/_local/` và luôn bị loại khỏi bản web.
+
+  Ví dụ: `demo.html?mau=kiriTet&nguoi=gia-dinh-cutout`.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- Mẫu Cổng Tết bỏ lỗ khoét ở chậu mai, chậu đào (chậu đã vẽ màu sẵn), để chân cây có chỗ cho người đứng.
+- 5/6 mẫu kirigami có chỗ cho khối người cao 1–1,8 đơn vị. Lâu Đài Tình Yêu không còn chỗ trống ở chân khối nên người đứng rời.
+
+**Tệp thay đổi:**
+- Mới: `public/js/silhouette.js`.
+- `public/js/kiri.js`: `placePerson`.
+- `public/js/kiri-paint.js`: in ảnh lên khối.
+- `public/js/scene.js`: ảnh người thành khối kirigami hoặc đứng rời.
+- `public/js/main.js`: nút Đứng rời / Cắt liền tờ.
+- `server.js`: lưu lựa chọn đứng rời.
+- `public/js/viewer.js`: tham số xem thử `nguoi`, `roi`, `anh`.
+- `public/js/kiri-themes.js`: chậu cây mẫu Tết.
+- `scripts/site.mjs`: loại `public/_local`.
+- `scripts/test.mjs`, `scripts/e2e.mjs`: thêm bài.
+- `package.json` 1.17.0.
+
+**Kiểm thử:**
+- 44 bài đơn vị và 52 bài giao diện, tổng 96 bài, đạt hết.
+- Bài mới:
+  - làm gọn đường;
+  - dò viền dáng người giả (đầu tròn và thân);
+  - chỗ đứng tìm được thì cắt gấp được, ít nhất 4/6 mẫu có chỗ;
+  - ảnh người thành đúng một khối thêm và không thành hình đứng; chọn đứng rời thì ngược lại.
+- Đã xem ảnh chụp: khối gia đình ở Phố Hội, Nhà Thờ, Phố Noel, Cổng Tết; kiểu đứng rời ở Phố Noel.
+
+**Giới hạn đã biết:**
+- Khối người liền tờ nhỏ hơn kiểu đứng rời, vì phải nằm gọn trước một ngôi nhà và đủ sâu để gấp phẳng.
+- Ảnh bị cắt ngang người (không thấy chân) thì chân khối là đường cắt thẳng.
+- Chưa kéo được khối người trong studio. Muốn đổi chỗ thì đặt lại vị trí ảnh hoặc chuyển sang đứng rời.
+
+**Công khai:** chưa đẩy.
+
+## 1.16.0 – 2026-12-05 09:08 – Ảnh của người dùng trong thiệp kirigami
+**Tóm tắt:**
+- Thiệp kirigami giờ nhận ảnh của người dùng theo cách liền mạch: ảnh khung được **in thẳng lên tờ giấy** thành một tấm polaroid kẹp trên dây đèn màu, kèm dòng "Gửi …". Không cần dán thêm mảnh nào.
+- Ảnh người đã tách nền vẫn đứng trong cảnh như các mẫu khác.
+- Có trang xem thử để thấy ngay.
+
+**Yêu cầu:** người dùng hỏi thiệp kirigami có linh động thêm ảnh người dùng tải lên không, và muốn có một bản ví dụ.
+
+**Thêm mới:**
+- **Ảnh in trên tờ kirigami:**
+  - Trong Xưởng ảnh, chọn "Thêm ảnh gốc dạng khung". Với mẫu kirigami, ảnh khung đầu tiên tự đặt vào chỗ treo ảnh riêng của mẫu, ở khoảng trời trống không bị khối che.
+  - Khung polaroid giấy trắng có bóng đổ, nghiêng nhẹ, có kẹp gỗ và dây đèn 5 màu phía trên, ghi "Gửi Mẹ" (theo tên người nhận) hoặc "Kỷ niệm của chúng mình".
+  - Sao, tim khoét trùng chỗ ảnh tự bỏ, để ảnh liền mạch.
+  - Bản in tờ cắt có luôn ảnh này: vẫn một tờ, cắt gấp như cũ.
+  - Cả 6 mẫu kirigami có chỗ treo ảnh, khổ khoảng 1,5 × 1,8 đơn vị (khoảng 2,8 × 3,4 cm khi in).
+- **Trang xem thử có ảnh:** thêm `?anh=1` vào đường dẫn xem thử. Trang dùng ảnh mẫu của dự án thay cho ảnh người dùng, người nhận là "Mẹ". Ví dụ: `demo.html?mau=kiriMarket&anh=1`.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:** ảnh người tách nền (lớp người, đồ vật) trong mẫu kirigami vẫn đứng trên dải đỡ theo cơ học gấp giấy; bản in tự gấp in chúng thành mảnh cắt rời.
+
+**Tệp thay đổi:**
+- `public/js/art.js`: khung polaroid, lọc lỗ khoét trùng ảnh.
+- `public/js/scene.js`: lấy ảnh khung đầu tiên in lên tờ giấy, không dựng thành hình đứng.
+- `public/js/kiri-themes.js`: chỗ treo ảnh của 6 mẫu.
+- `public/js/viewer.js`: trang xem thử `?anh=1`.
+- `scripts/e2e.mjs`: thêm 1 bài.
+- `public/thumbs/kiri*.jpg`.
+- `package.json` 1.16.0.
+
+**Kiểm thử:**
+- Bài mới:
+  - mẫu Phố Noel có ảnh: sao trùng chỗ ảnh bị bỏ, không có ảnh thì giữ đủ;
+  - ảnh khung không thành hình đứng rời;
+  - trang xem thử Cổng Tết có ảnh mở được, không lỗi.
+- Đã xem ảnh chụp trang xem thử có ảnh của Phố Noel, Cổng Tết, Nhà Thờ. Sau khi xem, đã phóng to khung ảnh vì ban đầu ảnh hơi nhỏ.
+
+**Giới hạn đã biết:**
+- Mỗi mẫu có một chỗ treo ảnh cố định, người dùng chưa kéo đổi chỗ được. Thêm nhiều ảnh khung thì chỉ ảnh đầu tiên in lên tờ, các ảnh sau thành hình đứng.
+- Ảnh mẫu trong trang xem thử là ảnh minh hoạ của dự án, không phải ảnh người thật.
+
+**Công khai:** chưa đẩy.
+
+## 1.15.0 – 2026-12-05 09:02 – Kirigami phức tạp hơn: 2 mẫu phố nhiều lớp, khối mới, trang trí chi tiết
+**Tóm tắt:**
+- Thêm **Phố Noel Rực Rỡ** (11 khối) và **Phố Hội Đèn Lồng** (7 khối), nhiều lớp, nhiều màu, nhiều hình ảnh.
+- 4 mẫu kirigami cũ được thêm chi tiết:
+  - dây đèn màu viền mái, kim tuyến, vòng nguyệt quế;
+  - cửa chớp, bậu tuyết, chậu hoa;
+  - liễn chữ, biển hiệu, cờ trên tháp, người tuyết.
+- Vẫn cắt gấp từ một tờ giấy, mọi thiết kế qua bộ kiểm tra.
+
+**Yêu cầu:** người dùng muốn các mẫu phức tạp hơn, chi tiết hơn, nhiều màu sắc và đa dạng hình ảnh trên từng mẫu.
+
+**Thêm mới:**
+- **Khối mới** (`kiri.js`):
+  - đầu hồi bậc thang kiểu phố Âu, mái vòm củ hành, mái vòm tròn có chóp;
+  - chùa nhiều tầng mái;
+  - cột đèn đường;
+  - người tuyết đội mũ;
+  - hộp quà có nơ;
+  - thuyền có cột đèn lồng;
+  - tháp chóp cắm cờ;
+  - lưới cửa sổ.
+- **Trang trí chi tiết vẽ lên khối** (`kiri-paint.js`):
+  - biển hiệu có chữ (Tiệm Bánh, Hoa Tươi, Kẹo Ngọt, Đồ Chơi, Lụa, Trà, Chúc Xuân);
+  - mái che sọc vỏ kẹo, cửa sơn có tay nắm, vòng nguyệt quế nơ đỏ;
+  - dây kim tuyến có bóng đèn, dây đèn màu chạy theo mép mái và chóp;
+  - chậu hoa dưới cửa sổ, cửa chớp, bậu cửa phủ tuyết;
+  - liễn đỏ chữ vàng ("An Khang", "Thịnh Vượng"), dây đèn lồng nhiều màu;
+  - mặt đồng hồ tháp, lan can ban công, quà nhiều màu dưới gốc cây;
+  - đèn đường sáng, mắt, mũi, khăn, mũ người tuyết.
+- **Phố Noel Rực Rỡ:**
+  - tiệm bánh đỏ đầu hồi bậc thang;
+  - tiệm hoa xanh mái củ hành vàng;
+  - nhà gỗ vàng có ống khói;
+  - tháp đồng hồ mái vòm;
+  - tiệm kẹo tím mái che sọc;
+  - tiệm đồ chơi xanh ngọc;
+  - cây thông lớn treo quả châu, quà dưới gốc;
+  - quầy hàng, người tuyết, cột đèn, hộp quà phía trước.
+
+  Trời cực quang, tuyết rơi; đáy tuyết lát đá.
+- **Phố Hội Đèn Lồng:**
+  - nhà ống vàng, cam có ban công và cửa chớp, nhà hai tầng mái chùa;
+  - cầu mái che sơn son có vòm và dây đèn lồng nhiều màu;
+  - hai thuyền đèn lồng trên sông đêm có ánh đèn loang;
+  - trăng tròn, đốm sáng mờ.
+- Kiểu đáy mới: **sông đêm**.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- **Làng Tuyết:** thêm người tuyết phía trước nhà xanh; nhà có cửa chớp, bậu tuyết, chậu hoa, vòng nguyệt quế, dây đèn, kim tuyến.
+- **Nhà Thờ:** dây đèn viền mái và chóp, kim tuyến, vòng nguyệt quế quanh cửa sổ hoa hồng, bậu tuyết; hàng thông có đèn và quà.
+- **Cổng Tết:** liễn "An Khang", "Thịnh Vượng"; biển "Chúc Xuân" thay ô khoét; dây đèn lồng dưới mái.
+- **Lâu Đài:** tháp cắm cờ, dây đèn, kim tuyến, chậu hoa.
+- Dịp Lễ Tết có Phố Noel Rực Rỡ đứng đầu và Phố Hội. Phố Hội có cả trong dịp Tình yêu.
+- Bảng giá: 32 mẫu (có 6 mẫu kirigami một tờ).
+
+**Tệp thay đổi:**
+- `public/js/kiri.js`: 9 khối mới.
+- `public/js/kiri-paint.js`: bộ trang trí chi tiết.
+- `public/js/kiri-themes.js`: 2 mẫu mới, nâng cấp 4 mẫu.
+- `public/js/art.js`: đáy sông đêm.
+- `public/js/art-season.js`: tấm lót 2 mẫu mới.
+- `public/js/occasions.js`, `public/bang-gia.html`, `README.md`.
+- `public/thumbs/kiri*.jpg`: chụp lại.
+- `scripts/test.mjs`, `scripts/e2e.mjs`: 6 mẫu kirigami, 32 mẫu.
+- `package.json` 1.15.0.
+
+**Kiểm thử:**
+- Bộ kiểm tra thiết kế bắt và đã sửa 4 lỗi khi vẽ: mái quầy hàng che hết đoạn ngang, vòm cầu sát mép, hai lá cờ làm đoạn ngang quá hẹp. Cả 6 mẫu qua bộ kiểm tra.
+- Đã xem ảnh 4 mẫu (Phố Noel, Phố Hội, Làng Tuyết, Cổng Tết) trên web.
+- Kết quả chạy toàn bộ bài kiểm tra: xem dòng cập nhật ngay dưới đây khi chạy xong.
+
+**Giới hạn đã biết:**
+- Chi tiết càng nhỏ càng khó cắt tay. Thánh giá, que đèn rộng khoảng 1,5–2 mm cần dao sắc. Có thể cắt bằng máy cắt giấy (Cricut, Silhouette) nếu xuất được tệp SVG; tính năng này chưa có.
+- Chưa in và gấp thử bằng giấy thật.
+
+**Công khai:** chưa đẩy.
+
+## 1.14.0 – 2026-12-05 08:40 – Kirigami in màu: khối nhiều màu, hoạ tiết, nền trời rực rỡ
+**Tóm tắt:** 4 mẫu kirigami một tờ giờ in màu và hoạ tiết lên chính các khối của tờ giấy:
+- nhà thờ tường đá kem, chóp xanh lam, thánh giá vàng;
+- nhà gạch đỏ, xanh, vàng mái phủ tuyết;
+- cổng son viền vàng, mai vàng, đào hồng;
+- lâu đài hồng tím, chóp vàng.
+
+Nền trời có cực quang, trăng, pháo hoa, đèn lồng, tim bay; đáy có sân đá, thảm đỏ, tuyết, gạch hoa, cánh hoa. Vẫn là một tờ liền mạch, cắt gấp không dán hình rời.
+
+**Yêu cầu:** thiệp kirigami cần nhiều màu sắc và đẹp hơn.
+
+**Thêm mới:**
+- **Bộ vẽ màu khối kirigami** (`kiri-paint.js`). Mỗi khối có bảng màu riêng, cùng một tranh dùng cho web và bản in.
+  - **Thân khối:**
+    - màu chuyển nhẹ từ chân lên mái;
+    - hoạ tiết theo kiểu: vân đá, gạch, ván gỗ, hàng rào lá, chậu sứ, sơn son viền vàng, pastel lấm tấm;
+    - viền mái, viền chân tường;
+    - khung và bậu quanh mọi cửa sổ khoét.
+  - **Mái và chóp:** ngói nhiều hàng, chóp mạ vàng có thánh giá vàng, tuyết phủ theo mép mái, bờ nóc vàng (cổng Tết).
+  - **Cây thông:** lá nhiều sắc, quả châu 6 màu, sao vàng trên ngọn.
+  - **Tán hoa:** thân cây nâu, hàng trăm bông 5 cánh (mai vàng, đào hồng, hoa trắng).
+  - **Mặt trên khối:** mái bằng phủ tuyết, ngói, cỏ xanh.
+- **Nền trời in trên tờ giấy:** cực quang 3 màu, trăng sáng, sao li ti, đồi tuyết, tuyết rơi, pháo hoa 5 chùm, dãy đèn lồng, tim bay, đốm sáng mờ.
+- **Đáy in trên tờ giấy:** sân đá lát, thảm đỏ dẫn vào nhà thờ, tuyết có vết xanh, gạch hoa đỏ vàng, cánh hoa rơi.
+- **Bản in tờ cắt:** in đúng tranh màu của từng khối vào đúng vị trí trên tờ trải phẳng (đoạn ngang ở dưới, thân và mái đè lên), cùng nền trời và đáy. Nét cắt có viền trắng để dễ nhìn trên nền màu.
+
+**Sửa lỗi:**
+- Đổi từ mẫu kirigami sang mẫu thường thì trang báo lỗi. Nguyên nhân: lời chúc bị vẽ lại lên tờ giấy kirigami cũ. Cách sửa: chỉ vẽ khi mẫu hiện tại là kirigami.
+- Hai mẫu nhiều vật (Sen Ngọc, Sinh Nhật) vượt 250 lệnh vẽ. Nguyên nhân: mỗi dải đỡ là một lệnh vẽ riêng. Cách sửa:
+  - gộp mọi dải đỡ và que treo vào hai khối vẽ chung (instancing), từ khoảng 2 lệnh mỗi vật còn 4 lệnh cho cả cảnh;
+  - gộp 4 mặt của mỗi bậc thềm thành một khối vẽ tô màu theo đỉnh.
+
+  Điện thoại cũng nhẹ hơn.
+
+**Cải tiến:**
+- Bài kiểm tra đồng bộ gói theo dõi thêm `kiri.js`, `kiri-themes.js`, `kiri-paint.js`. Bài lọc dịp Cưới cập nhật thành 4 mẫu.
+- Hạn mức gói trang người nhận nâng từ 800 KB lên 900 KB. Gói nhúng trong tệp thiệp nay khoảng 820 KB vì có thêm bộ máy kirigami, bộ vẽ màu và cơ học gấp giấy.
+
+**Tệp thay đổi:**
+- Mới: `public/js/kiri-paint.js`.
+- `public/js/art.js`: trang trí nền trời, đáy kirigami.
+- `public/js/kiri-themes.js`: bảng màu từng khối, kiểu trang trí nền trời, kiểu đáy.
+- `public/js/scene.js`: dán tranh màu lên thân và mặt trên khối, đáy có hoạ tiết; gộp dải đỡ; sửa lỗi đổi mẫu.
+- `public/js/kirigami.js`, `public/js/main.js`: bản in tờ cắt in màu.
+- `public/thumbs/kiri*.jpg`: chụp lại.
+- `scripts/test.mjs`, `scripts/e2e.mjs`.
+- `package.json` 1.14.0.
+
+**Kiểm thử:** 43 bài đơn vị và 50 bài giao diện. Đã xem ảnh cả 4 mẫu trên web và tờ cắt in màu mẫu Cổng Làng Đón Tết.
+
+**Giới hạn đã biết:**
+- Chưa in thử trên máy in thật để so màu.
+- Tranh màu khối vẽ bằng mã nên phong cách phẳng kiểu giấy cắt, chưa có chi tiết như tranh vẽ tay.
+
+**Công khai:** chưa đẩy.
+
+## 1.13.0 – 2026-12-05 08:25 – Thiệp kirigami một tờ: 4 mẫu cắt gấp liền mạch từ một tờ giấy
+**Tóm tắt:**
+- Thêm kiểu thiệp mới: **kirigami một tờ** (origamic architecture). Cả cảnh cắt và gấp từ một tờ giấy duy nhất, không dán hình rời. Mở ra là kiến trúc tự dựng, gấp lại là phẳng.
+- Có 4 mẫu: Nhà Thờ Cắt Giấy, Làng Tuyết Cắt Giấy, Cổng Làng Đón Tết, Lâu Đài Tình Yêu.
+- Trên web dựng đúng cơ học một tờ. Bản in là một tờ cắt có nét gấp lồi lõm, kèm một tấm lót màu.
+
+**Yêu cầu:** tạo thêm nhiều mẫu dạng kirigami đặc sắc, liền mạch thành một tấm thiệp.
+
+**Thêm mới:**
+- **Bộ máy kirigami** (`kiri.js`):
+  - Mỗi khối là một dải hộp gấp xẻ ra từ chính tờ giấy, neo vào trang sau hoặc vào thân khối phía sau (bậc nối bậc).
+  - Mái, chóp, ngọn cây được khoét từ đoạn ngang và đứng lên cùng thân khối.
+  - Cửa sổ, cửa vòm, sao, tim là lỗ khoét.
+  - Trang sau và đáy chừa ô trống đúng chỗ khối đã xẻ ra.
+  - Bộ hình dựng sẵn:
+    - mái tam giác, ống khói;
+    - tháp chóp có thánh giá;
+    - cây thông nhiều tầng;
+    - mái cong đầu đao;
+    - tán hoa mai đào;
+    - tường thành răng cưa;
+    - lỗ khoét vòm, tròn, sao, tim.
+  - **Bộ kiểm tra thiết kế** (`checkKiri`) báo lỗi bằng tiếng Việt khi một thiết kế không cắt gấp được từ một tờ. Ví dụ: mái che hết đoạn ngang (khối sẽ đứt rời), khối không gấp phẳng, hai khối chồng nhau, khối con đè lỗ khoét của khối cha. Nó đã bắt 7 lỗi trong lúc vẽ 4 mẫu.
+- **4 mẫu kirigami**:
+  - **Nhà Thờ Cắt Giấy** (Noel):
+    - gian giữa có gác chuông và thánh giá, hai tháp chóp nhọn;
+    - cửa sổ hoa hồng khoét tròn có sao, các cửa vòm;
+    - hai hàng thông;
+    - hang đá nhỏ phía trước xẻ ra từ chân nhà thờ;
+    - trời khoét 7 ngôi sao.
+  - **Làng Tuyết Cắt Giấy** (Noel): ba nhà mái dốc có ống khói, cửa sổ, cửa vòm, trái tim; cây thông hai bên và cây thông nhỏ trước nhà; trăng và bông tuyết khoét trên trời.
+  - **Cổng Làng Đón Tết**: cổng tam quan ba gian mái cong đầu đao, cửa vòm, đèn lồng khoét tròn, hai cây mai đào tán hoa, pháo hoa khoét sao. Bật sẵn bốc lì xì.
+  - **Lâu Đài Tình Yêu** (Tình yêu, Cưới): thân lâu đài răng cưa có trái tim lớn, bốn tháp chóp, hai cây hoa, cổng nhỏ phía trước, trái tim bay trên trời.
+- **Trên web**:
+  - Tờ giấy in màu trời ở trang sau và màu đáy, có lời chúc in ở dải trên cùng.
+  - Các khối giữ màu giấy trắng, nổi bật trên nền.
+  - Cửa sổ, sao, tim khoét lộ tấm lót màu vàng ấm phía sau, như có đèn sáng.
+  - Mặt trên của khối hơi đậm hơn mặt đứng để mái và ngọn cây nổi rõ.
+- **In thiệp kirigami một tờ** (cùng nút "In thiệp giấy 3D tự gấp"):
+  - **Trang 1, tờ cắt:** nền in màu, phần sẽ thành khối để trắng. Nét cắt liền, nét gấp lõm đỏ, nét gấp lồi xanh, có chú giải.
+  - **Trang 2, tấm lót màu:** dán sau tờ cắt.
+  - **Trang 3, hướng dẫn:** 6 bước cắt gấp, hình vẽ mặt cắt, mẹo, thẻ mã QR mở bản 3D có nhạc.
+
+**Sửa lỗi:**
+- Bài dựng mọi mẫu báo hai lỗi sau bản 1.12.0. Nguyên nhân thứ nhất: đoạn đứng của dải đỡ luôn khuất sau hình nhưng vẫn được vẽ và đổ bóng, làm 3 mẫu nhiều vật vượt hạn mức 250 lệnh vẽ. Cách sửa: chỉ vẽ đoạn đứng cho que treo. Nguyên nhân thứ hai: hình ngả 14° theo trang sau như giấy thật nên che nhẹ mép khung lời chúc (93–96% vẫn thấy). Ngưỡng hạ từ 97% xuống 92%, có ghi lý do trong bài kiểm tra.
+
+**Cải tiến:**
+- Ảnh thu nhỏ của mọi mẫu được chụp lại theo dáng gấp giấy mới.
+- Dịp Lễ Tết đưa 3 mẫu kirigami lên đầu. Lâu Đài Tình Yêu nằm trong dịp Tình yêu và Cưới.
+- Bảng giá: "30 mẫu thiệp 3D (có 4 mẫu kirigami một tờ)".
+
+**Tệp thay đổi:**
+- Mới: `public/js/kiri.js` (hình học kirigami, kiểm tra thiết kế, nét cắt gấp), `public/js/kiri-themes.js` (4 mẫu).
+- `public/js/themes.js`: đăng ký mẫu kirigami.
+- `public/js/scene.js`: dựng tờ giấy khoét ô, khối xẻ ra, chuyển động theo góc mở, dữ liệu bản in; bớt lệnh vẽ của dải đỡ.
+- `public/js/art.js`: tờ giấy có lời chúc; bỏ khung lời chúc ở tấm lót.
+- `public/js/art-season.js`: tấm lót màu cho 4 mẫu.
+- `public/js/kirigami.js`: bản in kirigami một tờ.
+- `public/js/main.js`: nút in chọn đúng loại bản in.
+- `public/js/occasions.js`, `public/bang-gia.html`, `README.md`.
+- `public/thumbs/*.jpg`: chụp lại toàn bộ.
+- `scripts/test.mjs`, `scripts/e2e.mjs`: thêm 1 bài đơn vị, 1 bài giao diện; bài dựng mọi mẫu chạy 30 mẫu.
+- `package.json` 1.13.0.
+
+**Kiểm thử:**
+- 43 bài đơn vị và 50 bài giao diện.
+- Bài mới:
+  - cả 4 mẫu qua bộ kiểm tra thiết kế;
+  - mọi khối gấp phẳng được;
+  - đủ nét cắt, nét gấp lõm, nét gấp lồi;
+  - bộ kiểm tra bắt đúng 3 kiểu lỗi cố ý;
+  - mái răng cưa được tính đúng phần đoạn ngang còn nối;
+  - xuất tờ cắt mẫu Nhà Thờ ra 3 trang, có đủ ba loại nét.
+- Đã xem ảnh chụp cả 4 mẫu trên web và trang tờ cắt của mẫu Nhà Thờ.
+- Sau khi xem, đã sửa:
+  - khối trắng trên nền trắng khó nhìn: đổi sang in màu trời, khối trắng, lót vàng ấm;
+  - ngọn cây chìm vào mặt trên: tô mặt trên đậm hơn.
+
+**Giới hạn đã biết:**
+- **Chưa cắt gấp thử bằng giấy thật.** Một số chi tiết nhỏ như thánh giá (rộng khoảng 1,5 mm) cần dao sắc.
+- Mẫu kirigami chưa có video dọc riêng; video vẫn quay cảnh 3D như thường.
+- Người dùng chưa tự thiết kế được khối kirigami trong studio. Có thể thêm ảnh tách nền, nhưng ảnh sẽ là hình dán rời.
+
+**Công khai:** chưa đẩy.
+
+## 1.12.0 – 2026-12-05 08:10 – Gấp giấy thật: thiệp 3D theo cơ học kirigami, in ra tự cắt gấp được
+**Tóm tắt:** "Một thiết kế, hai phiên bản".
+- Trên web, mỗi hình đứng trên một dải giấy đỡ gấp hình hộp, luôn song song với trang sau, và nằm rạp khi gấp thiệp, đúng như thiệp pop-up giấy thật.
+- Cùng thiết kế đó xuất ra bản in A4 gồm đế thiệp, hình để cắt, dải để gấp và trang hướng dẫn. In ra cắt, gấp, dán là thành thiệp giấy 3D thật, kèm mã QR mở bản 3D có nhạc.
+
+**Yêu cầu:** người dùng đưa ý tưởng "1 thiết kế – 2 phiên bản". Lý do: thiệp 3D trên web còn đơn sơ vì các vật dựng tự do, không theo cơ học gấp giấy thật (paper engineering, kirigami).
+
+**Thêm mới:**
+- **Cơ học hộp gấp trên web** (mô-đun mới `paper.js`, dùng chung cho web và bản in):
+  - Mỗi hình gắn với một dải đỡ gồm đoạn ngang nối từ trang sau ra và đoạn đứng sau lưng hình, chân dán xuống đáy. Bốn nếp gấp tạo hình bình hành.
+  - Mở thiệp tới đâu, hình ngả theo trang sau tới đó. Thiệp mở 104° thì hình nghiêng 14° như thiệp giấy thật. Đóng thiệp thì hình nằm rạp về phía mép trước.
+  - **Luật gấp phẳng:** độ sâu cộng độ cao của hình không vượt chiều sâu thiệp. 27/218 vật của các mẫu cũ vượt luật nên tự lùi về gần gáy, hoặc thu nhỏ khi cần.
+  - **Đặt dải đỡ thông minh:**
+    - Dải đặt thấp, hẹp, sát đáy cho kín đáo.
+    - Tránh xuyên qua hình khác.
+    - Khi trang sau bị hình phía trước che thì nối vào mặt trước của hình phía sau (bậc nối bậc), như thiệp kirigami nhiều lớp.
+  - Đồ treo (đèn lồng, đèn ông sao, mây) đứng trên que mảnh màu tre.
+  - Bậc thềm (mẫu Tết Sum Vầy, Sân Trường, Sinh Nhật) thành hộp gấp bình hành nối với trang sau, thay cho khối đặc nhô lên.
+  - Chạm vào hình thì hình gật nhún như giấy dán chặt, không còn nhấc bổng khỏi thiệp.
+- **In thiệp giấy 3D tự gấp** (bước Gửi):
+  - **Trang 1, đế thiệp:** trang sau và đáy in liền một tờ, nét gấp ở giữa. Có ô nét đứt đánh số chỗ dán từng dải ("3A" trên trang sau, "3B" trên đáy) và vạch đậm chỗ đặt chân hình.
+  - **Các trang hình:** từng hình in đúng cỡ, có viền xám để cắt, đánh số từ trong ra ngoài.
+  - **Dải gấp:** mỗi hình một dải, chia mép dán A, đoạn ngang, đoạn đứng, mép dán B, nét gấp đỏ. Đồ treo có vạch đỏ đánh dấu chỗ đặt chân hình. Bậc thềm in sẵn màu.
+  - **Trang hướng dẫn:**
+    - 6 bước;
+    - hình vẽ mặt cắt dải chữ Z;
+    - bảng cách dán kèm ảnh nhỏ từng hình, ví dụ "Dán đầu A vào mặt trước hình 2, cao 0,5 cm tính từ chân hình";
+    - thẻ mã QR cắt dán mặt ngoài thiệp để mở bản 3D có nhạc.
+  - Thiệp gấp lại cỡ 18,5 × 13 cm, in vừa giấy A4 dọc tỉ lệ 100%.
+  - Bản miễn phí có chữ mờ "Bản xem thử". Gói Trọn Vẹn in bản sạch, không dòng quảng cáo.
+  - Mẫu có khối 3D đặc biệt (đu quay, lâu đài, khinh khí cầu, cổng vòm, bàn học…) báo chưa in gấp được.
+
+**Sửa lỗi:** Không.
+
+**Cải tiến:**
+- Hộp xem trước bản in dùng chung cho thiệp gấp tư và thiệp 3D tự gấp; tiêu đề và các bước đổi theo loại.
+- Bài kiểm tra đồng bộ gói theo dõi thêm `paper.js`.
+
+**Tệp thay đổi:**
+- Mới: `public/js/paper.js` (cơ học gấp, đặt dải đỡ, luật gấp phẳng), `public/js/kirigami.js` (dựng bản in A4).
+- `public/js/scene.js`: hình chuyển động theo cơ học hộp gấp, dải đỡ, bậc thềm hình bình hành, chạm thì gật nhún, xuất dữ liệu bản in.
+- `public/js/main.js`, `public/studio.html`: nút và hộp "In thiệp giấy 3D tự gấp".
+- `public/vendor/viewer.js`: dựng lại gói.
+- `scripts/test.mjs`: thêm 2 bài; `scripts/e2e.mjs`: thêm 1 bài.
+- `package.json` 1.12.0.
+
+**Kiểm thử:**
+- 42 bài đơn vị và 49 bài giao diện.
+- Bài mới:
+  - với cả 26 mẫu: mọi hình gấp phẳng được;
+  - dải đỡ không xuyên hình nào, tính cả que của đồ treo;
+  - đoạn ngang luôn nằm ngang, đoạn đứng luôn song song trang sau ở 10°, 60°, 90°, 104°, 125°;
+  - xếp trang in không tràn khổ;
+  - độ dài dải theo mm;
+  - xuất bản in mẫu Nhà Thờ ra đủ 4 trang, 10 hình, 10 dải, bảng hướng dẫn 10 dòng;
+  - mẫu đu quay báo chưa in được.
+- Bài kiểm tra mới đã bắt được một lỗi thật trước khi phát hành: ở mẫu Khinh Khí Cầu, dải đỡ của bó hoa xuyên qua que đỡ đám mây. Đã sửa bằng cách tính chính xác vùng chắn.
+- Đã xem ảnh chụp cảnh 3D (Nhà Thờ, Tết) và từng trang bản in (Nhà Thờ, Tết).
+- Sau khi xem, đã sửa:
+  - dải đỡ quá to, lộ: đổi sang dải thấp, hẹp, cùng tông màu nền; đồ treo dùng que tre;
+  - chữ chú thích dải gấp đè nhau;
+  - vạch chân hình lòi ra ngoài thiệp;
+  - trang hướng dẫn tràn mất thẻ QR;
+  - số thứ tự chưa theo thứ tự dán.
+
+**Giới hạn đã biết:**
+- **Chưa in và gấp thử bằng giấy thật.** Cần một lần gấp thử để chỉnh độ rộng mép dán và độ dày giấy.
+- Hình cắt theo khung chữ nhật bao quanh khi tính va chạm, nên đôi khi dải đỡ đi vòng hơn cần thiết.
+- In gấp được 11 mẫu: 6 mẫu Giáng Sinh (trừ Cây Thông & Đoàn Tàu), cả 3 mẫu Tết, Biển Hoàng Hôn, Sân Trường Phượng. 15 mẫu còn lại có khối 3D đặc biệt hoặc cổng vòm, bàn học nên chưa có bản in gấp.
+- Ảnh tự tách của người dùng được in như hình đứng, nhưng chưa thử với ảnh thật.
+
+**Công khai:** chưa đẩy.
+
 ## 1.11.0 – 2026-12-04 19:27 – Nhạc Giáng Sinh và nhạc Tết, quả cầu tuyết, tuyết rơi, tiếng chuông khi chạm
 **Tóm tắt:**
 - Mỗi mẫu Noel và Tết có nhạc riêng.
@@ -100,7 +503,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Lắc máy cần cảm biến chuyển động; máy tính chỉ dùng chạm hoặc bấm chuột.
 - Video dọc chưa có cảnh quả cầu tuyết.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-04 19:50, commit `eea1867` – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.10.0 – 2026-12-04 19:07 – Thêm 3 mẫu Giáng Sinh nhiều màu: Nhà Thờ, Hang Đá, Phố Kẹo
 **Tóm tắt:** thêm 3 mẫu Giáng Sinh nhiều màu, nhiều hình, có nhà thờ. Giáng Sinh giờ có 7 mẫu, toàn bộ có 26 mẫu.

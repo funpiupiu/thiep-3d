@@ -38,6 +38,149 @@ export function rrect(g, x, y, w, h, r, fill) {
   g.fill();
 }
 
+// Tờ giấy kirigami ở trang sau: giấy trắng, lời chúc ở dải trên cùng (từ độ cao kiri.text tới mép trên).
+export function kiriWallCanvas(card, theme, photo = null) {
+  const k = theme.kiri;
+  const [c, g] = canvas(1400, 980);
+  // phần còn lại của trang sau in màu trời; khối dựng lên giữ màu giấy trắng nên nổi bật
+  paper(g, 1400, 980, k.sky[0]);
+  const l = g.createLinearGradient(0, 0, 0, 980);
+  k.sky.forEach((col, i) => l.addColorStop(i / (k.sky.length - 1), col));
+  g.globalAlpha = 0.92;
+  g.fillStyle = l;
+  g.fillRect(0, 0, 1400, 980);
+  g.globalAlpha = 1;
+  kiriDecor(g, k);
+  if (photo && k.photo) polaroid(g, card, k.photo, photo);
+  const band = ((7 - k.text) / 7) * 980;
+  g.textAlign = 'center';
+  g.fillStyle = k.ink;
+  fitText(g, card.title || '', 700, band * 0.4, 1100, 62, SERIF, 'italic 700');
+  g.font = `400 30px ${SANS}`;
+  const lines = wrap(g, card.message || '', 1080).slice(0, 3);
+  lines.forEach((t, i) => g.fillText(t, 700, band * 0.4 + 50 + i * 38));
+  g.font = `italic 600 28px ${SERIF}`;
+  g.fillText(card.signature || '', 700, band * 0.4 + 56 + lines.length * 38);
+  return c;
+}
+
+// Trang trí nền trời của tờ kirigami (in cùng tờ giấy). Toạ độ canvas 1400×980 ứng với x −5..5, độ cao 7..0.
+let kseed = 1;
+const krand = () => ((kseed = (kseed * 16807) % 2147483647) / 2147483647);
+function kiriDecor(g, k) {
+  kseed = 7;
+  const glowAt = (x, y, r, c) => { const rg = g.createRadialGradient(x, y, 0, x, y, r); rg.addColorStop(0, c); rg.addColorStop(1, 'rgba(255,255,255,0)'); g.fillStyle = rg; g.fillRect(x - r, y - r, r * 2, r * 2); };
+  for (const d of k.decor || []) {
+    if (d === 'aurora') {
+      g.save(); g.globalAlpha = 0.35;
+      ['#3fe0a8', '#7a9af0', '#c07ae8'].forEach((c, i) => { g.fillStyle = c; g.beginPath(); g.moveTo(0, 330 + i * 40); g.bezierCurveTo(400, 200 + i * 30, 900, 460, 1400, 300 + i * 40); g.lineTo(1400, 350 + i * 40); g.bezierCurveTo(900, 520, 400, 260 + i * 30, 0, 390 + i * 40); g.fill(); });
+      g.restore();
+    }
+    if (d === 'moon') { glowAt(1180, 300, 170, 'rgba(255,244,200,.55)'); ellipse(g, 1180, 300, 62, 62, '#fff4c8'); ellipse(g, 1206, 284, 54, 54, 'rgba(0,0,0,0)'); }
+    if (d === 'snow') for (let i = 0; i < 160; i++) ellipse(g, krand() * 1400, krand() * 980, 1.5 + krand() * 3, 1.5 + krand() * 3, 'rgba(255,255,255,.8)');
+    if (d === 'stars') for (let i = 0; i < 120; i++) ellipse(g, krand() * 1400, krand() * 700, 1 + krand() * 2, 1 + krand() * 2, 'rgba(255,250,220,.9)');
+    if (d === 'snowHills') { g.fillStyle = 'rgba(255,255,255,.9)'; g.beginPath(); g.moveTo(0, 980); g.quadraticCurveTo(250, 820, 520, 900); g.quadraticCurveTo(800, 800, 1050, 880); g.quadraticCurveTo(1250, 830, 1400, 870); g.lineTo(1400, 980); g.fill(); }
+    if (d === 'fireworks') for (const [x, y, r, c] of [[220, 420, 110, '#ffd24a'], [1180, 380, 130, '#ffe9a0'], [700, 560, 90, '#ff9ab8'], [430, 640, 70, '#ffd24a'], [990, 620, 80, '#ffffff']]) {
+      glowAt(x, y, r, 'rgba(255,230,150,.35)');
+      g.strokeStyle = c; g.lineWidth = 4;
+      for (let i = 0; i < 22; i++) { const a = (i / 22) * Math.PI * 2; g.beginPath(); g.moveTo(x + Math.cos(a) * r * 0.25, y + Math.sin(a) * r * 0.25); g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); g.stroke(); ellipse(g, x + Math.cos(a) * (r + 10), y + Math.sin(a) * (r + 10), 4, 4, c); }
+    }
+    if (d === 'lanterns') for (let i = 0; i < 9; i++) {
+      const x = 90 + i * 152, y = 300 + Math.sin(i) * 14;
+      g.strokeStyle = 'rgba(255,220,140,.8)'; g.lineWidth = 2; g.beginPath(); g.moveTo(x, y - 40); g.lineTo(x, y - 20); g.stroke();
+      glowAt(x, y, 46, 'rgba(255,190,90,.5)'); ellipse(g, x, y, 22, 26, '#e8303a'); rrect(g, x - 12, y - 30, 24, 7, 3, '#f0c040'); rrect(g, x - 12, y + 23, 24, 7, 3, '#f0c040');
+    }
+    if (d === 'hearts') for (let i = 0; i < 26; i++) {
+      const x = krand() * 1400, y = 260 + krand() * 560, s = 6 + krand() * 14;
+      g.fillStyle = ['rgba(255,210,225,.7)', 'rgba(255,255,255,.55)', 'rgba(255,170,200,.6)'][i % 3];
+      g.beginPath(); g.moveTo(x, y + s * 0.9); g.bezierCurveTo(x - s * 1.6, y - s * 0.2, x - s * 0.6, y - s * 1.3, x, y - s * 0.4); g.bezierCurveTo(x + s * 0.6, y - s * 1.3, x + s * 1.6, y - s * 0.2, x, y + s * 0.9); g.fill();
+    }
+    if (d === 'bokeh') for (let i = 0; i < 30; i++) glowAt(krand() * 1400, 300 + krand() * 650, 30 + krand() * 50, ['rgba(255,220,240,.35)', 'rgba(255,240,200,.35)', 'rgba(220,200,255,.3)'][i % 3]);
+  }
+}
+
+// Ảnh của người dùng in thẳng lên tờ giấy: khung polaroid kẹp trên dây đèn, ghi "Gửi …".
+function polaroid(g, card, slot, photo) {
+  const U = 140, cx = (slot.x + 5) * U, bottom = (7 - slot.s) * U, w = slot.w * U, h = slot.h * U, top = bottom - h;
+  // dây đèn ngang phía trên ảnh
+  g.strokeStyle = 'rgba(255,240,200,.75)';
+  g.lineWidth = 3;
+  g.beginPath(); g.moveTo(cx - w * 0.95, top - 34); g.quadraticCurveTo(cx, top + 6, cx + w * 0.95, top - 34); g.stroke();
+  const colors = ['#ff6b6b', '#ffd24a', '#6bd0ff', '#9bff8a', '#ff9ad8'];
+  for (let i = 0; i <= 8; i++) {
+    const t = i / 8, x = cx - w * 0.95 + w * 1.9 * t, y = (1 - t) ** 2 * (top - 34) + 2 * (1 - t) * t * (top + 6) + t * t * (top - 34);
+    const rg = g.createRadialGradient(x, y + 8, 0, x, y + 8, 22); rg.addColorStop(0, 'rgba(255,240,180,.7)'); rg.addColorStop(1, 'rgba(255,240,180,0)');
+    g.fillStyle = rg; g.fillRect(x - 22, y - 14, 44, 44);
+    ellipse(g, x, y + 8, 6, 9, colors[i % colors.length]);
+  }
+  g.save();
+  g.translate(cx, top + h / 2);
+  g.rotate(((slot.tilt || 0) * Math.PI) / 180);
+  g.shadowColor = 'rgba(0,0,0,.45)';
+  g.shadowBlur = 22;
+  g.shadowOffsetY = 8;
+  g.fillStyle = '#fffdf6';
+  g.fillRect(-w / 2, -h / 2, w, h);
+  g.shadowColor = 'transparent';
+  // ảnh cắt vừa khung
+  const pw = w * 0.88, ph = h * 0.7, px = -pw / 2, py = -h / 2 + w * 0.06;
+  const s = Math.max(pw / photo.width, ph / photo.height);
+  g.save();
+  g.beginPath(); g.rect(px, py, pw, ph); g.clip();
+  g.drawImage(photo, px + (pw - photo.width * s) / 2, py + (ph - photo.height * s) / 2, photo.width * s, photo.height * s);
+  g.restore();
+  g.fillStyle = '#3a2a22';
+  g.textAlign = 'center';
+  fitText(g, card.to ? `Gửi ${card.to}` : 'Kỷ niệm của chúng mình', 0, h / 2 - h * 0.09, w * 0.86, Math.round(h * 0.1), SERIF, 'italic 700');
+  // kẹp gỗ
+  g.fillStyle = '#c8945a';
+  g.fillRect(-10, -h / 2 - 22, 20, 38);
+  g.restore();
+}
+
+// Sao khoét trùng chỗ ảnh thì bỏ, để ảnh in liền mạch.
+export function kiriWallHoles(theme, hasPhoto) {
+  const k = theme.kiri, p = k.photo;
+  if (!hasPhoto || !p) return k.wallHoles || [];
+  const inside = ([x, s]) => x > p.x - p.w / 2 - 0.35 && x < p.x + p.w / 2 + 0.35 && s > p.s - 0.2 && s < p.s + p.h + 0.55;
+  return (k.wallHoles || []).filter((h) => !h.some(inside));
+}
+
+// Đáy của tờ kirigami: màu đất và hoạ tiết (tuyết, sân đá, thảm đỏ, gạch hoa, cánh hoa). Canvas: mép trên là mép trước thiệp.
+export function kiriFloorCanvas(theme) {
+  const k = theme.kiri;
+  const [c, g] = canvas(1400, 980);
+  kseed = 13;
+  const l = g.createLinearGradient(0, 0, 0, 980);
+  l.addColorStop(0, k.ground);
+  l.addColorStop(1, k.sky[k.sky.length - 1]);
+  g.fillStyle = l;
+  g.fillRect(0, 0, 1400, 980);
+  const f = k.floor || '';
+  if (f.includes('snow')) {
+    g.fillStyle = 'rgba(255,255,255,.88)';
+    g.fillRect(0, 0, 1400, 980);
+    for (let i = 0; i < 300; i++) ellipse(g, krand() * 1400, krand() * 980, 3 + krand() * 8, 2 + krand() * 4, 'rgba(160,190,230,.35)');
+  }
+  if (f.includes('cobble')) for (let y = 0; y < 980; y += 56) for (let x = (y / 56) % 2 ? -40 : 0; x < 1400; x += 80) rrect(g, x + 4, y + 4, 72, 48, 14, 'rgba(255,255,255,.1)');
+  if (f.includes('carpet')) {
+    const cl = g.createLinearGradient(560, 0, 840, 0);
+    cl.addColorStop(0, '#9a1a24'); cl.addColorStop(0.5, '#c8283a'); cl.addColorStop(1, '#9a1a24');
+    g.fillStyle = cl; g.beginPath(); g.moveTo(520, 0); g.lineTo(880, 0); g.lineTo(780, 980); g.lineTo(620, 980); g.fill();
+    g.fillStyle = '#f0c040'; g.fillRect(526, 0, 8, 980 * 0.02);
+  }
+  if (f.includes('tiles')) for (let y = 0; y < 980; y += 98) for (let x = 0; x < 1400; x += 98) { rrect(g, x + 6, y + 6, 86, 86, 6, (x + y) / 98 % 2 ? 'rgba(240,192,64,.22)' : 'rgba(255,255,255,.06)'); }
+  if (f.includes('river')) {
+    // sông đêm: mặt nước xanh, ánh đèn lồng loang trên sóng
+    const w = g.createLinearGradient(0, 0, 0, 980);
+    w.addColorStop(0, '#0e2a4a'); w.addColorStop(1, '#1f4a7a');
+    g.fillStyle = w; g.fillRect(0, 0, 1400, 980);
+    for (let i = 0; i < 160; i++) { const x = krand() * 1400, y = krand() * 980; g.fillStyle = ['rgba(255,190,90,.55)', 'rgba(255,120,90,.45)', 'rgba(200,230,255,.35)'][i % 3]; g.fillRect(x, y, 20 + krand() * 50, 3); }
+  }
+  if (f.includes('petals')) for (let i = 0; i < 260; i++) ellipse(g, krand() * 1400, krand() * 980, 6 + krand() * 6, 3 + krand() * 3, ['rgba(255,190,210,.8)', 'rgba(255,255,255,.7)', 'rgba(255,214,120,.7)'][i % 3], krand() * 3);
+  return c;
+}
+
 export function wrap(g, str, maxWidth) {
   const lines = [];
   for (const para of str.split('\n')) {
@@ -270,7 +413,8 @@ export function backTexture(card, theme, photo) {
   paper(g, 1400, 1000, theme.paper);
   if (photo) photoBackdrop(g, card, photo);
   else BACKDROPS[theme.id](g, card, theme);
-  notePanel(g, card, theme);
+  // thiệp kirigami in lời chúc ngay trên tờ giấy cắt, phía sau chỉ là tấm lót màu
+  if (!theme.kiri) notePanel(g, card, theme);
   return c;
 }
 

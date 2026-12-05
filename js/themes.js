@@ -1,3 +1,5 @@
+import { KIRI_THEMES } from './kiri-themes.js';
+
 // Mỗi mẫu: màu giấy, vật dựng đứng [tên, x, z, cao] và nội dung mặc định.
 // Thẻ rộng 10 (x từ -5 đến 5), sâu 7 (z từ 0 sát gáy đến 7 mép trước).
 export const THEMES = {
@@ -239,6 +241,8 @@ export const THEMES = {
     defaults: { music: 'tetLan', cover: 'Múa Lân Đón Xuân', title: 'Năm Mới Phát Tài', message: 'Tùng tùng xèng! Chúc bạn năm mới lân về tận cửa, lộc đầy túi áo, làm gì cũng hanh thông như tiếng trống đầu xuân.', signature: 'Thân chúc' },
   },
 };
+// Mẫu kirigami một tờ: cả cảnh cắt gấp từ một tờ giấy.
+Object.assign(THEMES, KIRI_THEMES);
 
 export const LIGHTS = {
   sun: { name: 'Nắng sáng', bg: '#efe4d2', table: '#f2e8da', mix: 0.12, sky: '#ffffff', ground: '#e6dccf', hemi: 1.5, sunColor: '#fff4e0', sun: 1.95, pos: [7, 13, 11], candle: 0, env: 0.28, exposure: 0.95 },

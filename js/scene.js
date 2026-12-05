@@ -1,7 +1,10 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
-import { linenTexture, backTexture, floorTexture, coverTexture, propTexture, canvas } from './art.js';
+import { linenTexture, backTexture, floorTexture, coverTexture, propTexture, canvas, kiriWallCanvas, kiriFloorCanvas, kiriWallHoles } from './art.js';
+import { paintRiser, paintTread } from './kiri-paint.js';
+import { resolve as kiriResolve, riserOutline, treadOutline, wallOutline, floorOutline, placePerson, checkKiri } from './kiri.js';
+import { silhouette } from './silhouette.js';
 import './scenes-art.js';
 import './art-hd.js';
 import { paperStack } from './art-craft.js';
@@ -13,6 +16,7 @@ import { buildMemories } from './memories.js';
 import { calm } from './motion.js';
 import { THEMES, LIGHTS, palette } from './themes.js';
 import { solid, textureFactory, standee, opaqueAt, contactShadow, desk, arch, candles, foilMap } from './pieces.js';
+import { foldable, planSupports, supportPoints, wallDir } from './paper.js';
 
 const W = 10;
 const H = 7;
@@ -180,7 +184,9 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     const shadow = lift > 0.6 || role === 'float' ? null : contactShadow(card.userData.width);
     shadow?.position.set(x, lift + 0.025, z + 0.05);
     const popup = addPopup(pivot, z, h, 'fold', shadow);
-    const item = { key, name, pivot, card, popup, lift, baseHeight: h };
+    const item = { key, name, pivot, card, popup, lift, baseHeight: h, spec: { x, z, h }, aspect: card.userData.width / h };
+    popup.mode = 'kin';
+    popup.item = item;
     card.userData.front.userData.item = item;
     items.push(item);
     if (role && role !== 'figure') animated.push({ card, type: role, phase: animated.length * 1.7 });
@@ -198,7 +204,10 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     return c;
   }
 
+  let printCard = null;
   function paintText(card) {
+    printCard = card;
+    if (kiriWall && theme.kiri) { kiriWall.material.map?.dispose(); kiriWall.material.map = kiriTexture(kiriWallCanvas(card, theme, kiriPhoto)); kiriWall.material.needsUpdate = true; }
     innerMat.map?.dispose();
     innerMat.map = toTexture(backTexture(card, theme, photo || customArt.get(`backdrop-${theme.id}`)));
     const cover = coverTexture(card, theme);
@@ -291,14 +300,51 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
         addPopup(object, z, h, 'grow', shadow);
       }
     }
+    kiriWall = null;
+    kiriSteps = [];
+    kiriAll = [];
+    treadSet = stickSet = null;
+    const photoAt = theme.kiri ? card.layers.findIndex((l, i) => l.kind === 'frame' && images[i]) : -1;
+    kiriPhoto = photoAt >= 0 ? images[photoAt] : null;
+    kiriPeople = [];
+    kiriPeopleImages = new Set();
+    if (theme.kiri) {
+      card.layers.forEach((l, i) => {
+        const img = images[i];
+        // người dùng chọn "Đứng rời" thì giữ kiểu hình đứng trên dải đỡ
+        if (!img || l.kind === 'frame' || l.loose) return;
+        const sil = silhouette(img);
+        if (!sil) return;
+        const spot = placePerson([...theme.kiri.steps, ...kiriPeople], { x: l.x ?? 0, height: l.h ?? 1.8, aspect: sil.aspect });
+        if (!spot) return;
+        const step = {
+          parent: spot.parent, x0: spot.x0, x1: spot.x1, at: spot.at, D: spot.D, holes: [],
+          crown: [sil.crown(spot.u0, spot.at, spot.height)],
+          paint: { style: 'pastel', body: '#fffaf2', crown: '#ffffff', top: '#ffffff', deco: [{ t: 'image', img, ...sil.imageRect(spot.u0, spot.at, spot.height) }] },
+        };
+        // chỉ nhận khi cả tờ giấy vẫn cắt gấp được
+        if (checkKiri([...theme.kiri.steps, ...kiriPeople, step]).length) return;
+        kiriPeople.push(step);
+        kiriPeopleImages.add(img);
+      });
+      buildKiri(card);
+    }
+    supportMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(theme.paper).lerp(new THREE.Color(theme.floor), 0.45), roughness: 0.9, side: THREE.DoubleSide });
+    stickMat = new THREE.MeshStandardMaterial({ color: '#8a6a42', roughness: 0.8, side: THREE.DoubleSide });
+    supports = [];
+    platforms = [];
+    // bậc thềm: một khối vẽ gồm 4 mặt (trước, trên, hai bên), màu theo đỉnh
     for (const [x, z, w, h, d, color] of theme.tiers || []) {
-      const box = new THREE.Mesh(new THREE.BoxGeometry(w, h, d), solid(color));
-      box.position.y = h / 2;
-      box.castShadow = box.receiveShadow = true;
-      const object = new THREE.Group();
-      object.add(box);
-      object.position.set(x, 0, z);
-      addPopup(object, z, h, 'grow');
+      const geo = new THREE.BufferGeometry();
+      geo.setAttribute('position', new THREE.BufferAttribute(new Float32Array(16 * 3), 3));
+      const tones = [new THREE.Color(color), new THREE.Color(color).lerp(new THREE.Color('#ffffff'), 0.12), new THREE.Color(color).multiplyScalar(0.72), new THREE.Color(color).multiplyScalar(0.72)];
+      geo.setAttribute('color', new THREE.BufferAttribute(new Float32Array(tones.flatMap((c) => [c.r, c.g, c.b, c.r, c.g, c.b, c.r, c.g, c.b, c.r, c.g, c.b])), 3));
+      geo.setIndex([0, 1, 2, 0, 2, 3, 4, 5, 6, 4, 6, 7, 8, 9, 10, 8, 10, 11, 12, 13, 14, 12, 14, 15]);
+      const mesh = new THREE.Mesh(geo, new THREE.MeshStandardMaterial({ vertexColors: true, roughness: 0.86, side: THREE.DoubleSide }));
+      mesh.castShadow = mesh.receiveShadow = true;
+      mesh.frustumCulled = false;
+      book.add(mesh);
+      platforms.push({ x, zf: z + d / 2, w, h, color, mesh });
     }
     if (theme.structure) {
       const { make, x, z, height } = STRUCTURES[theme.structure];
@@ -317,8 +363,9 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
       addItem(`prop:${i}`, artFor(name), { x: t.x ?? x, z: t.z ?? z, h: t.h ?? h, lift, role, bend, name }, true);
     });
     card.layers.forEach((l, i) => {
-      if (images[i]) addItem(`layer:${i}`, l.kind === 'frame' ? framed(images[i]) : images[i], l, false);
+      if (images[i] && !(theme.kiri && (images[i] === kiriPhoto || kiriPeopleImages.has(images[i])))) addItem(`layer:${i}`, l.kind === 'frame' ? framed(images[i]) : images[i], l, false);
     });
+    layoutPaper();
     selected = null;
     select(keepSelected || null);
     applyAngle(angle);
@@ -337,24 +384,206 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
   function updateItem(key, { x, z, h }) {
     const item = items.find((i) => i.key === key);
     if (!item) return;
-    item.pivot.position.x = x;
-    item.pivot.position.z = z;
-    item.card.scale.setScalar(h / item.baseHeight);
-    item.popup.delay = clamp(z / H, 0, 1);
-    item.popup.dir = z + h <= H || z + h - H < h - z ? 1 : -1;
-    const s = item.popup.shadow;
-    if (s) {
-      s.position.x = x;
-      s.position.z = z + 0.05;
-      s.scale.x = item.card.userData.width * (h / item.baseHeight) * 0.95;
-    }
+    item.spec = { x, z, h };
+    layoutPaper();
     applyAngle(angle);
+  }
+
+  // ---------- Gấp giấy thật: mỗi hình đứng trên một dải đỡ, song song trang sau ----------
+  const quadGeo = new THREE.PlaneGeometry(1, 1).translate(0.5, 0.5, 0);
+  const vU = new THREE.Vector3();
+  const vV = new THREE.Vector3();
+  const vN = new THREE.Vector3();
+  function quad(material) {
+    const mesh = new THREE.Mesh(quadGeo, material);
+    mesh.matrixAutoUpdate = false;
+    mesh.castShadow = mesh.receiveShadow = true;
+    book.add(mesh);
+    return mesh;
+  }
+  const vM = new THREE.Matrix4();
+  function quadMatrix(ox, oy, oz, u, v) {
+    vU.set(...u);
+    vV.set(...v);
+    vN.crossVectors(vU, vV);
+    if (vN.lengthSq() < 1e-8) vN.set(0, 1, 0);
+    vN.normalize();
+    vM.makeBasis(vU, vV, vN).setPosition(ox, oy, oz);
+  }
+  function setQuad(mesh, ox, oy, oz, u, v) {
+    vU.set(...u);
+    vV.set(...v);
+    vN.crossVectors(vU, vV);
+    if (vN.lengthSq() < 1e-8) vN.set(0, 1, 0);
+    vN.normalize();
+    mesh.matrix.makeBasis(vU, vV, vN).setPosition(ox, oy, oz);
+    mesh.matrixWorldNeedsUpdate = true;
+  }
+  let paperItems = [];
+  let paperPlans = [];
+  let supports = [];
+  let platforms = [];
+  let supportMat = null;
+  let treadSet = null;
+  let stickSet = null;
+  let stickMat = null;
+  function layoutPaper() {
+    paperItems = items.filter((i) => i.popup.mode === 'kin');
+    for (const item of paperItems) {
+      const f = foldable({ z: item.spec.z, h: item.spec.h, lift: item.lift });
+      item.D = f.D;
+      item.H = f.h;
+      item.pivot.position.x = item.spec.x;
+      item.card.scale.setScalar(f.h / item.baseHeight);
+      item.popup.delay = clamp(f.D / H, 0, 1);
+      const s = item.popup.shadow;
+      if (s) {
+        s.position.x = item.spec.x;
+        s.position.z = f.D + 0.05;
+        s.scale.x = item.aspect * f.h * 0.95;
+      }
+    }
+    const list = paperItems.map((i) => ({ x: i.spec.x, D: i.D, h: i.H, w: i.aspect * i.H, lift: i.lift }));
+    paperPlans = planSupports(list);
+    paperItems.forEach((item, k) => {
+      item.plan = paperPlans[k];
+    });
+    if (!treadSet && paperItems.length) {
+      treadSet = new THREE.InstancedMesh(quadGeo, supportMat, paperItems.length);
+      stickSet = new THREE.InstancedMesh(quadGeo, stickMat, paperItems.length * 2);
+      for (const set of [treadSet, stickSet]) { set.castShadow = set.receiveShadow = true; set.frustumCulled = false; set.count = 0; book.add(set); }
+    }
+    paperItems.list = list;
+  }
+  // ---------- Kirigami một tờ: tờ giấy khoét ô, các khối xẻ ra từ chính tờ giấy ----------
+  let kiriWall = null;
+  // ảnh khung đầu tiên của người dùng: với mẫu kirigami được in thẳng lên tờ giấy
+  let kiriPhoto = null;
+  // ảnh người đã tách nền: với mẫu kirigami thành khối dáng người xẻ ra từ tờ giấy
+  let kiriPeople = [];
+  let kiriPeopleImages = new Set();
+  let kiriSteps = [];
+  let kiriAll = [];
+  const toShape = (outline, holes = []) => {
+    const s = new THREE.Shape(outline.map(([x, y]) => new THREE.Vector2(x, y)));
+    for (const h of holes) s.holes.push(new THREE.Path(h.map(([x, y]) => new THREE.Vector2(x, y))));
+    return s;
+  };
+  function kiriTexture(source) {
+    const t = toTexture(source);
+    t.repeat.set(1 / W, 1 / H);
+    t.offset.set(0.5, 0);
+    return t;
+  }
+  function buildKiri(card) {
+    const k = theme.kiri;
+    kiriAll = kiriResolve([...k.steps, ...kiriPeople]);
+    const sheet = () => new THREE.MeshStandardMaterial({ color: k.paper, roughness: 0.95, side: THREE.DoubleSide });
+    // trang sau: tờ giấy có lời chúc, khoét ô nơi các khối xẻ ra, khoét sao trên trời
+    kiriWall = new THREE.Mesh(new THREE.ShapeGeometry(toShape(wallOutline(kiriAll), kiriWallHoles(theme, Boolean(kiriPhoto))), 4), new THREE.MeshStandardMaterial({ roughness: 0.95, side: THREE.DoubleSide, map: kiriTexture(kiriWallCanvas(card, theme, kiriPhoto)) }));
+    kiriWall.rotation.x = Math.PI / 2;
+    kiriWall.position.y = 0.031;
+    kiriWall.receiveShadow = true;
+    backHinge.add(kiriWall);
+    const floor = new THREE.Mesh(new THREE.ShapeGeometry(toShape(floorOutline(kiriAll)), 4), new THREE.MeshStandardMaterial({ map: kiriTexture(kiriFloorCanvas(theme)), roughness: 0.95, side: THREE.DoubleSide }));
+    floor.rotation.x = Math.PI / 2;
+    floor.position.y = 0.018;
+    floor.receiveShadow = true;
+    book.add(floor);
+    const mat = sheet();
+    // mặt trên hứng sáng khác mặt đứng: tô đậm hơn một chút để tán cây, mái nhà nổi lên
+    const topMat = new THREE.MeshStandardMaterial({ color: new THREE.Color(k.paper).lerp(new THREE.Color(k.ground), 0.16), roughness: 0.95, side: THREE.DoubleSide });
+    kiriSteps = kiriAll.map((st, i) => {
+      const w = st.x1 - st.x0;
+      const skin = (source, height) => { const t = toTexture(source); t.repeat.set(1 / w, 1 / height); t.offset.set(-st.x0 / w, 0); return t; };
+      const riserMat = new THREE.MeshStandardMaterial({ map: skin(paintRiser(kiriAll, i), st.top), roughness: 0.9, side: THREE.DoubleSide });
+      const riser = new THREE.Mesh(new THREE.ShapeGeometry(toShape(riserOutline(kiriAll, i), st.holes), 6), riserMat);
+      riser.castShadow = riser.receiveShadow = true;
+      const pivot = new THREE.Group();
+      pivot.add(riser);
+      book.add(pivot);
+      const tread = new THREE.Mesh(new THREE.ShapeGeometry(toShape(treadOutline(kiriAll, i)), 6), new THREE.MeshStandardMaterial({ map: skin(paintTread(kiriAll, i), st.L), roughness: 0.92, side: THREE.DoubleSide }));
+      tread.matrixAutoUpdate = false;
+      tread.castShadow = tread.receiveShadow = true;
+      book.add(tread);
+      return { pivot, tread };
+    });
+  }
+  const kiriX = new THREE.Vector3(1, 0, 0);
+  const kiriY = new THREE.Vector3(0, 0, -1);
+  const kiriN = new THREE.Vector3(0, 1, 0);
+  function placeKiri(value) {
+    if (!kiriSteps.length) return;
+    const w = wallDir(value);
+    const open = value > 0.5;
+    kiriAll.forEach((st, i) => {
+      const { pivot, tread } = kiriSteps[i];
+      pivot.visible = tread.visible = open;
+      pivot.position.set(0, 0.02, st.D);
+      pivot.rotation.x = Math.PI / 2 - THREE.MathUtils.degToRad(value);
+      // đoạn ngang: từ góc gấp (trên đỉnh thân) lùi về điểm neo, luôn song song đáy
+      tread.matrix.makeBasis(kiriX, kiriY, kiriN).setPosition(0, 0.02 + st.H * w.y, st.D + st.H * w.z);
+      tread.matrixWorldNeedsUpdate = true;
+    });
+  }
+
+  // Mọi thứ cần cho bản in tự cắt gấp: hai nửa đế thiệp, từng hình, dải đỡ, bậc thềm.
+  function paperPrint() {
+    const wall = backTexture(printCard, theme, photo || customArt.get(`backdrop-${theme.id}`));
+    const floor = floorTexture(theme);
+    return {
+      wall, floor, theme: theme.id, solid: Boolean(theme.structure || theme.arch || theme.desks), kiri: theme.kiri ? { ...theme.kiri, all: kiriAll, wallHoles: kiriWallHoles(theme, Boolean(kiriPhoto)), sheet: kiriWallCanvas(printCard, theme, kiriPhoto), ground: kiriFloorCanvas(theme), paints: kiriAll.map((st, i) => ({ riser: paintRiser(kiriAll, i), tread: paintTread(kiriAll, i) })) } : null,
+      items: paperItems.map((item, k) => ({ key: item.key, name: item.name, source: item.card.userData.source, ...paperItems.list[k], plan: item.plan })),
+      platforms: platforms.map(({ x, zf, w, h, color }) => ({ x, zf, w, h, color })),
+    };
+  }
+  function placePaper(value) {
+    const w = wallDir(value);
+    const lean = Math.PI / 2 - THREE.MathUtils.degToRad(value);
+    const open = value > 0.5;
+    let treads = 0, sticks = 0;
+    paperItems.forEach((item, k) => {
+      const p = item.plan;
+      item.pivot.visible = open;
+      item.pivot.rotation.x = lean;
+      item.pivot.position.y = 0.03 + item.lift * w.y;
+      item.pivot.position.z = item.D + item.lift * w.z;
+      const { A, B, C } = supportPoints(paperItems.list, paperPlans, k, value);
+      const x0 = p.sx - p.sw / 2;
+      // đoạn ngang: từ mặt neo ra tới góc gấp
+      quadMatrix(x0, A.y + 0.02, A.z, [p.sw, 0, 0], [0, C.y - A.y, C.z - A.z]);
+      if (p.thin) stickSet.setMatrixAt(sticks++, vM); else treadSet.setMatrixAt(treads++, vM);
+      // đoạn đứng nằm khuất sau lưng hình; chỉ que treo mới lộ ra nên mới cần vẽ
+      if (p.thin) { quadMatrix(x0, B.y + 0.03 - 0.025 * w.z, B.z - 0.025 * w.y, [p.sw, 0, 0], [0, C.y - B.y, C.z - B.z]); stickSet.setMatrixAt(sticks++, vM); }
+      if (item.popup.shadow) { item.popup.shadow.visible = value > 25; item.popup.shadow.material.opacity = clamp((value - 25) / 50, 0, 1); }
+    });
+    if (treadSet) {
+      treadSet.count = open ? treads : 0;
+      stickSet.count = open ? sticks : 0;
+      treadSet.instanceMatrix.needsUpdate = stickSet.instanceMatrix.needsUpdate = true;
+    }
+    for (const pl of platforms) {
+      const { x, zf, w: width, h, mesh } = pl;
+      const x0 = x - width / 2, x1 = x + width / 2, ty = h * w.y, tz = h * w.z;
+      const a = mesh.geometry.attributes.position;
+      // trước: chân trên đáy → góc gấp; trên: góc gấp → trang sau; hai bên: hình bình hành
+      [[x0, 0.02, zf], [x1, 0.02, zf], [x1, 0.02 + ty, zf + tz], [x0, 0.02 + ty, zf + tz],
+        [x0, ty, tz + zf], [x1, ty, tz + zf], [x1, ty, tz], [x0, ty, tz],
+        [x0, 0.02, 0], [x0, 0.02, zf], [x0, ty, zf + tz], [x0, ty, tz],
+        [x1, 0.02, zf], [x1, 0.02, 0], [x1, ty, tz], [x1, ty, zf + tz]].forEach(([px, py, pz], k) => a.setXYZ(k, px, py, pz));
+      a.needsUpdate = true;
+      mesh.geometry.computeVertexNormals();
+      mesh.visible = open;
+    }
   }
 
   function applyAngle(value) {
     angle = value;
     backHinge.rotation.x = -THREE.MathUtils.degToRad(value);
+    placePaper(value);
+    placeKiri(value);
     for (const { object, shadow, mode, dir, delay } of popups) {
+      if (mode === 'kin') continue;
       const p = clamp((value - 20 - delay * 30) / 48, 0, 1);
       object.visible = p > 0.01;
       const rise = spring(p);
@@ -859,6 +1088,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     const still = t > 2.4 || angle < 60;
     for (const { object, mode, dir, delay } of popups) {
       const wave = still ? 0 : Math.sin(t * 8.5 - delay * 2) * Math.exp(-t * 2.3) * Math.min(1, t * 5);
+      if (mode === 'kin') { object.rotation.x = Math.PI / 2 - THREE.MathUtils.degToRad(angle) + wave * 0.03; continue; }
       const p = clamp((angle - 20 - delay * 30) / 48, 0, 1);
       if (mode === 'grow') object.scale.y = Math.max(0.01, spring(p) + wave * 0.018);
       else object.rotation.x = dir * (1 - spring(p)) * (Math.PI / 2) + wave * 0.055;
@@ -914,7 +1144,8 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     for (const item of items) {
       if (!item.hop) continue;
       const t = clamp((now - item.hop) / 760, 0, 1);
-      item.pivot.position.y = item.lift + 0.03 + Math.sin(t * Math.PI) * 0.42 * (1 - t * 0.35);
+      // giấy dán chặt vào dải đỡ: chạm thì gật nhún, không nhấc khỏi thiệp
+      item.card.rotation.x = -Math.sin(t * Math.PI * 2) * 0.16 * (1 - t);
       const rolling = animated.some((a) => a.card === item.card && a.type === 'sway');
       item.card.rotation.z = (rolling ? item.card.rotation.z : 0) + Math.sin(t * Math.PI * 3) * 0.13 * (1 - t);
       if (t === 1) item.hop = 0;
@@ -950,6 +1181,7 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
     refreshText: paintText,
     followTilt,
     updateItem,
+    paperPrint,
     select,
     setAngle,
     setLight,
@@ -976,11 +1208,11 @@ export function createStage(host, { onAngle = () => {}, onSelect = () => {}, onM
       scene.updateMatrixWorld(true);
       const probe = new THREE.Raycaster();
       const targets = [];
-      book.traverse((o) => { if (o.isMesh && !grips.includes(o) && o.visible) targets.push(o); });
+      book.traverse((o) => { if (o.isMesh && !grips.includes(o) && o !== kiriWall && o.visible) targets.push(o); });
       let seen = 0, total = 0;
       for (let i = 0; i <= 12; i++) for (let j = 0; j <= 12; j++) {
-        const px = 905 + (430 * i) / 12, py = 100 + (480 * j) / 12;
-        const at = backHinge.localToWorld(new THREE.Vector3((px / 1400) * W - W / 2, 0.02, H - (py / 1000) * H));
+        const px = theme.kiri ? 200 + (1000 * i) / 12 : 905 + (430 * i) / 12, py = theme.kiri ? 1000 * (1 - 6.8 / H) + (1000 * (6.8 - theme.kiri.text - 0.2) / H) * (j / 12) : 100 + (480 * j) / 12;
+        const at = backHinge.localToWorld(new THREE.Vector3((px / 1400) * W - W / 2, 0.04, H - (py / 1000) * H));
         const dir = at.clone().sub(camera.position);
         probe.set(camera.position, dir.clone().normalize());
         probe.far = dir.length() - 0.05;
