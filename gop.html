@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+  <meta name="app-mode" content="static">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#12483a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Góp ký ức – Hộp Ký Ức Tết</title>
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="./css/hop.css">
+  <script type="module" src="./js/hop-gop.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thiệp 3D Studio">
+  <meta property="og:title" content="Góp một ký ức vào hộp quà Tết">
+  <meta property="og:description" content="Thêm một tấm ảnh cũ, vài dòng kể hoặc ghi âm giọng bạn. Mất 2 phút thôi.">
+  <meta property="og:image" content="https://funpiupiu.github.io/thiep-3d/thumbs/hop-ky-uc.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://funpiupiu.github.io/thiep-3d/gop.html">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="hop-page">
+  <header class="hop-head">
+    <h1 id="gop-title">Góp một ký ức</h1>
+    <p id="gop-intro">Cả nhà đang gom ảnh cũ và lời nhắn vào một Hộp Ký Ức Tết. Thêm một tấm ảnh, vài dòng kỷ niệm hoặc ghi âm giọng bạn nhé.</p>
+  </header>
+  <main class="hop-main">
+    <section>
+      <label for="gop-name">Tên bạn (người nhận sẽ thấy)</label><input id="gop-name" maxlength="40" placeholder="Cô Út, bé Na…">
+      <label class="file" for="gop-photo">Chọn ảnh<input type="file" id="gop-photo" accept="image/*"></label>
+      <img id="gop-preview" class="preview-img" alt="Ảnh ký ức" hidden>
+      <div class="row">
+        <div><label for="gop-year">Năm</label><input id="gop-year" inputmode="numeric" maxlength="4" placeholder="2003"></div>
+        <div><label for="gop-caption">Tên ký ức</label><input id="gop-caption" maxlength="80" placeholder="Tết đầu tiên ở nhà mới"></div>
+      </div>
+      <label for="gop-text">Kể vài dòng</label><textarea id="gop-text" maxlength="500" placeholder="Năm đó…"></textarea>
+      <div class="tools"><button type="button" id="gop-voice">● Ghi âm lời nhắn</button><button type="button" id="gop-voice-clear" hidden>Xoá ghi âm</button><small id="gop-voice-state" role="status"></small></div>
+      <div class="tools"><button type="button" id="gop-add" class="primary">Thêm ký ức này</button></div>
+    </section>
+    <section>
+      <h2>Ký ức của bạn</h2>
+      <p class="hint" id="gop-left"></p>
+      <ul id="gop-items" class="hop-list"></ul>
+      <div class="tools"><button type="button" id="gop-send" class="primary" disabled>Gửi cho người làm hộp</button></div>
+      <p class="hint">Bấm gửi, chọn Zalo và gửi cho người đã mời bạn. Ảnh chỉ đi theo tệp này, không tải lên máy chủ nào.</p>
+      <p id="gop-state" class="hint" role="status"></p>
+    </section>
+  </main>
+</body>
+</html>

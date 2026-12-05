@@ -21,6 +21,72 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 
 ---
 
+## 1.18.0 – 2026-12-05 18:40 – Hộp Ký Ức Tết
+**Tóm tắt:**
+- Sản phẩm quà tặng số đầu tiên ngoài thiệp: **Hộp Ký Ức Tết**. Cả nhà góp ảnh cũ, lời kể và giọng nói vào một hộp sơn mài 3D.
+- Người nhận chạm mở nắp: nơ tự tháo, bụi vàng trào lên, từng tấm ký ức bay ra xếp theo năm tháng, có giọng người thân đọc kèm. Cuối hộp có lá thư, pháo hoa, bao lì xì, và nút gửi lời cảm ơn bằng giọng nói.
+
+**Yêu cầu:** định hướng mới là quà tặng số mang trải nghiệm sâu sắc về kỷ niệm, bán cho cá nhân. Hộp Ký Ức Tết là sản phẩm đầu tiên, kịp mùa Tết 2027.
+
+**Thêm mới:**
+- **Trang làm hộp** `hop.html` (`hop-studio.js`):
+  - gửi tới, ký tên, tên hộp, lá thư cuối, nhạc nền (Hoa xuân, Trống lân…), bật hoặc tắt lì xì;
+  - thêm ký ức: ảnh (tự thu nhỏ còn 1280px), năm, người kể, tên ký ức, lời kể, ghi âm tối đa 60 giây;
+  - sửa, xoá, đưa lên xuống, "Xếp theo năm";
+  - bản nháp tự lưu trong máy (IndexedDB);
+  - "Xem thử như người nhận", "Xem hộp mẫu", "Tải hộp để gửi".
+- **Mời cả nhà góp** (`gop.html`, `hop-gop.js`):
+  - nút gửi lời mời mở chia sẻ sang Zalo kèm đường dẫn `gop.html#cho=Tên`;
+  - mỗi người thêm tối đa 4 ký ức trên điện thoại rồi gửi lại một tệp `.json` nhỏ;
+  - người làm hộp bấm "Nhận tệp góp", chọn nhiều tệp một lúc. Tệp lạ thì báo lỗi dễ hiểu.
+- **Cảnh 3D mở hộp** (`hop-scene.js`):
+  - hộp sơn mài đỏ có viền vàng, hoạ tiết mây và hoa mai; nắp có bản lề in chữ "Xuân", năm Tết âm lịch (tự tính, ví dụ Đinh Mùi 2027) và tên người nhận;
+  - bàn gỗ có tấm lót đỏ, bánh chưng, quýt, 4 đèn lồng treo, cánh mai và đào rơi;
+  - ký ức là tấm ảnh polaroid có dấu năm đỏ; ký ức không có ảnh là mảnh giấy viết tay;
+  - vuốt, chạm hoặc dùng phím mũi tên để chuyển ký ức. Khi đọc thư, các tấm xếp thành vòng cung và pháo hoa bắn phía sau;
+  - camera tự chỉnh cho điện thoại dọc;
+  - hoạt ảnh tính theo đồng hồ thật, máy chậm cũng không lỡ nhịp.
+- **Giao diện xem hộp** (`hop-view.js`):
+  - màn chào "Mở hộp" ghi số ký ức và tên người góp;
+  - bảng dưới hiện người kể, năm, lời kể, nút nghe giọng; nhạc tự nhỏ lại khi phát giọng;
+  - lá thư cuối, bốc lì xì (dùng lại `lixi.js`), ghi âm lời cảm ơn rồi chia sẻ ngay.
+- **Tệp hộp tự chạy** (`hop-export.js`, gói `vendor/hop-viewer.js` khoảng 525 KB):
+  - một tệp HTML chứa ảnh, giọng nói, phông chữ; mở được khi không có mạng; hộp mẫu nặng khoảng 1,3 MB;
+  - có bản xem tĩnh cho iPhone hoặc Zalo khi không chạy được JavaScript.
+- **Trang mở tệp hộp** `hop-mo.html`: chọn tệp để xem đủ 3D trên iPhone. `hop-mo.html#demo` là hộp mẫu "Bà Nội" với 6 ký ức; tranh vẽ bằng mã, không dùng ảnh người thật.
+- **Gói và giới hạn:** miễn phí tối đa 8 ký ức; người có Gói Trọn Vẹn tối đa 24 ký ức.
+- **Trang chủ:** thêm mục "Mới: Hộp Ký Ức Tết" có ảnh hộp đang mở, và liên kết trên thanh menu.
+
+**Sửa lỗi:** Lúc thử, nắp hộp không mở hết khi khung hình bị chậm. Nguyên nhân là hoạt ảnh cộng dồn theo từng khung hình. Đã sửa: hoạt ảnh tính theo đồng hồ thật.
+
+**Cải tiến:** Không.
+
+**Tệp thay đổi:**
+- Mới: `public/hop.html`, `public/gop.html`, `public/hop-mo.html`, `public/css/hop.css`.
+- Mới: `public/js/hop.js` (dữ liệu, kiểm tra, tệp góp, tệp hộp, năm Tết), `hop-scene.js`, `hop-view.js`, `hop-studio.js`, `hop-gop.js`, `hop-export.js`, `hop-demo.js`.
+- Mới: `public/thumbs/hop-ky-uc.jpg`, `hop-ky-uc-dong.jpg`.
+- Sửa: `scripts/build-viewer.mjs` (thêm gói `hop-viewer.js`); `scripts/site.mjs` (3 trang mới: đường dẫn tương đối, gộp mã, xem trước khi dán link, chạy khi mất mạng).
+- Sửa: `public/index.html`, `scripts/test.mjs`, `scripts/e2e.mjs`, `package.json` (1.18.0).
+
+**Kiểm thử:**
+- 1 bài đơn vị: dữ liệu lạ bị kẹp, xếp theo năm, tệp góp, tệp hộp, năm can chi, gói không quá 700 KB.
+- 1 bài e2e:
+  - góp ký ức trên điện thoại, nhận tệp góp ở trang làm hộp, xuất tệp;
+  - mở tệp từ ổ đĩa khi mất mạng ở cỡ điện thoại và máy tính;
+  - đi hết 7 ký ức, có nút nghe giọng, mở thư, bốc lì xì;
+  - không gọi mạng, không lỗi.
+- Đã xem trong trình duyệt ở cỡ máy tính và điện thoại.
+- Toàn bộ: 46 bài đơn vị và 53 bài e2e đều đạt. Bài kiểm tra "ảnh trang chủ quá tối" được miễn cho ảnh hộp, vì ảnh này cố ý dùng tông đỏ đêm Tết.
+
+**Giới hạn đã biết:**
+- Chưa thử trên điện thoại thật. Tệp hộp lớn (nhiều ảnh và giọng nói, có thể 10–20 MB) có thể khó gửi qua Zalo.
+- Góp ký ức qua tệp `.json` cần một bước gửi tay. Khi có máy chủ lưu trữ, nên chuyển sang góp trực tiếp bằng đường dẫn.
+- Hộp chưa có hẹn giờ mở.
+
+**Công khai:** chưa đẩy.
+
+---
+
 ## 1.17.0 – 2026-12-05 09:49 – Ảnh người xoá phông thành khối kirigami dáng người
 **Tóm tắt:**
 - Trong mẫu kirigami, ảnh người đã tách nền (xoá phông) giờ thành **một khối dáng người xẻ ra từ chính tờ giấy**, có ảnh in lên, đứng trước một ngôi nhà. Mở thiệp là người dựng lên, gấp lại là nằm phẳng; bản in vẫn một tờ.
@@ -86,7 +152,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Ảnh bị cắt ngang người (không thấy chân) thì chân khối là đường cắt thẳng.
 - Chưa kéo được khối người trong studio. Muốn đổi chỗ thì đặt lại vị trí ảnh hoặc chuyển sang đứng rời.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-05 09:57, commit `b11fed8` (gộp 1.12.0–1.17.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.16.0 – 2026-12-05 09:08 – Ảnh của người dùng trong thiệp kirigami
 **Tóm tắt:**
@@ -129,7 +195,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Mỗi mẫu có một chỗ treo ảnh cố định, người dùng chưa kéo đổi chỗ được. Thêm nhiều ảnh khung thì chỉ ảnh đầu tiên in lên tờ, các ảnh sau thành hình đứng.
 - Ảnh mẫu trong trang xem thử là ảnh minh hoạ của dự án, không phải ảnh người thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-05 09:57, commit `b11fed8` (gộp 1.12.0–1.17.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.15.0 – 2026-12-05 09:02 – Kirigami phức tạp hơn: 2 mẫu phố nhiều lớp, khối mới, trang trí chi tiết
 **Tóm tắt:**
@@ -208,7 +274,7 @@ Số phiên bản: tăng số cuối khi sửa lỗi hoặc việc nhỏ, số g
 - Chi tiết càng nhỏ càng khó cắt tay. Thánh giá, que đèn rộng khoảng 1,5–2 mm cần dao sắc. Có thể cắt bằng máy cắt giấy (Cricut, Silhouette) nếu xuất được tệp SVG; tính năng này chưa có.
 - Chưa in và gấp thử bằng giấy thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-05 09:57, commit `b11fed8` (gộp 1.12.0–1.17.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.14.0 – 2026-12-05 08:40 – Kirigami in màu: khối nhiều màu, hoạ tiết, nền trời rực rỡ
 **Tóm tắt:** 4 mẫu kirigami một tờ giờ in màu và hoạ tiết lên chính các khối của tờ giấy:
@@ -264,7 +330,7 @@ Nền trời có cực quang, trăng, pháo hoa, đèn lồng, tim bay; đáy c�
 - Chưa in thử trên máy in thật để so màu.
 - Tranh màu khối vẽ bằng mã nên phong cách phẳng kiểu giấy cắt, chưa có chi tiết như tranh vẽ tay.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-05 09:57, commit `b11fed8` (gộp 1.12.0–1.17.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.13.0 – 2026-12-05 08:25 – Thiệp kirigami một tờ: 4 mẫu cắt gấp liền mạch từ một tờ giấy
 **Tóm tắt:**
@@ -349,7 +415,7 @@ Nền trời có cực quang, trăng, pháo hoa, đèn lồng, tim bay; đáy c�
 - Mẫu kirigami chưa có video dọc riêng; video vẫn quay cảnh 3D như thường.
 - Người dùng chưa tự thiết kế được khối kirigami trong studio. Có thể thêm ảnh tách nền, nhưng ảnh sẽ là hình dán rời.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-05 09:57, commit `b11fed8` (gộp 1.12.0–1.17.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.12.0 – 2026-12-05 08:10 – Gấp giấy thật: thiệp 3D theo cơ học kirigami, in ra tự cắt gấp được
 **Tóm tắt:** "Một thiết kế, hai phiên bản".
@@ -422,7 +488,7 @@ Nền trời có cực quang, trăng, pháo hoa, đèn lồng, tim bay; đáy c�
 - In gấp được 11 mẫu: 6 mẫu Giáng Sinh (trừ Cây Thông & Đoàn Tàu), cả 3 mẫu Tết, Biển Hoàng Hôn, Sân Trường Phượng. 15 mẫu còn lại có khối 3D đặc biệt hoặc cổng vòm, bàn học nên chưa có bản in gấp.
 - Ảnh tự tách của người dùng được in như hình đứng, nhưng chưa thử với ảnh thật.
 
-**Công khai:** chưa đẩy.
+**Công khai:** đẩy lúc 2026-12-05 09:57, commit `b11fed8` (gộp 1.12.0–1.17.0) – https://funpiupiu.github.io/thiep-3d/
 
 ## 1.11.0 – 2026-12-04 19:27 – Nhạc Giáng Sinh và nhạc Tết, quả cầu tuyết, tuyết rơi, tiếng chuông khi chạm
 **Tóm tắt:**

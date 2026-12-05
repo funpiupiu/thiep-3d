@@ -1,0 +1,77 @@
+/* Hộp Ký Ức: trang xem 3D và trang làm hộp, tông đỏ sơn mài, vàng kim */
+.hop { position: fixed; inset: 0; overflow: hidden; background: #2a0508; color: #fff3d6; font-family: "Be Vietnam Pro", system-ui, sans-serif; --c-deep: #8a1218; --c-line: #e9bd5c; }
+.hop-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: pan-y; }
+.hop button { font: inherit; cursor: pointer; }
+.hop-intro { position: absolute; left: 50%; bottom: max(28px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(520px, calc(100% - 32px)); text-align: center; padding: 20px 22px; border-radius: 18px; background: rgba(40, 4, 8, .62); backdrop-filter: blur(6px); box-shadow: 0 0 0 1px rgba(233, 189, 92, .45); transition: opacity .7s, transform .7s; }
+.hop-intro.gone { opacity: 0; transform: translate(-50%, 30px); pointer-events: none; }
+.hop-intro small { color: #e9bd5c; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; }
+.hop-intro h1 { margin: 6px 0 4px; font: italic 700 clamp(24px, 6vw, 34px)/1.25 "Playfair Display", Georgia, serif; text-wrap: balance; }
+.hop-intro p { margin: 0 0 14px; opacity: .88; }
+.hop-open { display: inline-block; border: 0; border-radius: 999px; padding: 13px 34px; background: linear-gradient(180deg, #f6d27a, #d9a443); color: #5a0a0e; font-weight: 700; font-size: 17px; box-shadow: 0 6px 20px rgba(255, 190, 80, .35); cursor: pointer; animation: hop-pulse 2.4s infinite; }
+@keyframes hop-pulse { 50% { box-shadow: 0 6px 30px rgba(255, 200, 90, .7); } }
+.hop-panel { position: absolute; left: 50%; bottom: max(14px, env(safe-area-inset-bottom)); transform: translateX(-50%); width: min(600px, calc(100% - 20px)); padding: 14px 16px 10px; border-radius: 16px; background: rgba(40, 4, 8, .7); backdrop-filter: blur(6px); box-shadow: 0 0 0 1px rgba(233, 189, 92, .35); animation: hop-up .5s; }
+@keyframes hop-up { from { opacity: 0; transform: translate(-50%, 16px); } }
+.hop-who { display: flex; gap: 10px; align-items: baseline; flex-wrap: wrap; }
+.hop-who b { font: italic 700 21px "Playfair Display", Georgia, serif; color: #f6d27a; }
+.hop-who span { font-size: 14px; opacity: .8; }
+.hop-text { margin: 6px 0 8px; font-size: 16px; line-height: 1.6; max-height: 7.5em; overflow: auto; white-space: pre-line; }
+.hop-listen { border: 1px solid #e9bd5c; background: transparent; color: #f6d27a; border-radius: 999px; padding: 6px 16px; margin-bottom: 8px; }
+.hop-bar { display: flex; align-items: center; gap: 8px; }
+.hop-nav { width: 46px; height: 46px; border-radius: 50%; border: 1px solid rgba(233, 189, 92, .6); background: rgba(255, 220, 150, .08); color: #fff3d6; font-size: 26px; line-height: 1; }
+.hop-nav:disabled { opacity: .3; cursor: default; }
+.hop-count { min-width: 52px; text-align: center; font-variant-numeric: tabular-nums; opacity: .85; }
+.hop-read { margin-left: auto; border: 0; border-radius: 999px; padding: 10px 18px; background: #e9bd5c; color: #5a0a0e; font-weight: 700; }
+.hop-music { position: absolute; top: max(12px, env(safe-area-inset-top)); right: 12px; width: 44px; height: 44px; border-radius: 50%; border: 1px solid rgba(233, 189, 92, .6); background: rgba(40, 4, 8, .5); color: #f6d27a; font-size: 20px; opacity: .55; }
+.hop-music[aria-pressed="true"] { opacity: 1; }
+.hop-close { position: absolute; top: max(12px, env(safe-area-inset-top)); left: 12px; border: 0; border-radius: 999px; padding: 10px 16px; background: #fff3d6; color: #5a0a0e; font-weight: 600; }
+.hop-letter { background: #fffaf0 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='40' height='40'%3E%3Ccircle cx='20' cy='20' r='1.2' fill='%23e9bd5c' opacity='.4'/%3E%3C/svg%3E"); border: 2px solid #e9bd5c; }
+.hop-letter h2 { color: #8a1218; }
+.hop-letter p:not(.sign) { text-align: left; font-size: clamp(17px, 4.6vw, 20px); }
+.hop-letter .primary { display: block; margin: 8px auto 12px; background: linear-gradient(180deg, #d4342c, #a11b1b); }
+.hop-letter small[role="status"] { display: block; min-height: 20px; margin-bottom: 8px; font-size: 14px; }
+.hop-pick { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; padding: 24px; background: radial-gradient(circle at 50% 30%, #7a1016, #2a0508); }
+.hop-pick h1 { font: italic 700 34px "Playfair Display", Georgia, serif; color: #f6d27a; margin: 0 0 8px; }
+.hop-pick a { color: #f6d27a; }
+.hop-pick .hop-open { animation: none; margin: 10px auto; }
+.hop-file { position: absolute; width: 1px; height: 1px; opacity: 0; }
+@media (prefers-reduced-motion: reduce) { .hop-open, .hop-panel { animation: none; } }
+
+/* Trang làm hộp và trang góp */
+.hop-page { margin: 0; min-height: 100vh; background: #f8eedf; color: #3d2016; font: 16px/1.55 "Be Vietnam Pro", system-ui, sans-serif; }
+.hop-head { background: linear-gradient(160deg, #8a1218, #5c070c); color: #fff3d6; padding: 18px 20px 26px; }
+.hop-head a { color: #f6d27a; font-size: 14px; }
+.hop-head h1 { margin: 10px 0 4px; font: italic 700 clamp(28px, 7vw, 40px)/1.2 "Playfair Display", Georgia, serif; color: #f6d27a; }
+.hop-head p { margin: 0; max-width: 40em; opacity: .9; }
+.hop-main { max-width: 760px; margin: 0 auto; padding: 18px 16px 90px; }
+.hop-main section { background: #fffaf2; border: 1px solid #ecd6b0; border-radius: 16px; padding: 18px; margin: 16px 0; }
+.hop-main h2 { margin: 0 0 10px; font: italic 700 22px "Playfair Display", Georgia, serif; color: #8a1218; }
+.hop-main label { display: block; margin: 10px 0 4px; font-weight: 500; font-size: 15px; }
+.hop-main input:not([type="checkbox"]):not([type="file"]), .hop-main textarea, .hop-main select { width: 100%; box-sizing: border-box; padding: 10px 12px; border: 1px solid #d9bd8c; border-radius: 10px; background: #fff; font: inherit; color: inherit; }
+.hop-main textarea { min-height: 96px; resize: vertical; }
+.hop-main .row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.hop-main .check { display: flex; gap: 8px; align-items: center; }
+.hop-main button, .hop-main .file { display: inline-block; border: 1px solid #c9a56a; background: #fff; color: #5c070c; border-radius: 999px; padding: 9px 16px; font: inherit; font-weight: 500; cursor: pointer; min-height: 42px; box-sizing: border-box; }
+.hop-main button:disabled { opacity: .4; cursor: default; }
+.hop-main button.primary, .hop-main .file.primary { background: #8a1218; border-color: #8a1218; color: #fff3d6; }
+.hop-main .file input { position: absolute; width: 1px; height: 1px; opacity: 0; }
+.hop-main .tools { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 12px; align-items: center; }
+.hop-main .hint { font-size: 14px; opacity: .75; margin: 6px 0 0; }
+.hop-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.hop-list li { display: flex; align-items: center; gap: 10px; padding: 8px; border: 1px solid #ecd6b0; border-radius: 12px; background: #fff; }
+.hop-list img, .hop-list .note { width: 54px; height: 54px; object-fit: cover; border-radius: 8px; flex: none; }
+.hop-list .note { display: grid; place-items: center; background: #f6e3c2; font-size: 22px; }
+.hop-list div:first-of-type { flex: 1; min-width: 0; }
+.hop-list b, .hop-list small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hop-list b { flex: 1; min-width: 0; }
+.hop-list button { padding: 4px 10px; min-height: 36px; font-size: 14px; }
+.hop-list li > div:last-child { display: flex; gap: 4px; flex: none; }
+.hop-main details { margin-top: 12px; border-top: 1px dashed #d9bd8c; padding-top: 10px; }
+.hop-main summary { cursor: pointer; font-weight: 600; color: #8a1218; min-height: 32px; }
+.hop-main .preview-img { display: block; max-width: 180px; border-radius: 10px; margin-top: 8px; border: 6px solid #fff; box-shadow: 0 2px 10px rgba(80, 30, 10, .2); }
+.hop-toast { position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); max-width: calc(100% - 32px); background: #3d0a0e; color: #fff3d6; padding: 10px 16px; border-radius: 12px; font-size: 15px; z-index: 5; }
+.hop-toast:empty { display: none; }
+.hop-stage { position: fixed; inset: 0; z-index: 10; }
+body.previewing { overflow: hidden; }
+.more { background: #fff3d6; border-radius: 10px; padding: 10px 12px; margin-top: 10px; }
+.more a { color: #8a1218; font-weight: 600; }
+@media (max-width: 520px) { .hop-main .row { grid-template-columns: 1fr; } .hop-list li { flex-wrap: wrap; } .hop-list li > div:last-child { width: 100%; justify-content: flex-end; } }

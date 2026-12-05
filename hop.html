@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob:; worker-src 'self' blob:; connect-src 'self' blob: data:; img-src 'self' blob: data:; media-src 'self' blob: data:; font-src 'self' data:; frame-src 'self' blob:; style-src 'self' 'unsafe-inline'">
+  <meta name="app-mode" content="static">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#12483a">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Hộp Ký Ức Tết – Thiệp 3D Studio</title>
+  <meta name="description" content="Cả nhà góp ảnh cũ, lời nhắn và giọng nói vào một hộp quà Tết 3D. Người nhận mở nắp hộp, từng ký ức bay lên.">
+  <link rel="icon" href="./icon.svg">
+  <link rel="stylesheet" href="./vendor/fonts/fonts.css">
+  <link rel="stylesheet" href="./css/viewer.css">
+  <link rel="stylesheet" href="./css/hop.css">
+  <link rel="modulepreload" href="./js/chunk-EGIXIHLC.js">
+  <link rel="modulepreload" href="./js/chunk-T7YGXIBE.js">
+  <link rel="modulepreload" href="./js/chunk-WVS7WGRJ.js">
+  <link rel="modulepreload" href="./js/chunk-E2HQNKH3.js">
+  <link rel="modulepreload" href="./js/chunk-UZSLW5VU.js">
+  <link rel="modulepreload" href="./js/chunk-WXAUCZMD.js">
+  <link rel="modulepreload" href="./js/chunk-SHYQVGCP.js">
+  <link rel="modulepreload" href="./js/chunk-OYE4EVJ6.js">
+  <link rel="modulepreload" href="./js/chunk-6MS5NM5Y.js">
+  <link rel="modulepreload" href="./js/chunk-YBFEUTJJ.js">
+  <script type="module" src="./js/hop-studio.js"></script>
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Thiệp 3D Studio">
+  <meta property="og:title" content="Hộp Ký Ức Tết – quà Tết cả nhà cùng góp">
+  <meta property="og:description" content="Mỗi người góp một tấm ảnh cũ, vài dòng hoặc giọng nói. Người nhận mở hộp sơn mài, từng ký ức bay lên.">
+  <meta property="og:image" content="https://funpiupiu.github.io/thiep-3d/thumbs/hop-ky-uc.jpg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:url" content="https://funpiupiu.github.io/thiep-3d/hop.html">
+  <meta name="twitter:card" content="summary_large_image">
+</head>
+<body class="hop-page">
+  <header class="hop-head">
+    <a href="/">← Thiệp 3D Studio</a>
+    <h1>Hộp Ký Ức Tết</h1>
+    <p>Gom ảnh cũ, lời nhắn và giọng nói của cả nhà vào một hộp quà sơn mài. Người nhận chạm mở nắp, từng ký ức bay lên theo năm tháng, cuối hộp là lá thư và bao lì xì.</p>
+    <div class="tools"><button type="button" id="hop-demo" class="hop-open">Xem hộp mẫu</button></div>
+  </header>
+  <main class="hop-main">
+    <section>
+      <h2>1. Hộp này gửi ai</h2>
+      <div class="row">
+        <div><label for="hop-to">Gửi tới</label><input id="hop-to" maxlength="60" placeholder="Bà Nội, Ba Mẹ, Ông Bà Ngoại…"></div>
+        <div><label for="hop-from">Ký tên</label><input id="hop-from" maxlength="60" placeholder="Cả nhà con cháu"></div>
+      </div>
+      <label for="hop-title">Tên hộp</label><input id="hop-title" maxlength="80" placeholder="Hộp Ký Ức Tết của nhà mình">
+      <label for="hop-letter">Lá thư cuối hộp</label><textarea id="hop-letter" maxlength="1200" placeholder="Những điều cả nhà muốn nói mà chưa kịp nói…"></textarea>
+      <div class="row">
+        <div><label for="hop-music">Nhạc nền</label><select id="hop-music"></select></div>
+        <div><label class="check"><input type="checkbox" id="hop-lixi"> Có bao lì xì cho người nhận bốc</label></div>
+      </div>
+    </section>
+    <section>
+      <h2>2. Các ký ức</h2>
+      <p class="hint">Mỗi ký ức là một tấm ảnh cũ (hoặc vài dòng viết tay), kèm năm, lời kể và giọng nói nếu có. <span id="hop-count"></span></p>
+      <p id="hop-empty" class="hint">Chưa có ký ức nào. Thêm ở dưới, hoặc mời cả nhà cùng góp ở bước 3.</p>
+      <ul id="hop-items" class="hop-list"></ul>
+      <div class="tools"><button type="button" id="hop-sort">Xếp theo năm</button></div>
+      <p id="hop-more" class="more" hidden>Hộp miễn phí chứa tối đa 8 ký ức. <a href="./bang-gia.html">Gói Trọn Vẹn</a> cho tới 24 ký ức.</p>
+      <details id="item-form">
+        <summary>Thêm ký ức</summary>
+        <label class="file" for="item-photo">Chọn ảnh<input type="file" id="item-photo" accept="image/*"></label>
+        <button type="button" id="item-photo-clear" hidden>Bỏ ảnh</button>
+        <img id="item-preview" class="preview-img" alt="Ảnh ký ức" hidden>
+        <div class="row">
+          <div><label for="item-year">Năm</label><input id="item-year" inputmode="numeric" maxlength="4" placeholder="2003"></div>
+          <div><label for="item-name">Người kể</label><input id="item-name" maxlength="40" placeholder="Cô Út"></div>
+        </div>
+        <label for="item-caption">Tên ký ức</label><input id="item-caption" maxlength="80" placeholder="Cả nhà gói bánh chưng">
+        <label for="item-text">Lời kể</label><textarea id="item-text" maxlength="500" placeholder="Năm đó…"></textarea>
+        <div class="tools"><button type="button" id="item-voice">● Ghi âm lời nhắn</button><button type="button" id="item-voice-play" hidden>▶ Nghe lại</button><button type="button" id="item-voice-clear" hidden>Xoá ghi âm</button><small id="item-voice-state" role="status"></small></div>
+        <div class="tools"><button type="button" id="item-save" class="primary">Thêm vào hộp</button><button type="button" id="item-cancel">Huỷ</button><button type="button" id="hop-add" hidden>+</button></div>
+      </details>
+    </section>
+    <section>
+      <h2>3. Mời cả nhà cùng góp</h2>
+      <p class="hint">Gửi lời mời vào nhóm Zalo gia đình. Mỗi người thêm ảnh, vài dòng hoặc ghi âm trên điện thoại, rồi gửi lại cho bạn một tệp nhỏ. Bạn chọn các tệp đó để đưa vào hộp.</p>
+      <div class="tools"><button type="button" id="hop-invite" class="primary">Gửi lời mời góp ký ức</button><label class="file" for="hop-pieces">Nhận tệp góp<input type="file" id="hop-pieces" accept=".json,application/json" multiple></label></div>
+    </section>
+    <section>
+      <h2>4. Xem thử và gửi</h2>
+      <div class="tools"><button type="button" id="hop-preview">Xem thử như người nhận</button><button type="button" id="hop-export" class="primary">Tải hộp để gửi</button></div>
+      <p class="hint">Hộp là một tệp duy nhất, gửi qua Zalo, Messenger hoặc email. Trên iPhone, người nhận mở trang <b>hop-mo.html</b> rồi chọn tệp để xem đủ 3D.</p>
+      <p class="hint">Ảnh và giọng nói chỉ nằm trên máy bạn và trong tệp bạn gửi, không tải lên máy chủ nào.</p>
+      <div class="tools"><button type="button" id="hop-reset">Làm hộp mới</button></div>
+    </section>
+  </main>
+  <div id="hop-stage" class="hop-stage" hidden></div>
+  <div id="hop-toast" class="hop-toast" role="status"></div>
+</body>
+</html>
